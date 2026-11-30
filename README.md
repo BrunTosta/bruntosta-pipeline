@@ -8,4 +8,4 @@ Abra o [guia de restauração](docs/restauracao.md) para reinstalar o pipeline. 
 | [producoes](producoes/README.md) | Uma ficha por produção, com seus textos e seus arquivos de referência |
 | [docs](docs/restauracao.md) | Restauração, passagem de sessão e preparação para contribuições |
 
-O histórico começa com a estrutura e a ficha do Veigar. A importação dos scripts originais e a configuração das integrações estão pendentes.
+O histórico começa com a estrutura e a ficha do Veigar. O código foi importado para `pipeline/` em 30/11, e o estado das integrações está no [guia de restauração](docs/restauracao.md). YouTube e Riot ainda dependem de credenciais novas.

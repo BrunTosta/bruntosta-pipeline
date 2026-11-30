@@ -1,0 +1,8 @@
+TEMA: Como buildar Veigar ADC (por que cada item, e quando trocar)
+CAMPEAO: Veigar
+- Apresentar o vídeo: o que eu vou ensinar hoje e por que Veigar ADC funciona
+- Primeiro item e por quê
+- Como o stack do Q muda a build
+- Quando fechar Zhonya em vez de Rabadon
+- Erro que eu mais vejo quem joga de Veigar cometer
+- Chamar a tropa para comentar a build deles

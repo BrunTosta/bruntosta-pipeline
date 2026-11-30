@@ -1,0 +1,42 @@
+{
+ "video": "saida\\producao_2026-11-30\\longo_veigar_mid_double_dragao.mp4",
+ "quando": "2026-11-30T12:29:09",
+ "master": {
+  "caminho": "saida/producao_2026-11-30/longo_veigar_mid_double_dragao.mp4",
+  "classe": "MASTER",
+  "bytes": 790679607,
+  "modificado": "2026-11-30T02:57:33",
+  "largura": 1920,
+  "altura": 1080,
+  "fps": 60.0,
+  "codec": "h264 High",
+  "bitrate_video_kbps": 19278,
+  "duracao_s": 323.717,
+  "sha256": "5e39a6c92253e735582bdc5b0c313ede1e12d5e500f64855f2dfc342ff5a412f"
+ },
+ "copia_revisada_pelo_gemini": {
+  "caminho": "trabalho/estudio/longo_veigar_mid_double_dragao/_rev720_longo_veigar_mid_double_dragao_5e39a6c92253.mp4",
+  "classe": "PREVIEW",
+  "bytes": 109024627,
+  "modificado": "2026-11-30T12:27:18",
+  "largura": 1280,
+  "altura": 720,
+  "fps": 30.0,
+  "codec": "h264 High",
+  "bitrate_video_kbps": 2583,
+  "duracao_s": 323.733,
+  "sha256": "3f4b5b0c74d3f957cf5d62404538a5e9aaebd247ab9652dbc40cc27043794d48"
+ },
+ "gemini_media_resolution": "normal",
+ "papeis": {
+  "gemini": "ASSISTIU à cópia de revisão 720p30 derivada do MASTER (imagem + áudio): análise editorial e audiovisual.",
+  "codex": "NÃO viu o vídeo. Crítica textual do parecer do Gemini, dos fatos e do guia de referências.",
+  "local": "Checagem técnica no MASTER em resolução original (scripts/checagem_tecnica.py → tecnica.json + quadros)."
+ },
+ "modelo_gemini": "gemini-3.6-flash",
+ "nota_gemini": 8,
+ "mudanca_principal": "Cortar ou encurtar os trechos acelerados de caminhada/farm sem combate para manter o ritmo acelerado e aumentar a retenção.",
+ "linguagem": [
+  "'abate' -> usar 'kill'"
+ ]
+}

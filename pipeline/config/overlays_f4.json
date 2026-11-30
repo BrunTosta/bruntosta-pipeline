@@ -1,0 +1,13 @@
+{
+ "_info": "Módulos de overlay da F4 (cards e gráficos). DESATIVADOS por padrão (14/11): nada disto entra no pipeline principal enquanto 'ligado' for false. As amostras só rodam com --teste explícito.",
+ "ligado": false,
+ "escolhas_do_bruno": {
+  "cartao_recorrente": "manchete",
+  "cartao_especial": "forja",
+  "grafico_narrativo": "curva",
+  "grafico_comparacao": "duelo",
+  "disponiveis_sem_prioridade": ["ficha", "codigo"]
+ },
+ "som": {"ligado": true, "volume_sfx": 0.55, "origem": "sintetizado em scripts/sfx_f4.py (sem direitos)"},
+ "zonas": "config/zonas_seguras.json"
+}

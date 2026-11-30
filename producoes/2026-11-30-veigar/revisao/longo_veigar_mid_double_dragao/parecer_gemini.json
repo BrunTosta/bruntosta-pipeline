@@ -1,0 +1,51 @@
+{
+ "gancho": "00:00 - Teaser da double kill na luta do Dragão da Montanha, chamando atenção imediatamente.",
+ "tempo_morto": [
+  {
+   "de": 39,
+   "ate": 49,
+   "motivo": "Aceleração 5x longa do personagem caminhando da base para a rota sem ação."
+  },
+  {
+   "de": 105,
+   "ate": 120,
+   "motivo": "Aceleração de farm e movimentação solo no mid."
+  },
+  {
+   "de": 301,
+   "ate": 318,
+   "motivo": "Aceleração de trajeto longo do champ até o dragão."
+  },
+  {
+   "de": 396,
+   "ate": 410,
+   "motivo": "Aceleração de rotação pela selva sem combate."
+  }
+ ],
+ "problemas": [],
+ "momentos_fortes": [
+  {
+   "segundo": 0,
+   "o_que": "Teaser de abertura da luta do dragão."
+  },
+  {
+   "segundo": 230,
+   "o_que": "Abate no Aatrox em combate na selva."
+  },
+  {
+   "segundo": 335,
+   "o_que": "Double kill (Syndra e Nasus) na disputa pelo Dragão da Montanha."
+  },
+  {
+   "segundo": 420,
+   "o_que": "Teamfight decisiva na rota superior."
+  },
+  {
+   "segundo": 511,
+   "o_que": "Vitória por rendição do time inimigo."
+  }
+ ],
+ "nota": 8,
+ "mudanca_principal": "Cortar ou encurtar os trechos acelerados de caminhada/farm sem combate para manter o ritmo acelerado e aumentar a retenção.",
+ "fidelidade": "Totalmente fiel aos FATOS e dados da partida."
+}

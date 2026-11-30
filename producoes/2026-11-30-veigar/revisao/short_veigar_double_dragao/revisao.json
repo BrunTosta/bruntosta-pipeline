@@ -1,0 +1,42 @@
+{
+ "video": "saida\\producao_2026-11-30\\short_veigar_double_dragao.mp4",
+ "quando": "2026-11-30T12:24:37",
+ "master": {
+  "caminho": "saida/producao_2026-11-30/short_veigar_double_dragao.mp4",
+  "classe": "VERTICAL",
+  "bytes": 53168742,
+  "modificado": "2026-11-30T02:58:39",
+  "largura": 1080,
+  "altura": 1920,
+  "fps": 60.0,
+  "codec": "h264 High",
+  "bitrate_video_kbps": 18914,
+  "duracao_s": 22.1,
+  "sha256": "cc8185c474ae5cdf0ecd5d576a5add39e1059b1b1626e00964f1715b3e214abb"
+ },
+ "copia_revisada_pelo_gemini": {
+  "caminho": "trabalho/estudio/short_veigar_double_dragao/_rev720_short_veigar_double_dragao_cc8185c474ae.mp4",
+  "classe": "PREVIEW",
+  "bytes": 8405353,
+  "modificado": "2026-11-30T12:23:49",
+  "largura": 720,
+  "altura": 1280,
+  "fps": 30.0,
+  "codec": "h264 High",
+  "bitrate_video_kbps": 2905,
+  "duracao_s": 22.1,
+  "sha256": "9a3e7d5272849ca7709addb132fe241513cb344fffcfc8fba71cebea29b949a7"
+ },
+ "gemini_media_resolution": "normal",
+ "papeis": {
+  "gemini": "ASSISTIU à cópia de revisão 720p30 derivada do MASTER (imagem + áudio): análise editorial e audiovisual.",
+  "codex": "NÃO viu o vídeo. Crítica textual do parecer do Gemini, dos fatos e do guia de referências.",
+  "local": "Checagem técnica no MASTER em resolução original (scripts/checagem_tecnica.py → tecnica.json + quadros)."
+ },
+ "modelo_gemini": "gemini-3.6-flash",
+ "nota_gemini": 8,
+ "mudanca_principal": "Cortar o trecho de farm no mid entre 00:15 e 00:18 para manter o ritmo acelerado diretamente até a pergunta final de engajamento.",
+ "linguagem": [
+  "'abate' -> usar 'kill'"
+ ]
+}

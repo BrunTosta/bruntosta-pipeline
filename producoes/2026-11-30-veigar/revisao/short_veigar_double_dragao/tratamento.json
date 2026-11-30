@@ -1,0 +1,29 @@
+{
+ "video": "short_veigar_double_dragao",
+ "itens": [
+  {
+   "origem": "gemini",
+   "critica": "Mudança principal: Cortar o trecho de farm no mid entre 00:15 e 00:18 para manter o ritmo acelerado diretamente até a pergunta final de engajamento.",
+   "decisao": "rejeitado",
+   "motivo": "Rejeitado: 14–22 s do Short é o trecho 864,3–872,4 da gravação, com as falas reais do Bruno 'Que isso, hein, Bruno?' e 'É o que o Gomes diria.' Regra: fala que entra vai inteira (o Gemini não ouviu a fala)."
+  },
+  {
+   "origem": "gemini",
+   "critica": "Tempo morto 14–19 s: Após pegar o dragão e o double kill, o Veigar apenas limpa a wave no mid sem lutas ou falas relevantes até 00:19.",
+   "decisao": "rejeitado",
+   "motivo": "Rejeitado: 14–22 s do Short é o trecho 864,3–872,4 da gravação, com as falas reais do Bruno 'Que isso, hein, Bruno?' e 'É o que o Gomes diria.' Regra: fala que entra vai inteira (o Gemini não ouviu a fala)."
+  },
+  {
+   "origem": "codex",
+   "critica": "**00:15–00:18:** corte o farm e emende na pergunta final. Confira o áudio no ponto de corte para preservar qualquer fala do Bruno.",
+   "decisao": "rejeitado",
+   "motivo": "Rejeitado: 14–22 s do Short é o trecho 864,3–872,4 da gravação, com as falas reais do Bruno 'Que isso, hein, Bruno?' e 'É o que o Gomes diria.' Regra: fala que entra vai inteira (o Gemini não ouviu a fala)."
+  },
+  {
+   "origem": "codex",
+   "critica": "**00:00–00:02:** troque o texto por **“Veigar chegou pra luta do dragão”**. A abertura situa a jogada e deixa o double aparecer aos 00:10. Mantenha o texto fora do HUD e da webcam.",
+   "decisao": "adiado",
+   "motivo": "Troca de texto do gancho ('DOUBLE KILL DE VEIGAR NA LUTA DO DRAGÃO' por 'Veigar chegou pra luta do dragão'): opção editorial válida, sem erro de fato. Bruno pediu em 30/11 para preservar os arquivos desta produção; proposta vai para a prévia e só entra se ele quiser."
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "quando": "2026-11-30T02:59:03",
+ "feito_por": "checagem técnica local (ffmpeg/ffprobe), não IA",
+ "master": {
+  "caminho": "saida/producao_2026-11-30/short_veigar_rendicao.mp4",
+  "classe": "VERTICAL",
+  "bytes": 127953464,
+  "modificado": "2026-11-30T02:58:16",
+  "largura": 1080,
+  "altura": 1920,
+  "fps": 60.0,
+  "codec": "h264 High",
+  "bitrate_video_kbps": 19017,
+  "duracao_s": 52.9,
+  "sha256": "5417fceeba1d82ef2ebb64c72861d508661b70678f8e0fd2d62fb584867db8a3"
+ },
+ "medidas": {
+  "lufs_integrado": -14.3,
+  "true_peak_dbtp": -1.7,
+  "inicio_av_s": 0.0,
+  "dif_duracao_av_s": 0.0,
+  "telas_pretas": [],
+  "imagem_congelada_2s": []
+ },
+ "criterios": {
+  "classe final (MASTER/VERTICAL)": true,
+  "resolução >= 1920x1080 / 1080x1920": true,
+  "fps >= 59": true,
+  "bitrate de vídeo >= 8 Mbps": true,
+  "loudness -14 ± 1 LUFS": true,
+  "true peak <= -1 dBTP": true,
+  "início áudio/vídeo alinhado (< 50 ms)": true,
+  "duração áudio x vídeo (< 100 ms)": true,
+  "sem tela preta no meio (> 0,5 s)": true
+ },
+ "automatico_ok": true,
+ "quadros_resolucao_original": [
+  "trabalho/estudio/short_veigar_rendicao/quadros_master/q_0001.00.png",
+  "trabalho/estudio/short_veigar_rendicao/quadros_master/q_0007.00.png",
+  "trabalho/estudio/short_veigar_rendicao/quadros_master/q_0013.00.png",
+  "trabalho/estudio/short_veigar_rendicao/quadros_master/q_0019.00.png",
+  "trabalho/estudio/short_veigar_rendicao/quadros_master/q_0025.00.png",
+  "trabalho/estudio/short_veigar_rendicao/quadros_master/q_0031.00.png",
+  "trabalho/estudio/short_veigar_rendicao/quadros_master/q_0037.00.png",
+  "trabalho/estudio/short_veigar_rendicao/quadros_master/q_0043.00.png",
+  "trabalho/estudio/short_veigar_rendicao/quadros_master/q_0049.00.png"
+ ],
+ "inspecao_visual": {
+  "quando": "2026-11-30T03:00:19",
+  "ok": true,
+  "nota": "Claude 30/11: quadros conferidos: gancho, chips torre/assistência/kills com placar oficial 20x10 e 22x10, banner VITÓRIA no fim, sem pós-jogo.",
+  "feito_por": "Claude (coordenador), quadros PNG em resolução original"
+ },
+ "aprovado_tecnico": true,
+ "limites": "Sincronia labial não é medida automaticamente; congelamento pode ser legítimo (tela de loading/morte)."
+}

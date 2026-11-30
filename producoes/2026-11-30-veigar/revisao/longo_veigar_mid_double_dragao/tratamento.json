@@ -1,0 +1,53 @@
+{
+ "video": "longo_veigar_mid_double_dragao",
+ "itens": [
+  {
+   "origem": "gemini",
+   "critica": "Mudança principal: Cortar ou encurtar os trechos acelerados de caminhada/farm sem combate para manter o ritmo acelerado e aumentar a retenção.",
+   "decisao": "adiado",
+   "motivo": "Diretriz geral (encurtar lapsos). Os lapsos já estão a 500% e só no silêncio (regra de ritmo). Bruno pediu em 30/11 para preservar os arquivos desta produção; proposta vai para a prévia e só entra se ele quiser."
+  },
+  {
+   "origem": "gemini",
+   "critica": "Tempo morto 39–49 s: Aceleração 5x longa do personagem caminhando da base para a rota sem ação.",
+   "decisao": "adiado",
+   "motivo": "39–49 s é lapso de 500% saindo da base, sem fala. Corte seco é opção. Bruno pediu em 30/11 para preservar os arquivos desta produção; proposta vai para a prévia e só entra se ele quiser."
+  },
+  {
+   "origem": "gemini",
+   "critica": "Tempo morto 105–120 s: Aceleração de farm e movimentação solo no mid.",
+   "decisao": "adiado",
+   "motivo": "97–109 s é lapso de 500% no mid, sem fala. Bruno pediu em 30/11 para preservar os arquivos desta produção; proposta vai para a prévia e só entra se ele quiser."
+  },
+  {
+   "origem": "gemini",
+   "critica": "Tempo morto 301–318 s: Aceleração de trajeto longo do champ até o dragão.",
+   "decisao": "rejeitado",
+   "motivo": "Rejeitado: tempo fora do vídeo ou trecho errado. O longo tem 324 s; o Gemini citou 396/420/511 s e pôs a luta do dragão em 5:01, mas ela é em 3:00–4:11 (roteiro.json). A marcação não confere com o MASTER."
+  },
+  {
+   "origem": "gemini",
+   "critica": "Tempo morto 396–410 s: Aceleração de rotação pela selva sem combate.",
+   "decisao": "rejeitado",
+   "motivo": "Rejeitado: tempo fora do vídeo ou trecho errado. O longo tem 324 s; o Gemini citou 396/420/511 s e pôs a luta do dragão em 5:01, mas ela é em 3:00–4:11 (roteiro.json). A marcação não confere com o MASTER."
+  },
+  {
+   "origem": "codex",
+   "critica": "**05:01–05:18** — Encurte a ida ao dragão. Deixe só o trecho que situa a chegada e mantenha a entrada na luta em velocidade normal.",
+   "decisao": "rejeitado",
+   "motivo": "Rejeitado: tempo fora do vídeo ou trecho errado. O longo tem 324 s; o Gemini citou 396/420/511 s e pôs a luta do dragão em 5:01, mas ela é em 3:00–4:11 (roteiro.json). A marcação não confere com o MASTER."
+  },
+  {
+   "origem": "codex",
+   "critica": "**01:45–02:00** — Tire o farm repetitivo no mid. Preserve qualquer fala do Bruno que dê graça ou contexto ao trecho.",
+   "decisao": "adiado",
+   "motivo": "1:45–2:00 é trecho a 100% depois de lapso; sem fala do Bruno. Bruno pediu em 30/11 para preservar os arquivos desta produção; proposta vai para a prévia e só entra se ele quiser."
+  },
+  {
+   "origem": "codex",
+   "critica": "**00:39–00:49** — Troque a caminhada da base em 5× por um corte direto para a chegada à rota.",
+   "decisao": "adiado",
+   "motivo": "Mesmo trecho 39–49 s. Bruno pediu em 30/11 para preservar os arquivos desta produção; proposta vai para a prévia e só entra se ele quiser."
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "quando": "2026-11-30T02:58:56",
+ "feito_por": "checagem técnica local (ffmpeg/ffprobe), não IA",
+ "master": {
+  "caminho": "saida/producao_2026-11-30/longo_veigar_mid_double_dragao.mp4",
+  "classe": "MASTER",
+  "bytes": 790679607,
+  "modificado": "2026-11-30T02:57:33",
+  "largura": 1920,
+  "altura": 1080,
+  "fps": 60.0,
+  "codec": "h264 High",
+  "bitrate_video_kbps": 19278,
+  "duracao_s": 323.717,
+  "sha256": "5e39a6c92253e735582bdc5b0c313ede1e12d5e500f64855f2dfc342ff5a412f"
+ },
+ "medidas": {
+  "lufs_integrado": -14.8,
+  "true_peak_dbtp": -1.4,
+  "inicio_av_s": 0.0,
+  "dif_duracao_av_s": 0.0003,
+  "telas_pretas": [],
+  "imagem_congelada_2s": [
+   [
+    318.95,
+    322.966667
+   ]
+  ]
+ },
+ "criterios": {
+  "classe final (MASTER/VERTICAL)": true,
+  "resolução >= 1920x1080 / 1080x1920": true,
+  "fps >= 59": true,
+  "bitrate de vídeo >= 8 Mbps": true,
+  "loudness -14 ± 1 LUFS": true,
+  "true peak <= -1 dBTP": true,
+  "início áudio/vídeo alinhado (< 50 ms)": true,
+  "duração áudio x vídeo (< 100 ms)": true,
+  "sem tela preta no meio (> 0,5 s)": true
+ },
+ "automatico_ok": true,
+ "quadros_resolucao_original": [
+  "trabalho/estudio/longo_veigar_mid_double_dragao/quadros_master/q_0001.00.png",
+  "trabalho/estudio/longo_veigar_mid_double_dragao/quadros_master/q_0061.00.png",
+  "trabalho/estudio/longo_veigar_mid_double_dragao/quadros_master/q_0121.00.png",
+  "trabalho/estudio/longo_veigar_mid_double_dragao/quadros_master/q_0181.00.png",
+  "trabalho/estudio/longo_veigar_mid_double_dragao/quadros_master/q_0241.00.png",
+  "trabalho/estudio/longo_veigar_mid_double_dragao/quadros_master/q_0301.00.png"
+ ],
+ "inspecao_visual": {
+  "quando": "2026-11-30T03:00:19",
+  "ok": true,
+  "nota": "Claude 30/11: quadros conferidos (gancho, falas, cartão RUNAS, capítulos, selos de time lapse, chips de kill/morte/assistência com placar oficial, DOUBLE KILL, banner VITÓRIA, cartão FIM + enquete em painel). Webcam com fundo levemente desfocado. Termina no banner VITÓRIA, sem a tela Honre jogadores/lista de amigos. Ressalva: 1,5 s de tela cinza depois da assistência (morte real no mesmo segundo). Congelamento 319-323 s é o quadro parado da enquete.",
+  "feito_por": "Claude (coordenador), quadros PNG em resolução original"
+ },
+ "aprovado_tecnico": true,
+ "limites": "Sincronia labial não é medida automaticamente; congelamento pode ser legítimo (tela de loading/morte)."
+}

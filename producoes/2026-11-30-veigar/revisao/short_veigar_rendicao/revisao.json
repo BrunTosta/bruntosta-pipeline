@@ -1,0 +1,40 @@
+{
+ "video": "saida\\producao_2026-11-30\\short_veigar_rendicao.mp4",
+ "quando": "2026-11-30T12:26:15",
+ "master": {
+  "caminho": "saida/producao_2026-11-30/short_veigar_rendicao.mp4",
+  "classe": "VERTICAL",
+  "bytes": 127953464,
+  "modificado": "2026-11-30T02:58:16",
+  "largura": 1080,
+  "altura": 1920,
+  "fps": 60.0,
+  "codec": "h264 High",
+  "bitrate_video_kbps": 19017,
+  "duracao_s": 52.9,
+  "sha256": "5417fceeba1d82ef2ebb64c72861d508661b70678f8e0fd2d62fb584867db8a3"
+ },
+ "copia_revisada_pelo_gemini": {
+  "caminho": "trabalho/estudio/short_veigar_rendicao/_rev720_short_veigar_rendicao_5417fceeba1d.mp4",
+  "classe": "PREVIEW",
+  "bytes": 19018960,
+  "modificado": "2026-11-30T12:24:55",
+  "largura": 720,
+  "altura": 1280,
+  "fps": 30.0,
+  "codec": "h264 High",
+  "bitrate_video_kbps": 2739,
+  "duracao_s": 52.9,
+  "sha256": "2f38eb9af1130594cc04cbe69656ff0bd6cc1495e1097c4d73f33f24581f8e57"
+ },
+ "gemini_media_resolution": "normal",
+ "papeis": {
+  "gemini": "ASSISTIU à cópia de revisão 720p30 derivada do MASTER (imagem + áudio): análise editorial e audiovisual.",
+  "codex": "NÃO viu o vídeo. Crítica textual do parecer do Gemini, dos fatos e do guia de referências.",
+  "local": "Checagem técnica no MASTER em resolução original (scripts/checagem_tecnica.py → tecnica.json + quadros)."
+ },
+ "modelo_gemini": "gemini-3.6-flash",
+ "nota_gemini": 8,
+ "mudanca_principal": "Cortar o trecho de recall e farm entre 00:06 e 00:14 para manter o ritmo acelerado de combate e retenção de público.",
+ "linguagem": []
+}
