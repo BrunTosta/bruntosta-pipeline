@@ -7,3 +7,4 @@
 - Mantenha chaves, tokens e configurações com valores reais fora do Git. Documente os nomes e o procedimento de configuração.
 - Preserve os originais. A aprovação de uma alteração no código não autoriza publicação ou agendamento de vídeos.
 - Ao encerrar, registre o que mudou, o que foi testado, o que falta e a próxima ação.
+- Ao produzir ou revisar um vídeo longo, preencha a [ficha de revisão da abertura](docs/editorial/modelo-revisao-abertura.md). Use o [caso Veigar com duas IAs](docs/editorial/caso-veigar-ingles.md) como exemplo de como registrar evidência, hipótese e teste.
