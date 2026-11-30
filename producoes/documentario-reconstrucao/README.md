@@ -1,8 +1,26 @@
-# Documentário sobre a reconstrução do editor de LoL
+# Documentário sobre a construção do BrunTosta
+
+**Premissa da série:** acompanhar Bruno construindo sua rotina de produção de vídeos com pipelines, ferramentas de edição e assistentes de IA. Cada episódio acompanha uma decisão real, mostra o que foi tentado e termina com o resultado que estiver disponível.
+
+O projeto é o fio condutor. A gameplay mostra o resultado para quem assiste. Os bastidores explicam como Bruno coordenou as ferramentas, avaliou as sugestões e decidiu o que valeu manter.
+
+## Capítulos possíveis
+
+| Capítulo | Pergunta que conduz o episódio |
+|---|---|
+| Por que comecei a montar meu próprio editor? | Quais decisões eu queria automatizar e quais eu queria continuar tomando? |
+| O dia em que formatei o PC | O que um projeto precisa guardar para sobreviver a uma reinstalação? |
+| Três IAs, um projeto | Como Claude, Codex e Gemini dividem a implementação e a revisão sem perder as decisões do caminho? |
+| Aproveitando ideias da comunidade | O que um projeto como League Highlights acrescenta, e o que acontece quando testamos isso numa partida real? |
+| O que esse trabalho pode virar? | O público quer acompanhar a construção? Outros criadores têm problemas parecidos e demonstram interesse em uma solução? |
+
+Os capítulos são propostas. Registre falhas, demonstrações e resultados conforme acontecerem. Use trechos do GitHub, das gravações e das conversas com revisão de privacidade antes de exibir.
+
+## Episódio piloto: a formatação
 
 **Título provisório:** Formatei o PC. Será que consigo recuperar meu editor de LoL?
 
-**Estado:** Piloto em planejamento. Gravação, edição, aprovação e publicação pendentes.
+**Estado:** Série em planejamento. Piloto com roteiro preliminar. Gravação, edição, aprovação e publicação pendentes.
 
 Depois de formatar o Windows, Bruno precisou reconstruir partes do pipeline de edição. A [partida do Veigar de 30/11](../2026-11-30-veigar/README.md) é a referência para mostrar o que voltou a funcionar, o que ficou pendente e como o corte pode melhorar.
 
