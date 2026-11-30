@@ -14,6 +14,13 @@ O GitHub guarda o estado compartilhado do BrunTosta. A branch principal contém 
 2. Atualize a ficha da produção quando mudar a revisão, aprovação ou localização dos arquivos.
 3. Inclua a próxima ação e um link para o trabalho. Use o guia de restauração para registrar mudanças de instalação, dependências e configuração.
 
+## Ao trabalhar em paralelo
+
+1. Combine um responsável por tarefa na issue ou no pull request. Se duas tarefas precisarem mexer no mesmo trecho, combine a ordem de integração.
+2. Use uma branch por tarefa. No mesmo computador, use um clone ou worktree separado para cada assistente que edita, com pastas de render separadas para evitar sobrescrever arquivos.
+3. Envie as mudanças pela branch da tarefa e abra um pull request. Antes da integração, compare com a versão atual da `main` e rode os testes relevantes. Combine quem fará a integração.
+4. Se houver conflito, o responsável pela tarefa atualiza a própria branch com a `main`, revisa as duas alterações e repete os testes. Se a intenção de uma delas ficar ambígua, peça revisão no pull request antes de integrar. Preserve as mudanças dos demais e evite sobrescrever o histórico remoto.
+
 ## Ao trocar de computador
 
 Clone o repositório e siga o [guia de restauração](restauracao.md). Recupere as mídias e os materiais licenciados com os caminhos anotados nas fichas. Configure o acesso às integrações usando o gerenciador de senhas.
