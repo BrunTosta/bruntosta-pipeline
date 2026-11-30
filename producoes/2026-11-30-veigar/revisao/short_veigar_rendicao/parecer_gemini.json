@@ -1,0 +1,32 @@
+{
+ "gancho": "Aos 00:00-00:03, o vídeo começa no meio do combate na torre do top com a legenda fixa 'ELES SE RENDERAM AOS 15 MINUTOS'.",
+ "tempo_morto": [
+  {
+   "de": 6,
+   "ate": 14,
+   "motivo": "Animação de retorno (recall) e farm de minions no mid sem engajamento ou combate direto."
+  }
+ ],
+ "problemas": [],
+ "momentos_fortes": [
+  {
+   "segundo": 2,
+   "o_que": "Queda da torre do top e encerramento da luta."
+  },
+  {
+   "segundo": 20,
+   "o_que": "Kill no Pyke (placar em 20 x 10) e avanço da equipe."
+  },
+  {
+   "segundo": 36,
+   "o_que": "Kill no Aatrox (placar em 22 x 10) garantindo a limpeza da base."
+  },
+  {
+   "segundo": 49,
+   "o_que": "Explosão do Nexus e animação de Vitória aos 15:50."
+  }
+ ],
+ "nota": 8,
+ "mudanca_principal": "Cortar o trecho de recall e farm entre 00:06 e 00:14 para manter o ritmo acelerado de combate e retenção de público.",
+ "fidelidade": "100% fiel aos fatos fornecidos e às regras do canal."
+}

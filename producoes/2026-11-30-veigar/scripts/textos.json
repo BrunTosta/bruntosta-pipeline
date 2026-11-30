@@ -1,0 +1,36 @@
+{
+ "fatos": {
+  "fonte": "cliente do LoL (API local, histórico oficial da conta) — trabalho/2026-11-30_01-49-46/riot_j1.json e riot_extra_j1.json; tempos na tela pelo HUD (kda.json)",
+  "partida": "EUW1_8061310579 · Ranqueada Solo/Duo · 30/11/2026 01:49",
+  "campeao": "Veigar", "rota": "mid (estimada pela posição; o Bruno diz 'mid lane' no áudio)",
+  "resultado": "vitória aos 15:50, time inimigo se rendeu", "placar_final": "22 x 10",
+  "kda": "6/4/3", "dano_campeoes": 9158, "posicao_dano": "6º da partida", "farm": 120, "ouro": 7143,
+  "multikills": "1 double kill (Syndra 13:14 + Nasus 13:16, luta do Dragão da Montanha)",
+  "objetivos_do_time": "Dragão do Oceano (6:23) e Dragão da Montanha (13:20); torres do bot e do top",
+  "pdl": "+18 PDL, Platina III (tela de fim de partida, não entra no vídeo por privacidade)",
+  "falas_do_bruno": ["Olha ele, todo empolgado, no mid lane.", "Que isso, hein, Bruno?", "É o que o Gomes diria."]
+ },
+ "longo": {
+  "arquivo": "saida/producao_2026-11-30/longo_veigar_mid_double_dragao.mp4",
+  "titulos": ["Eles se RENDERAM aos 15 minutos (22 x 10 pra nós) | Veigar mid",
+              "Double kill de Veigar no dragão… e o time deles desistiu aos 15"],
+  "descricao": "Veigar mid na ranqueada solo: vitória aos 15:50, com o time inimigo se rendendo e 22 x 10 no placar.\n\nOs lances da partida: a troca com o Pyke na rota, o double kill na luta do Dragão da Montanha (Syndra e Nasus) e a luta final até o nexus.\n\nNúmeros oficiais da partida: KDA 6/4/3 · 9.158 de dano em campeões · 120 de farm · dois dragões pro time · placar final 22 x 10.\n\nE você: Veigar é mais forte no mid ou no bot? Comenta aí.\n\n{CAPITULOS}\n\nA partida e eu somos reais; os cortes, as legendas e os cartões da edição foram feitos com ajuda de IA.\n\n#leagueoflegends #lol #veigar",
+  "capa": "saida/producao_2026-11-30/capa_longo_PROVISORIA.jpg (provisória; a capa no estilo aprovado depende do Codex)",
+  "publicar": "2026-12-01 22:00"
+ },
+ "shorts": [
+  {"arquivo": "saida/producao_2026-11-30/short_veigar_double_dragao.mp4",
+   "titulos": ["Double kill de Veigar na luta do dragão 🐉", "“Que isso, hein, Bruno?” (double kill de Veigar)"],
+   "descricao": "Veigar mid: double kill na Syndra e no Nasus na luta do Dragão da Montanha. A partida completa está no canal.\n\n#leagueoflegends #lol #veigar #shorts",
+   "publicar": "2026-12-06 21:00",
+   "tiktok": {"horario": "2026-12-06 20:00", "legenda": "Double kill de Veigar na luta do dragão 🐉 #leagueoflegends #lol #veigar #ia"}},
+  {"arquivo": "saida/producao_2026-11-30/short_veigar_rendicao.mp4",
+   "titulos": ["Eles se renderam aos 15 minutos 😳", "22 x 10 e o time deles desistiu aos 15"],
+   "descricao": "Veigar mid: os dois últimos kills, o nexus e a vitória aos 15:50, com o time inimigo se rendendo (22 x 10). A partida completa está no canal.\n\n#leagueoflegends #lol #veigar #shorts",
+   "publicar": "2026-12-07 21:00",
+   "tiktok": {"horario": "2026-12-07 20:00", "legenda": "Eles se renderam aos 15 minutos 😳 #leagueoflegends #lol #veigar #ia"}}
+ ],
+ "ia": false,
+ "observacoes": ["Vídeo relacionado dos 2 Shorts = este longo (só no YouTube Studio, depois que o longo estiver público).",
+                 "Sem selo de IA (Bruno 27/11). Sem música: a trilha licenciada precisa ser baixada de novo da Biblioteca de Áudio do YouTube."]
+}

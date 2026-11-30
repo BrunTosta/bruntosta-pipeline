@@ -1,0 +1,28 @@
+{
+ "gancho": "Entre 00:00 e 00:02, o texto no topo anuncia 'DOUBLE KILL DE VEIGAR NA LUTA DO DRAGÃO' enquanto o Veigar se aproxima do pit do dragão, gerando expectativa para a luta que começa aos 00:03.",
+ "tempo_morto": [
+  {
+   "de": 14,
+   "ate": 19,
+   "motivo": "Após pegar o dragão e o double kill, o Veigar apenas limpa a wave no mid sem lutas ou falas relevantes até 00:19."
+  }
+ ],
+ "problemas": [],
+ "momentos_fortes": [
+  {
+   "segundo": 7,
+   "o_que": "Abate (kill) na Syndra com aviso na tela."
+  },
+  {
+   "segundo": 10,
+   "o_que": "Abate (kill) no Nasus garantindo o Double Kill."
+  },
+  {
+   "segundo": 13,
+   "o_que": "Equipe abate e garante o Dragão da Montanha."
+  }
+ ],
+ "nota": 8,
+ "mudanca_principal": "Cortar o trecho de farm no mid entre 00:15 e 00:18 para manter o ritmo acelerado diretamente até a pergunta final de engajamento.",
+ "fidelidade": "Totalmente fiel aos FATOS fornecidos (Double Kill Syndra/Nasus no dragão, falas do Bruno idênticas à transcrição)."
+}

@@ -1,0 +1,35 @@
+{
+ "video": "short_veigar_rendicao",
+ "itens": [
+  {
+   "origem": "gemini",
+   "critica": "Mudança principal: Cortar o trecho de recall e farm entre 00:06 e 00:14 para manter o ritmo acelerado de combate e retenção de público.",
+   "decisao": "adiado",
+   "motivo": "Enxugar o recall/farm de 6–14 s é plausível (sem fala nesse trecho). Bruno pediu em 30/11 para preservar os arquivos desta produção; proposta vai para a prévia e só entra se ele quiser."
+  },
+  {
+   "origem": "gemini",
+   "critica": "Tempo morto 6–14 s: Animação de retorno (recall) e farm de minions no mid sem engajamento ou combate direto.",
+   "decisao": "adiado",
+   "motivo": "Mesmo trecho 6–14 s. Bruno pediu em 30/11 para preservar os arquivos desta produção; proposta vai para a prévia e só entra se ele quiser."
+  },
+  {
+   "origem": "codex",
+   "critica": "**00:06–00:14** — Enxugar o recall e o farm. Preservar qualquer fala ou reação que renda no trecho e cortar a espera.",
+   "decisao": "adiado",
+   "motivo": "Mesmo trecho 6–14 s. Bruno pediu em 30/11 para preservar os arquivos desta produção; proposta vai para a prévia e só entra se ele quiser."
+  },
+  {
+   "origem": "codex",
+   "critica": "**00:00–00:03** — Trocar a legenda fixa por **“Renderam aos 15:50”** e posicioná-la fora do HUD e da webcam. A frase fica mais curta e usa o tempo exato da partida.",
+   "decisao": "adiado",
+   "motivo": "Trocar o gancho por 'Renderam aos 15:50' (tempo exato, confere com a Riot). Bruno pediu em 30/11 para preservar os arquivos desta produção; proposta vai para a prévia e só entra se ele quiser."
+  },
+  {
+   "origem": "codex",
+   "critica": "**00:49** — Se houver reação do Bruno na webcam, deixar esse instante respirar no enquadramento original antes de encerrar. A própria reação fecha a piada.",
+   "decisao": "rejeitado",
+   "motivo": "Não há reação do Bruno na webcam no fim desta partida (ele quase não falou; transcrição só tem 3 falas, todas antes)."
+  }
+ ]
+}
