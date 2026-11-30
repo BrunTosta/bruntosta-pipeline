@@ -1,6 +1,7 @@
 # Continuidade do BrunTosta
 
-- Leia o README e a ficha da produção antes de editar.
+- Abra o repositório remoto e consulte a versão atual da `main`, o README, a ficha da produção e os pull requests e issues relevantes antes de editar. Atualize as referências remotas se estiver trabalhando num clone local.
+- Siga a [passagem entre assistentes](docs/continuidade.md) ao iniciar, retomar ou encerrar uma sessão.
 - Importe scripts do projeto original com caminhos relativos. Revise os arquivos e suas dependências antes de incluí-los e registre a origem e os testes feitos.
 - Guarde decisões e pendências na ficha ou em uma issue. Use uma branch e um pull request para cada mudança revisável.
 - Referencie gravações, masters e trilhas pelo nome e pela localização no backup. Use somente links com o acesso adequado.

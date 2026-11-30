@@ -2,6 +2,8 @@
 
 Abra o [guia de restauração](docs/restauracao.md) para reinstalar o pipeline. Abra o [índice de produções](producoes/README.md) para localizar mídias, textos e aprovações.
 
+Para retomar o projeto em outro assistente ou computador, siga a [passagem entre assistentes](docs/continuidade.md).
+
 | Pasta | Conteúdo |
 |---|---|
 | [pipeline](pipeline/README.md) | Ferramentas compartilhadas entre produções |
