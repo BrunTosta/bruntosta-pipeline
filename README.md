@@ -2,8 +2,6 @@
 
 Abra o [guia de restauração](docs/restauracao.md) para reinstalar o pipeline. Abra o [índice de produções](producoes/README.md) para localizar mídias, textos e aprovações.
 
-Consulte as [referências externas e contribuições](docs/referencias-e-contribuicoes.md) para avaliar ferramentas da comunidade e documentar integrações.
-
 | Pasta | Conteúdo |
 |---|---|
 | [pipeline](pipeline/README.md) | Ferramentas compartilhadas entre produções |
