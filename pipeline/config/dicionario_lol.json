@@ -1,0 +1,38 @@
+{
+ "_info": "Dicionário LoL das legendas (Arquitetura v2, 09/11). 'frases' corrige sequências de palavras do Whisper (minúsculas, sem pontuação); 'palavras' corrige palavra a palavra; 'falas_do_jogo' são falas da dublagem/locutor do LoL que NUNCA entram na legenda (comparação sem acentos e em minúsculas). Acrescentar aqui cada correção nova pedida pelo Bruno.",
+ "frases": {
+  "dr no": "dei R no",
+  "de r": "dei R",
+  "dei que": "dei Q",
+  "dar que": "dei Q",
+  "dei e": "dei E",
+  "dei w": "dei W"
+ },
+ "palavras": {
+  "dr": "dei R",
+  "veiga": "Veigar",
+  "estacar": "stackar",
+  "estaque": "stack",
+  "estaques": "stacks",
+  "estacando": "stackando"
+ },
+ "falas_do_jogo": [
+  "eu sou sua salvacao",
+  "voce eliminou um inimigo",
+  "inimigo abatido",
+  "aliado abatido",
+  "voce foi abatido",
+  "tropas liberadas",
+  "bem-vindo a summoner",
+  "bem vindo a summoner",
+  "primeiro abate",
+  "abate duplo",
+  "abate triplo",
+  "um inimigo foi abatido",
+  "uma torre foi destruida",
+  "sua torre foi destruida",
+  "inibidor destruido",
+  "vitoria",
+  "derrota"
+ ]
+}

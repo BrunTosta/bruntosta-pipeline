@@ -1,0 +1,27 @@
+{
+ "_info": "Cores dos cards e transições do kit (kit_hf.py), uma entrada por campeão (nome do Data Dragon em minúsculas, sem espaços: 'missfortune'). Campeão sem tema usa 'padrao' (azul e dourado hextech do LoL). Pedido do Bruno, 03/11: cada campeão com o seu estilo, escuro.",
+ "veigar": {
+  "_estilo": "vazio roxo + dourado hextech + amarelo dos olhos do Veigar; partículas de magia a subir",
+  "vazio": "#0B0318", "fundo": "rgba(7, 2, 16, 0.88)", "fundo2": "rgba(30, 10, 58, 0.92)",
+  "cor": "#8A4DFF", "cor_rgb": "138, 77, 255", "funda": "#22084A",
+  "ouro": "#C8AA6E", "brilho": "#FFD84A", "brilho_rgb": "255, 216, 74",
+  "heroi_de": "#FFF3B0", "heroi_ate": "#FFC21A",
+  "particulas": ["#8A4DFF", "#B98CFF", "#FFD84A", "#5A22C9"], "sobe": true
+ },
+ "missfortune": {
+  "_estilo": "carmesim + ouro pirata; faíscas de tiro a cair",
+  "vazio": "#140306", "fundo": "rgba(20, 3, 6, 0.88)", "fundo2": "rgba(64, 6, 14, 0.92)",
+  "cor": "#E0233F", "cor_rgb": "224, 35, 63", "funda": "#4A0610",
+  "ouro": "#E8C170", "brilho": "#FFB547", "brilho_rgb": "255, 181, 71",
+  "heroi_de": "#FFFFFF", "heroi_ate": "#F2C46D",
+  "particulas": ["#FFB547", "#FF6A2B", "#FFE2A0", "#E0233F"], "sobe": false
+ },
+ "padrao": {
+  "_estilo": "interface do LoL: azul-noite + dourado hextech + ciano",
+  "vazio": "#010A13", "fundo": "rgba(1, 10, 19, 0.88)", "fundo2": "rgba(9, 32, 48, 0.92)",
+  "cor": "#0AC8B9", "cor_rgb": "10, 200, 185", "funda": "#0A323C",
+  "ouro": "#C8AA6E", "brilho": "#F0E6D2", "brilho_rgb": "240, 230, 210",
+  "heroi_de": "#F0E6D2", "heroi_ate": "#C8AA6E",
+  "particulas": ["#0AC8B9", "#C8AA6E", "#F0E6D2", "#005A82"], "sobe": true
+ }
+}

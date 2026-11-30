@@ -1,0 +1,8 @@
+# Modo história (Histórias do Turno). O teleprompter segue estes 5 passos e se adapta à história que o Bruno contar.
+TEMA: Modo história: contar uma história inusitada ou como foi o meu dia (vídeo de história com partida de LoL ao fundo)
+- Gancho: começar pelo momento mais louco da história, em uma frase
+- Contexto rápido: que dia era, que turno, onde eu estava
+- O problema: o momento estranho ou difícil
+- A virada: o que aconteceu de inesperado
+- O final: como terminou e o que eu tirei disso
+- Pergunta para a galera: já aconteceu algo parecido com vocês?

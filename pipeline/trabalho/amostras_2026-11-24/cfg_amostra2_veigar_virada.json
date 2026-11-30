@@ -1,0 +1,25 @@
+{
+ "proj": "2026-11-24_23-47-36",
+ "rec": "entrada/2026-11-24 23-47-36.mp4",
+ "cam": "entrada/CAM_2026-11-24_23-47-36.mp4",
+ "inicio_gravacao_relogio": "23:47:36",
+ "corrige": [],
+ "legenda": "D",
+ "out": "saida/amostras_2026-11-24",
+ "jogo": 3,
+ "nome": "amostra2_veigar_virada",
+ "tmp": "trabalho/amostras_2026-11-24/amostra2_veigar_virada",
+ "ritmo": "trabalho/amostras_2026-11-24/ritmo_amostra2_veigar_virada.json",
+ "abertura": [
+  "25:33:01",
+  "25:33:15"
+ ],
+ "gancho": "A TRISTANA TAVA FORTE…\nE O VEIGAR VIROU",
+ "capitulos": [
+  [
+   "25:22:19",
+   "A VIRADA\nCOMEÇA AQUI"
+  ]
+ ],
+ "riot_atraso_s": 3.0
+}

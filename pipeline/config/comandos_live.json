@@ -1,0 +1,5 @@
+{
+  "ao_morrer": "alternar",
+  "comandos_chat": true,
+  "_ajuda": "ao_morrer: alternar (piada, depois curiosidade) | piada | curiosidade | nada. comandos_chat: true liga os comandos do chat (!piada, !curiosidade, !rita, !gomes, !comandos); false desliga. Moderador do chat muda o ao_morrer com '!morte piada', '!morte curiosidade', '!morte alternar' ou '!morte desliga'."
+}
