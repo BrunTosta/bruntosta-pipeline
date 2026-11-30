@@ -1,8 +1,12 @@
 {
  "data": "2026-11-30",
- "aprovado": false,
+ "aprovado": true,
  "producao": "veigar_2026-11-30",
- "aprovacao": "à espera do Bruno. Horários em Lisboa (22:00 = 19:00 BRT; 21:00 = 18:00 BRT), depois da fila já agendada até 05/12; conferir a agenda real do canal antes (token do YouTube a refazer).",
+ "aprovacao": {
+  "texto_do_bruno": "aprovado",
+  "quando": "2026-11-30T14:31:21",
+  "contexto": "aprovou depois de confirmar a capa A2 (\"Fica a A2\"); horários do lote como propostos"
+ },
  "observacoes": [
   "Vídeo relacionado dos 2 Shorts = este longo (só no YouTube Studio, depois que o longo estiver público).",
   "Sem selo de IA (Bruno 27/11). Sem música: a trilha licenciada precisa ser baixada de novo da Biblioteca de Áudio do YouTube."

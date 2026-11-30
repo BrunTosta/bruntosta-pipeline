@@ -11,11 +11,11 @@
 
 | Entrega | Plataforma | Arquivo | Horário proposto (Lisboa) | Status | Link publicado |
 |---|---|---|---|---|---|
-| Longo v3 (5:17) | YouTube | `longo_veigar_mid_double_dragao.mp4` (capa `capa_longo.jpg`) | 01/12/2026, 22h | Revisado; aguarda aprovação | — |
-| Double kill (22 s) | YouTube Shorts | `short_veigar_double_dragao.mp4` | 06/12/2026, 21h | Revisado; aguarda aprovação | — |
-| Rendição v2 (46,6 s) | YouTube Shorts | `short_veigar_rendicao.mp4` | 07/12/2026, 21h | Revisado; aguarda aprovação | — |
-| Double kill | TikTok | `short_veigar_double_dragao.mp4` | 06/12/2026, 20h | Revisado; aguarda aprovação | — |
-| Rendição v2 | TikTok | `short_veigar_rendicao.mp4` | 07/12/2026, 20h | Revisado; aguarda aprovação | — |
+| Longo v3 (5:17) | YouTube | `longo_veigar_mid_double_dragao.mp4` (capa `capa_longo.jpg`) | 01/12/2026, 22h | **Agendado** (privado até a hora) | https://youtu.be/cOiwMZ87MCM |
+| Double kill (22 s) | YouTube Shorts | `short_veigar_double_dragao.mp4` | 06/12/2026, 21h | **Agendado** | https://youtube.com/shorts/z_RH3_KRgG8 |
+| Rendição v2 (46,6 s) | YouTube Shorts | `short_veigar_rendicao.mp4` | 07/12/2026, 21h | **Agendado** | https://youtube.com/shorts/UycFwNc6FJg |
+| Double kill | TikTok | `short_veigar_double_dragao.mp4` | 06/12/2026, 20h | Pronto; o Bruno arrasta no TikTok Studio | — |
+| Rendição v2 | TikTok | `short_veigar_rendicao.mp4` | 07/12/2026, 20h | Pronto; o Bruno arrasta no TikTok Studio | — |
 
 **Agenda do canal** (lida em 30/11): 6 Shorts agendados de 30/11 a 05/12, sempre às 21:00. Os horários propostos acima não batem com nenhum deles.
 
@@ -60,10 +60,10 @@ O Bruno não quer usar mais o HD externo. Depois que o SSD antigo (D:) for forma
 - [x] Música nos time-lapses do longo (v3).
 - [ ] Comprovante das 3 faixas usadas no YouTube Studio → Biblioteca de áudio (coluna "Atribuição"); se pedir crédito, pôr na descrição. A descrição já diz "Música dos time-lapses: Biblioteca de Áudio do YouTube".
 - [ ] Conferir capítulos, créditos e textos finais na prévia. Capítulos atuais: 0:00, 0:21, 0:27, 0:39, 2:54, 4:04, 5:06.
-- [ ] Registrar o "aprovado" do Bruno e, depois de publicar, salvar os links por plataforma.
+- [x] "aprovado" do Bruno (30/11, depois de "Fica a A2") registrado no lote; agendados no YouTube e conferidos no canal (privado + publishAt certo, sem selo de IA, capa enviada); links acima.
 - [ ] Depois que o longo estiver público: ligar os dois Shorts a ele como "Vídeo relacionado" no YouTube Studio.
 
-**Aprovação:** pendente. Nada foi publicado nem agendado.
+**Aprovação:** "aprovado" do Bruno em 30/11. YouTube agendado pelo lote (`processar.py --publicar`). TikTok: o Bruno arrasta os 2 arquivos de `saida/tiktok/2026-11-30_veigar/` (legendas em `LEGENDAS.txt`, sem ligar "Conteúdo gerado por IA").
 
 ## Passagem
 
@@ -75,5 +75,5 @@ O Bruno não quer usar mais o HD externo. Depois que o SSD antigo (D:) for forma
   - música nos time-lapses (longo v3) e capa A2 escolhida.
 - **Verificações:** checklist CONCLUÍDA; 62/62 testes; agenda lida; Riot oficial igual ao cliente do LoL.
 - **Próxima ação:**
-  - **Bruno:** conferir as 3 faixas no Studio, ver a prévia e aprovar.
+  - **Bruno:** conferir as 3 faixas no Studio (crédito na descrição se pedir) antes de 01/12 22:00; agendar os 2 TikToks; depois de 01/12 22:00, ligar os 2 Shorts ao longo como "Vídeo relacionado".
   - **Claude ou Codex:** depois do "aprovado", publicar pelo lote.
