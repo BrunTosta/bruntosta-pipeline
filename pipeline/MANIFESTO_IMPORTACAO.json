@@ -1,5 +1,5 @@
 {
- "importado_em": "2026-11-30T13:55:42Z",
+ "importado_em": "2026-11-30T14:07:43Z",
  "origem": "projeto local bruntosta-pipeline (C:), restaurado em 29/11 e conferido com o HD antigo (D:) em 30/11",
  "arquivos": [
   {
@@ -1301,8 +1301,8 @@
   {
    "origem": "trabalho/producao_2026-11-30/capa_codex.py",
    "destino": "producoes/2026-11-30-veigar/scripts/capa_codex.py",
-   "bytes": 3182,
-   "sha256": "569d9743fe2d03a8b410203cafabef15d28d5d2ab9f5fc1c9c9607e1564604ad"
+   "bytes": 4803,
+   "sha256": "a931a7553c07c56075fb2f3da50e6180dabf1fb7585c979045e894d1f02b4401"
   },
   {
    "origem": "trabalho/producao_2026-11-30/cartoes.py",
@@ -1319,8 +1319,8 @@
   {
    "origem": "trabalho/producao_2026-11-30/longo.py",
    "destino": "producoes/2026-11-30-veigar/scripts/longo.py",
-   "bytes": 18834,
-   "sha256": "4cae898e6720b33e5db0a1c41807c11d73b0d58bbfe035abd909da68d2309d02"
+   "bytes": 20656,
+   "sha256": "f86937064b4b0bba06bd7aa00f67aa393daee400a41ed263d9bb0601d82016cb"
   },
   {
    "origem": "trabalho/producao_2026-11-30/normaliza.py",
@@ -1331,8 +1331,8 @@
   {
    "origem": "trabalho/producao_2026-11-30/preparar_lote.py",
    "destino": "producoes/2026-11-30-veigar/scripts/preparar_lote.py",
-   "bytes": 3532,
-   "sha256": "91e52ffc1e8fcc99eff7b6f44a4d6dd7ae64740aadd0ac22b691c7f8f40393cd"
+   "bytes": 3692,
+   "sha256": "e17eb310879309373c72f3abeca68729b0bb73c0d4057a7bd0cd4cde0d65fb84"
   },
   {
    "origem": "trabalho/producao_2026-11-30/previa.py",
@@ -1355,8 +1355,8 @@
   {
    "origem": "trabalho/producao_2026-11-30/tratar_criticas.py",
    "destino": "producoes/2026-11-30-veigar/scripts/tratar_criticas.py",
-   "bytes": 4339,
-   "sha256": "fb64f2fae4780d9fdc57fb899ab3382ac2c509529aa327301ddea4e6bcd4563a"
+   "bytes": 4560,
+   "sha256": "708e318202c53d2db6bbb398f9014471729cc79e07df2748aa40ec36fb8dcd1f"
   }
  ],
  "observacao": "teleprompter.py e 'Iniciar teleprompter (documentario).bat' mudaram no projeto local às 13:23 de 30/11 por outra tarefa (documentário, PR #2); ficam fora deste PR."

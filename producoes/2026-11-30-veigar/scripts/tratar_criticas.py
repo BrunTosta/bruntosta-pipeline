@@ -29,20 +29,21 @@ DECISOES = {
                       "quebraria a cronologia e o fim no banner VITÓRIA."),
         ("rejeitado", "Bruno decidiu 'Manter' (30/11, decisão 2): chips de torre e assistência ficam."),
     ],
-    # v2 (30/11): decisão 4 do Bruno APLICADA (lapso da saída da base 10,8 s -> 4,0 s, 13,5x). Críticas da revisão da v2:
+    # v2 (30/11): decisão 4 do Bruno APLICADA (lapso da saída da base 10,8 s -> 4,0 s, 13,5x).
+    # v3 (30/11): v2 + música da Biblioteca de Áudio só nos 6 time-lapses. Críticas da revisão da v3:
     "longo_veigar_mid_double_dragao": [
-        ("rejeitado", "Bruno decidiu (30/11) parar de encurtar o longo: ele conta a partida inteira e está em 5:17 (mínimo 5 min). "
-                   "O longo tem 5:17, perto do mínimo de 5 min, e os lapsos já estão só no silêncio."),
-        ("rejeitado", "Webcam fixa no canto é o formato aprovado (rosto do Bruno, fundo desfocado); não cobre lance."),
-        ("rejeitado", "Cartão de runas com entrada seca marca a passagem da prévia para os dados (o próprio Codex discorda)."),
-        ("rejeitado", "32–39 s: Bruno decidiu parar de encurtar o longo (30/11)."),
-        ("rejeitado", "59–104 s: a maior parte já é lapso; Bruno decidiu parar de encurtar o longo (30/11)."),
-        ("rejeitado", "229–236 s: Bruno decidiu parar de encurtar o longo (30/11)."),
-        ("rejeitado", "349–356 s está fora do vídeo (o longo v2 tem 316,9 s): marcação errada do Gemini."),
-        ("rejeitado", "0:59–1:44: Bruno decidiu parar de encurtar o longo (30/11)."),
-        ("rejeitado", "Gancho que entrega o double: o Bruno manteve o mesmo padrão nos dois Shorts (decisões 2 e 3); "
-                      "o título do longo também promete o double/rendição."),
-        ("rejeitado", "0:32–0:39: Bruno decidiu parar de encurtar o longo (30/11)."),
+        ("rejeitado", "Reduzir caminhada/compras: Bruno decidiu parar de encurtar o longo (30/11)."),
+        ("rejeitado", "Queda aos 59 s é a transição planejada jogo -> música do time-lapse (pedido do Bruno: lapso com "
+                      "música de fundo). Medido: música nos lapsos -12,6 e -11,7 LUFS integrados x jogo a 100% -13,8 e "
+                      "-14,9; a queda de curto prazo dura ~1 s depois do whoosh. Não há fala do Bruno perto de 0:59."),
+        ("rejeitado", "341 s está fora do vídeo (o longo v3 tem 316,9 s); a legenda 'Que isso, hein, Bruno?' entra "
+                      "no início exato da fala na transcrição (13,3 s)."),
+        ("rejeitado", "32–42 s: Bruno decidiu parar de encurtar o longo (30/11)."),
+        ("rejeitado", "58–102 s: a maior parte já é time-lapse com música; Bruno decidiu parar de encurtar o longo (30/11)."),
+        ("rejeitado", "226–236 s: Bruno decidiu parar de encurtar o longo (30/11)."),
+        ("rejeitado", "0:58–1:42: Bruno decidiu parar de encurtar o longo (30/11). Não há fala do Bruno perto de 0:59; a variação de volume é a entrada da música."),
+        ("rejeitado", "0:32–0:42: Bruno decidiu parar de encurtar o longo (30/11)."),
+        ("rejeitado", "5:41 está fora do vídeo (316,9 s); a legenda 'Que isso' já está sincronizada com a transcrição."),
     ],
 }
 

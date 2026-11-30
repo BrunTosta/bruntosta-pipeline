@@ -61,6 +61,22 @@ ENQUETE = ("VEIGAR É MAIS FORTE NO…", ["A  MID", "B  BOT"])
 CONGELA = 4.3                                       # quadro do cartão FIM que fica parado sob a enquete
 SEGURA = 6.0
 
+# Música de fundo dos time-lapses (30/11): só faixas da Biblioteca de Áudio do YouTube com licença registrada em
+# assets/music/LICENCAS.md. Só no longo (YouTube); a licença não cobre o TikTok.
+MUSICA_DIR = RAIZ / "assets" / "music" / "biblioteca_2026-11-11"
+MUSICAS = [MUSICA_DIR / n for n in ("acao_Like_That__Anno_Domini_Beats.mp3", "acao_Getaway_Powder__DJ_Freedem.mp3",
+                                     "acao_Drop__Anno_Domini_Beats.mp3")]
+MUSICA_GANHO = 0.30
+USADAS, POS, _CACHE = [], {}, {}
+
+
+def musica(p):
+    if p not in _CACHE:
+        b = subprocess.run(["ffmpeg", "-v", "error", "-i", str(p), "-ac", "2", "-ar", str(SR), "-f", "f32le", "-"],
+                           capture_output=True, check=True).stdout
+        _CACHE[p] = np.frombuffer(b, "<f4").reshape(-1, 2)
+    return _CACHE[p]
+
 
 def run(*a, cwd=None):
     subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", *map(str, a)], check=True, cwd=cwd)
@@ -173,8 +189,22 @@ def audio(itens, total):
             idx = np.arange(len(vz))
             duck = (cs[np.minimum(idx + w // 2, len(vz))] - cs[np.maximum(idx - w // 2, 0)]) / w
             seg = jogo[int(a * SR):int(a * SR) + m] * (0.9 - 0.45 * np.clip(duck, 0, 1))[:, None] + voz[int(a * SR):int(a * SR) + m]
-        else:   # time lapse: jogo mudo, whoosh na entrada e na saída, tique leve marcando o avanço
+        else:   # time lapse: jogo mudo, música de fundo, whoosh na entrada e na saída, tique leve marcando o avanço
             seg = np.zeros((m, 2), np.float32)
+            # 30/11 (Bruno: "time-lapse com uma musiquinha de fundo correndo"): faixas da Biblioteca de Áudio do YouTube
+            # (assets/music/biblioteca_2026-11-11, LICENCAS.md), uma por lapso em rodízio, retomando de onde parou.
+            faixa_m = MUSICAS[len(USADAS) % len(MUSICAS)]
+            USADAS.append({"faixa": faixa_m.name, "out": it["out"], "dur": it["dur"]})
+            trilha = musica(faixa_m)
+            pos = POS.get(faixa_m.name, int(8 * SR))           # pula a introdução
+            tr = trilha[pos:pos + m]
+            if len(tr) < m:
+                tr = np.concatenate([tr, trilha[:m - len(tr)]])
+            POS[faixa_m.name] = (pos + m) % len(trilha)
+            env = np.ones(m, np.float32)
+            fi, fo = int(0.35 * SR), int(0.6 * SR)
+            env[:fi], env[-fo:] = np.linspace(0, 1, fi), np.linspace(1, 0, fo)
+            seg += tr * (MUSICA_GANHO * env)[:, None]
             for t, kk, g in [(0.0, "whoosh", 1.6), (max(0, it["dur"] - 0.55), "whoosh", 1.2)]:
                 s = fx[kk]() * g
                 i = int(t * SR)
@@ -338,7 +368,8 @@ def main():
         "-maxrate", "30M", "-bufsize", "40M", "-pix_fmt", "yuv420p", "-r", str(FPS), "-g", str(FPS * 2),
         "-c:a", "aac", "-b:a", "320k", "-movflags", "+faststart", final, cwd=TMP)
     roteiro = [{k: (str(v) if isinstance(v, Path) else v) for k, v in it.items()} for it in itens]
-    (TMP / "roteiro.json").write_text(json.dumps({"total": total, "trechos": roteiro}, ensure_ascii=False, indent=1), encoding="utf-8")
+    (TMP / "roteiro.json").write_text(json.dumps({"total": total, "trechos": roteiro, "musica_lapsos": USADAS},
+                                                 ensure_ascii=False, indent=1), encoding="utf-8")
     print(final, f"{dur(final):.1f} s")
 
 

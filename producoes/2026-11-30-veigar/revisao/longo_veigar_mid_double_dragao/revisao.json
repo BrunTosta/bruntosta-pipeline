@@ -1,31 +1,31 @@
 {
  "video": "saida\\producao_2026-11-30\\longo_veigar_mid_double_dragao.mp4",
- "quando": "2026-11-30T13:50:28",
+ "quando": "2026-11-30T14:06:01",
  "master": {
   "caminho": "saida/producao_2026-11-30/longo_veigar_mid_double_dragao.mp4",
   "classe": "MASTER",
-  "bytes": 773794706,
-  "modificado": "2026-11-30T13:44:55",
+  "bytes": 776020181,
+  "modificado": "2026-11-30T14:01:09",
   "largura": 1920,
   "altura": 1080,
   "fps": 60.0,
   "codec": "h264 High",
   "bitrate_video_kbps": 19267,
   "duracao_s": 316.917,
-  "sha256": "c1d368e535c70007c831beddae501db68ff3e44442cc15c4e066a8d75a4e9886"
+  "sha256": "c438db21d9791bf7b169acce07c9a0fda1a68410d49c9dd1c723b2cba148cada"
  },
  "copia_revisada_pelo_gemini": {
-  "caminho": "trabalho/estudio/longo_veigar_mid_double_dragao/_rev720_longo_veigar_mid_double_dragao_c1d368e535c7.mp4",
+  "caminho": "trabalho/estudio/longo_veigar_mid_double_dragao/_rev720_longo_veigar_mid_double_dragao_c438db21d979.mp4",
   "classe": "PREVIEW",
-  "bytes": 107220862,
-  "modificado": "2026-11-30T13:46:38",
+  "bytes": 108043167,
+  "modificado": "2026-11-30T14:02:58",
   "largura": 1280,
   "altura": 720,
   "fps": 30.0,
   "codec": "h264 High",
   "bitrate_video_kbps": 2594,
   "duracao_s": 316.933,
-  "sha256": "502d8b84315f022009c2b2868819f419e89abdd02c3c17f72235a1b7a294a881"
+  "sha256": "c7726e312d504cd640270c29d6961ee163b315fb072555435a11b998f2563a25"
  },
  "gemini_media_resolution": "normal",
  "papeis": {
@@ -35,6 +35,8 @@
  },
  "modelo_gemini": "gemini-3.1-flash-lite",
  "nota_gemini": 8,
- "mudanca_principal": "Reduzir os tempos mortos com cortes rápidos ou edição dinâmica entre as lutas para manter o engajamento.",
- "linguagem": []
+ "mudanca_principal": "Reduzir os tempos mortos de caminhada e compra de itens, mantendo o foco exclusivo nas lutas e jogadas decisivas.",
+ "linguagem": [
+  "'eliminação' -> usar 'kill'"
+ ]
 }

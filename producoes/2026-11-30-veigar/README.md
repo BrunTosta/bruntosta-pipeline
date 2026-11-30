@@ -11,7 +11,7 @@
 
 | Entrega | Plataforma | Arquivo | Horário proposto (Lisboa) | Status | Link publicado |
 |---|---|---|---|---|---|
-| Longo v2 (5:17) | YouTube | `longo_veigar_mid_double_dragao.mp4` | 01/12/2026, 22h | Revisado; aguarda capa e aprovação | — |
+| Longo v3 (5:17) | YouTube | `longo_veigar_mid_double_dragao.mp4` (capa `capa_longo.jpg`) | 01/12/2026, 22h | Revisado; aguarda aprovação | — |
 | Double kill (22 s) | YouTube Shorts | `short_veigar_double_dragao.mp4` | 06/12/2026, 21h | Revisado; aguarda aprovação | — |
 | Rendição v2 (46,6 s) | YouTube Shorts | `short_veigar_rendicao.mp4` | 07/12/2026, 21h | Revisado; aguarda aprovação | — |
 | Double kill | TikTok | `short_veigar_double_dragao.mp4` | 06/12/2026, 20h | Revisado; aguarda aprovação | — |
@@ -24,8 +24,8 @@
 | O quê | Local |
 |---|---|
 | Gravação bruta (`2026-11-30 01-49-46.mp4`, 1,8 GB) | `C:\Users\brunn\Videos\bruntosta-pipeline\entrada\` |
-| Masters atuais (v2 do longo e da rendição), capa provisória e `previa.html` | `C:\...\bruntosta-pipeline\saida\producao_2026-11-30\` |
-| Versões anteriores (v1 do longo e da rendição) | `C:\...\saida\producao_2026-11-30\anterior\` e `saida\tiktok\2026-11-30_veigar\anterior\` |
+| Masters atuais (longo v3, rendição v2), capa definitiva `capa_longo.jpg`, capa provisória e `previa.html` | `C:\...\bruntosta-pipeline\saida\producao_2026-11-30\` |
+| Versões anteriores (longo v1 e v2, rendição v1) | `C:\...\saida\producao_2026-11-30\anterior\` e `saida\tiktok\2026-11-30_veigar\anterior\` |
 | Arquivos e legendas do TikTok | `C:\...\bruntosta-pipeline\saida\tiktok\2026-11-30_veigar\` |
 | Transcrição, `kda.json`, dados da Riot | `C:\...\bruntosta-pipeline\trabalho\2026-11-30_01-49-46\` |
 | Cópias de revisão e quadros conferidos | `C:\...\bruntosta-pipeline\trabalho\estudio\<vídeo>\` |
@@ -44,9 +44,10 @@ O Bruno não quer usar mais o HD externo. Depois que o SSD antigo (D:) for forma
 | 3 | Short do double: trocar o gancho | **Manter** | "DOUBLE KILL DE VEIGAR NA LUTA DO DRAGÃO" fica |
 | 4 | Longo: lapso da saída da base (0:39–0:49) | **Encurtar para 4 s** | Lapso de 5× para 13,5× (10,8 s para 4,0 s), com o selo de velocidade correto; longo de 5:24 para 5:17; revisado de novo (Gemini 8, Codex 7) |
 | 5 | Longo: mais cortes no farm e nas rotações | **Parar de encurtar** | O longo conta a partida inteira e está perto do mínimo de 5 min; as críticas de corte foram encerradas |
-| 6 | Capa definitiva | **Gerar 2 opções** | Em andamento: Codex, no estilo "CARREGANDO" (`scripts/capa_codex.py`) |
+| 6 | Capa definitiva | **Opção A**, depois **com os inimigos reais na jaula** | Codex no estilo "CARREGANDO" (`scripts/capa_codex.py`): opção A "RENDERAM" escolhida; a pedido do Bruno virou a A2, com os 5 inimigos reais da partida (Aatrox, Nasus, Syndra, Caitlyn, Pyke, conferidos pela API oficial) agitando bandeiras brancas. `imagens/capa_veigar_2026-11-30/opcao_A2.png` → `capa_longo.jpg` (1280x720, 565 KB) |
+| — | Música nos time-lapses (regra do Bruno: lapso com música de fundo, não corte seco) | **Pode colocar** | Longo v3: Like That, Getaway Powder e Drop (Biblioteca de Áudio) a 30% só nos 6 time-lapses; −14,4 LUFS, pico −1,4 dBTP; música nos lapsos −12,6/−11,7 LUFS x jogo −13,8/−14,9. Revisado de novo (9 críticas, todas recusadas com motivo) |
 
-**Regra de ritmo do longo** (reforçada pelo Bruno em 30/11): nos momentos sem luta e sem emoção, usar time-lapse com música de fundo, não corte seco. No longo, todos os trechos acelerados são time-lapse (5× e um de 13,5×). Hoje eles estão **sem música**, só com whoosh e tique, porque a trilha licenciada se perdeu.
+**Regra de ritmo do longo** (reforçada pelo Bruno em 30/11): nos momentos sem luta e sem emoção, usar time-lapse com música de fundo, não corte seco. No longo, todos os trechos acelerados são time-lapse (5× e um de 13,5×), agora com música de fundo (v3). O único corte seco foi no Short da rendição (decisão 1).
 
 **Checklist:** `producao.py checar veigar_2026-11-30` = CONCLUÍDA, com as 3 revisões no master atual e as críticas tratadas.
 
@@ -55,8 +56,9 @@ O Bruno não quer usar mais o HD externo. Depois que o SSD antigo (D:) for forma
 - [x] Reconectar Gemini e Codex e concluir a revisão.
 - [x] Decidir as propostas da revisão (decisões 1 a 5).
 - [x] Validar a agenda real do canal e os horários.
-- [ ] Capa definitiva: escolher entre as 2 opções do Codex ou ficar com a provisória.
-- [ ] Música nos time-lapses do longo: 9 faixas da Biblioteca de Áudio foram recuperadas, mas falta o comprovante de licença de cada uma (`assets/music/LICENCAS.md`).
+- [x] Capa definitiva: A2 (opção A com os inimigos reais).
+- [x] Música nos time-lapses do longo (v3).
+- [ ] Comprovante das 3 faixas usadas no YouTube Studio → Biblioteca de áudio (coluna "Atribuição"); se pedir crédito, pôr na descrição. A descrição já diz "Música dos time-lapses: Biblioteca de Áudio do YouTube".
 - [ ] Conferir capítulos, créditos e textos finais na prévia. Capítulos atuais: 0:00, 0:21, 0:27, 0:39, 2:54, 4:04, 5:06.
 - [ ] Registrar o "aprovado" do Bruno e, depois de publicar, salvar os links por plataforma.
 - [ ] Depois que o longo estiver público: ligar os dois Shorts a ele como "Vídeo relacionado" no YouTube Studio.
@@ -70,8 +72,8 @@ O Bruno não quer usar mais o HD externo. Depois que o SSD antigo (D:) for forma
   - backup verificado;
   - decisões 1 a 5 aplicadas;
   - v2 do longo e da rendição renderizadas, revisadas e com checagem técnica;
-  - capa em geração.
+  - música nos time-lapses (longo v3) e capa A2 escolhida.
 - **Verificações:** checklist CONCLUÍDA; 62/62 testes; agenda lida; Riot oficial igual ao cliente do LoL.
 - **Próxima ação:**
-  - **Bruno:** escolher a capa, decidir a música nos time-lapses e aprovar.
+  - **Bruno:** conferir as 3 faixas no Studio, ver a prévia e aprovar.
   - **Claude ou Codex:** depois do "aprovado", publicar pelo lote.

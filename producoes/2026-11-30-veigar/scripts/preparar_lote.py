@@ -31,11 +31,13 @@ capitulos = "Capítulos:\n" + "\n".join(f"{mmss(t)} {n}" for t, n in caps)
 
 lg = T["longo"]
 desc_longo = lg["descricao"].replace("{CAPITULOS}", capitulos) + \
-    "\n\n🖼️ Miniatura: montada com uma foto minha e um quadro real da partida."
+    "\n\n🖼️ Miniatura: ilustração feita com IA a partir de fotos minhas, sobre a rendição real desta partida." + \
+    "\n🎵 Música dos time-lapses: Biblioteca de Áudio do YouTube."
 itens = [{"projeto": "2026-11-30_01-49-46", "tipo": "longo", "ficheiro": lg["arquivo"], "titulo": lg["titulos"][0],
           "titulo_alternativo": lg["titulos"][1], "descricao": desc_longo,
           "tags": ["League of Legends", "LoL", "Veigar", "Veigar mid", "ranqueada"],
-          "thumbnail": "saida/producao_2026-11-30/capa_longo_PROVISORIA.jpg", "modo": "agendar", "publicar": lg["publicar"],
+          "thumbnail": "saida/producao_2026-11-30/capa_longo.jpg",  # 30/11: opção A do Codex, escolhida pelo Bruno
+          "modo": "agendar", "publicar": lg["publicar"],
           "ia": False, "master": integridade.ficha(RAIZ / lg["arquivo"])}]
 for s in T["shorts"]:
     itens.append({"projeto": "2026-11-30_01-49-46", "tipo": "short", "ficheiro": s["arquivo"],

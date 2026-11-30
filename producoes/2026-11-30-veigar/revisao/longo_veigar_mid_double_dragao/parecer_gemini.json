@@ -1,58 +1,49 @@
 {
- "gancho": "Aos 0:00 o título 'DOUBLE KILL NA LUTA DO DRAGÃO' aparece sobre a jogada.",
+ "gancho": "Aos 0:00 o vídeo começa com uma Double Kill na luta do dragão, capturando a atenção imediata com ação de alta intensidade.",
  "tempo_morto": [
   {
    "de": 32,
-   "ate": 39,
-   "motivo": "Período de deslocamento sem ações de combate ou interações relevantes."
+   "ate": 42,
+   "motivo": "O campeão caminha do mid para o rio sem que nada aconteça."
   },
   {
-   "de": 59,
-   "ate": 104,
-   "motivo": "Fase de rota prolongada com foco apenas em farm, sem interações de combate impactantes."
+   "de": 58,
+   "ate": 102,
+   "motivo": "Período longo de deslocamento e farm passivo sem interações relevantes."
   },
   {
-   "de": 229,
+   "de": 226,
    "ate": 236,
-   "motivo": "Período de retorno à base e movimentação pelo mapa sem conflitos."
-  },
-  {
-   "de": 349,
-   "ate": 356,
-   "motivo": "Fase de movimentação e farm sem impacto imediato."
+   "motivo": "O jogador retorna à base e compra itens, gerando uma quebra no ritmo da ação."
   }
  ],
  "problemas": [
   {
-   "segundo": 0,
-   "tipo": "visual",
-   "descricao": "A webcam está sobreposta a informações do HUD e se mantém fixa."
+   "segundo": 59,
+   "tipo": "audio",
+   "descricao": "O áudio de jogo apresenta uma queda notável de volume que distrai da narração do Bruno."
   },
   {
-   "segundo": 22,
-   "tipo": "sincronia",
-   "descricao": "As informações de 'DADOS OFICIAIS DA RIOT' aparecem abruptamente sem transição."
+   "segundo": 341,
+   "tipo": "legenda",
+   "descricao": "A legenda 'Que isso, hein, Bruno?' aparece com leve atraso em relação à fala do streamer."
   }
  ],
  "momentos_fortes": [
   {
    "segundo": 1,
-   "o_que": "Ação intensa na luta do dragão."
+   "o_que": "Double Kill na luta do Dragão."
   },
   {
-   "segundo": 13,
-   "o_que": "Double kill na Syndra e no Nasus."
+   "segundo": 322,
+   "o_que": "Outplay no dragão com a eliminação da Syndra e Nasus."
   },
   {
-   "segundo": 215,
-   "o_que": "Kill no Aatrox."
-  },
-  {
-   "segundo": 412,
-   "o_que": "Team fight decisiva no topo."
+   "segundo": 433,
+   "o_que": "Teamfight decisiva que leva à rendição inimiga."
   }
  ],
  "nota": 8,
- "mudanca_principal": "Reduzir os tempos mortos com cortes rápidos ou edição dinâmica entre as lutas para manter o engajamento.",
- "fidelidade": "As informações estão alinhadas com os fatos fornecidos; não há contradições."
+ "mudanca_principal": "Reduzir os tempos mortos de caminhada e compra de itens, mantendo o foco exclusivo nas lutas e jogadas decisivas.",
+ "fidelidade": "Não há contradições; o vídeo é totalmente fiel aos fatos relatados, seguindo rigorosamente as estatísticas e as falas apresentadas."
 }

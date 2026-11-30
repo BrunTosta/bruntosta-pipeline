@@ -1,21 +1,21 @@
 {
- "quando": "2026-11-30T13:45:22",
+ "quando": "2026-11-30T14:01:38",
  "feito_por": "checagem técnica local (ffmpeg/ffprobe), não IA",
  "master": {
   "caminho": "saida/producao_2026-11-30/longo_veigar_mid_double_dragao.mp4",
   "classe": "MASTER",
-  "bytes": 773794706,
-  "modificado": "2026-11-30T13:44:55",
+  "bytes": 776020181,
+  "modificado": "2026-11-30T14:01:09",
   "largura": 1920,
   "altura": 1080,
   "fps": 60.0,
   "codec": "h264 High",
   "bitrate_video_kbps": 19267,
   "duracao_s": 316.917,
-  "sha256": "c1d368e535c70007c831beddae501db68ff3e44442cc15c4e066a8d75a4e9886"
+  "sha256": "c438db21d9791bf7b169acce07c9a0fda1a68410d49c9dd1c723b2cba148cada"
  },
  "medidas": {
-  "lufs_integrado": -14.8,
+  "lufs_integrado": -14.4,
   "true_peak_dbtp": -1.4,
   "inicio_av_s": 0.0,
   "dif_duracao_av_s": 0.0003,
@@ -41,21 +41,20 @@
  "automatico_ok": true,
  "quadros_resolucao_original": [
   "trabalho/estudio/longo_veigar_mid_double_dragao/quadros_master/q_0001.00.png",
-  "trabalho/estudio/longo_veigar_mid_double_dragao/quadros_master/q_0038.00.png",
-  "trabalho/estudio/longo_veigar_mid_double_dragao/quadros_master/q_0040.50.png",
-  "trabalho/estudio/longo_veigar_mid_double_dragao/quadros_master/q_0043.50.png",
+  "trabalho/estudio/longo_veigar_mid_double_dragao/quadros_master/q_0040.00.png",
+  "trabalho/estudio/longo_veigar_mid_double_dragao/quadros_master/q_0060.00.png",
   "trabalho/estudio/longo_veigar_mid_double_dragao/quadros_master/q_0061.00.png",
   "trabalho/estudio/longo_veigar_mid_double_dragao/quadros_master/q_0121.00.png",
+  "trabalho/estudio/longo_veigar_mid_double_dragao/quadros_master/q_0180.00.png",
   "trabalho/estudio/longo_veigar_mid_double_dragao/quadros_master/q_0181.00.png",
-  "trabalho/estudio/longo_veigar_mid_double_dragao/quadros_master/q_0200.00.png",
+  "trabalho/estudio/longo_veigar_mid_double_dragao/quadros_master/q_0230.00.png",
   "trabalho/estudio/longo_veigar_mid_double_dragao/quadros_master/q_0241.00.png",
-  "trabalho/estudio/longo_veigar_mid_double_dragao/quadros_master/q_0301.00.png",
-  "trabalho/estudio/longo_veigar_mid_double_dragao/quadros_master/q_0305.00.png"
+  "trabalho/estudio/longo_veigar_mid_double_dragao/quadros_master/q_0301.00.png"
  ],
  "inspecao_visual": {
-  "quando": "2026-11-30T13:45:40",
+  "quando": "2026-11-30T14:01:58",
   "ok": true,
-  "nota": "v2 316,9 s: lapso da saída da base 0:39-0:43 a 13,5x com capítulo e selo '13,5x 54 S EM 4 S' corretos; volta a 100% na rota aos 0:43; quadros 37-43 s, 200 s e 305 s conferidos; fim no banner VITÓRIA + cartão/enquete",
+  "nota": "v3 316,9 s: vídeo igual à v2; música da Biblioteca de Áudio só nos 6 time-lapses (Like That, Getaway Powder, Drop) com fade; lapso -12,5 LUFS x trecho 100% -12,1 LUFS; fala e lutas sem música",
   "feito_por": "Claude (coordenador), quadros PNG em resolução original"
  },
  "aprovado_tecnico": true,

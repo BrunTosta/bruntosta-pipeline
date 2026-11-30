@@ -39,7 +39,25 @@ OPCOES = {
         "fechado comemorando. Palavra amarela: DOUBLE"),
 }
 
+
+# A2 (30/11, Bruno escolheu A e pediu: "dentro da gaiola tivessem a persona dos reais campeões inimigos dessa partida").
+# Inimigos pela API oficial (EUW1_8061310579): Aatrox top, Nasus selva, Syndra mid, Caitlyn bot, Pyke suporte.
+INIMIGOS = ["Aatrox", "Nasus", "Syndra", "Caitlyn", "Pyke"]
+REFS_A2 = ([DEST / "opcao_A.png", RAIZ / "assets/rosto/ref_frente_1.jpg", RAIZ / "assets/rosto/ref_frente_2.jpg"]
+           + [DEST / "refs_inimigos" / f"{c}.jpg" for c in INIMIGOS])
+OPCOES["A2"] = (
+    "Refaça a PRIMEIRA imagem anexada (miniatura aprovada) mantendo TUDO igual: mesma composição, mesmo estilo de pintura "
+    "digital semi-realista, mesma palavra amarela 'RENDERAM' no canto superior esquerdo, mesmo Veigar flutuando acima "
+    "com o cajado (rosto na sombra do chapéu, só olhos amarelos), mesmo homem em primeiro plano à direita com a mão na "
+    "cabeça (use as fotos 2 e 3 para o rosto), mesma neve e mesma jaula verde de cristal. A ÚNICA mudança: dentro da "
+    "jaula, troque os soldados genéricos pelos CINCO campeões inimigos reais desta partida, reconhecíveis pelas artes "
+    "oficiais anexadas (imagens 4 a 8): Aatrox (guerreiro demoníaco alado com espada enorme), Nasus (guardião com "
+    "cabeça de chacal), Syndra (maga de cabelo branco com esferas escuras), Caitlyn (xerife de chapéu com rifle "
+    "longo) e Pyke (assassino afogado com arpão). Os cinco presos, derrotados e agitando BANDEIRAS BRANCAS de rendição, "
+    "com rostos e silhuetas legíveis em tamanho de celular. Nenhum outro texto além de 'RENDERAM'.")
+
 if __name__ == "__main__":
     for k in (sys.argv[1:] or ["A", "B"]):
-        p = agentes.codex_imagem(OPCOES[k], DEST / f"opcao_{k}.png", referencias=REFS, timeout=900, tarefa=f"capa-veigar-30-11-{k}")
+        refs = REFS_A2 if k == "A2" else REFS
+        p = agentes.codex_imagem(OPCOES[k], DEST / f"opcao_{k}.png", referencias=refs, timeout=900, tarefa=f"capa-veigar-30-11-{k}")
         print(k, p)
