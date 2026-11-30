@@ -1,20 +1,20 @@
 ## Narrativa
 
-O arco funciona como provocação e confirmação. A abertura em combate no top (00:00–00:03) adianta a rendição, e a explosão do Nexus (00:49) fecha a promessa. As kills no Pyke (00:20) e no Aatrox (00:36) sustentam a escalada. O maior risco de perder a galera vem em 00:06–00:14, quando o recall e o farm quebram o embalo.
+O arco funciona como resumo da partida. A abertura entrega a rendição em **0:00**, a luta ganha força em **0:13** e a animação de vitória fecha o vídeo em **0:43**. O risco de perder público está em **0:00–0:04**, quando o desfecho já foi revelado e as legendas de torre e assistência disputam atenção com a luta. O double kill de Veigar em Syndra e Nasus é o ponto alto confirmado da partida.
 
-Pela régua do guia, o corte já tem **cold open** e aplica **corte por função** nas lutas e na queda da torre. O recall é a exceção. Falta evidência de **reação real como punchline**. Se a webcam registrou uma reação no desfecho, ela pode dar ao final a graça que a legenda já antecipou.
+Pelo guia, o corte já abre direto na ação e mantém cenas com função clara, como a luta e a vitória. Falta o **cold open de 3–8 s com a melhor jogada**. O parecer também não confirma uma reação específica do Bruno que funcione como punchline.
 
 ## O que aplicar
 
-1. **00:06–00:14** — Enxugar o recall e o farm. Preservar qualquer fala ou reação que renda no trecho e cortar a espera.
-2. **00:00–00:03** — Trocar a legenda fixa por **“Renderam aos 15:50”** e posicioná-la fora do HUD e da webcam. A frase fica mais curta e usa o tempo exato da partida.
-3. **00:49** — Se houver reação do Bruno na webcam, deixar esse instante respirar no enquadramento original antes de encerrar. A própria reação fecha a piada.
+1. **0:00 e 0:13** — Abra com um trecho da sequência destacada em **0:13** para cumprir o cold open do guia. Deixe a rendição para o fechamento em **0:43**.
+2. **0:02 e 0:04** — Tire as legendas de torre e assistência. A primeira desvia o foco da luta e a segunda faz o público dividir a atenção no meio da ação. Preserve o HUD e a webcam.
 
 ## O que NÃO aplicar do parecer do Gemini
 
-- Descartar **“garantindo a limpeza da base”** em 00:36. Os fatos confirmam a kill no Aatrox e o placar de 22 x 10. A vitória veio por rendição.
-- Rever o selo de **“100% fiel”**. A abertura arredonda o tempo e a descrição da kill atribui a ela um efeito que os fatos não confirmam.
+- **Manter a rendição como gancho.** Ela entrega a surpresa. Se o tempo aparecer no fechamento, use **15:50 de partida**, confirmado nos fatos.
+- **Tratar todo o trecho de 0:00 a 0:04 como tempo morto.** O próprio parecer descreve uma luta em andamento. O ajuste é tirar o excesso de texto e usar a ação como gancho.
+- **Tratar “torre do top” como erro comprovado.** Os fatos registram torres do top e do bot, mas não identificam qual caiu em **0:02** do vídeo.
 
 ## Nota
 
-**7/10.** O gancho e a progressão seguram o corte. O trecho de recall pesa, e o final depende de uma reação que o parecer não documenta.
+**7/10.** A luta sustenta o corte. A abertura perde força ao revelar a rendição antes de mostrar por que vale acompanhar a jogada.

@@ -47,12 +47,15 @@ Este inventário compara três fontes:
 | Amostras de 23/11 a 26/11 | Drive: `Meu Drive/BrunTosta/` (`apresentacao_2026-11-23`, `amostras_2026-11-24`, `reel_demo_2026-11-26`) |
 | Arte do Veigar e capa "CARREGANDO" aprovadas | `C:\...\bruntosta-pipeline\imagens\capa_veigar_2026-11-26\` (recuperadas de `D:\Users\brunn\.codex\generated_images`) |
 | As 41 imagens geradas pelo Codex antigo | `C:\...\bruntosta-pipeline\imagens\codex_gerados_HD_antigo\` |
-| Músicas presentes | `C:\...\bruntosta-pipeline\assets\music\` (`Breaking the Silence`, `Midnight Victory`; licença do Suno ainda não confirmada, pendência de 27/11) |
-| Trilha licenciada da Biblioteca de Áudio (25 faixas, lista em `assets/music/LICENCAS.md`) | **perdida**: não está no D: nem no Drive; precisa ser baixada de novo do YouTube Studio |
+| Músicas do Suno | `C:\...\bruntosta-pipeline\assets\music\` (`Breaking the Silence`, `Midnight Victory`); licença ainda não confirmada, pendência de 27/11 |
+| 9 faixas da Biblioteca de Áudio (lista de 11/11) | recuperadas do HD externo para `assets/music/biblioteca_2026-11-11/`, com o sha256 conferido; o comprovante de cada uma está pendente (tabela em `LICENCAS.md`) |
+| 25 faixas da Biblioteca de Áudio (lista de 19/11, `assets/music/live`) | **perdidas**: não estão no C:, no D:, no Drive nem no HD externo; precisam ser baixadas de novo no YouTube Studio |
+| **HD externo Seagate (E:, 932 GB)** | `E:\bruntosta-backup\`: backup do projeto de 13/11 (com `config` e o acervo `assets/memes`) e o backup verificado da produção de 30/11 (`producoes\veigar_2026-11-30\`, v1). O Bruno não quer usar mais este HD: os próximos backups vão para o SSD antigo (D:) depois da formatação |
+
+Recuperado do HD externo em 30/11: `client_secret.json` (YouTube, ainda válido), `riot_key.txt` (chave pessoal, ainda válida) e as 9 faixas acima. O `token.json` de 13/11 tinha vencido e foi refeito.
 
 O que não foi recuperado:
 
-- `config/client_secret.json` e `config/token.json` (YouTube) e `config/riot_key.txt`: não existem no D:, no zip nem no Drive.
-- A trilha licenciada (`assets/music/live`).
-- As gravações brutas antigas.
+- As 25 faixas de 19/11 (`assets/music/live`).
+- As gravações brutas anteriores a 29/11.
 - A pasta `AppData` antiga continua bloqueada por permissão. Ela só guarda configuração do OBS, que não faz falta.

@@ -1,5 +1,5 @@
 {
- "importado_em": "2026-11-30T12:47:52Z",
+ "importado_em": "2026-11-30T13:55:42Z",
  "origem": "projeto local bruntosta-pipeline (C:), restaurado em 29/11 e conferido com o HD antigo (D:) em 30/11",
  "arquivos": [
   {
@@ -255,6 +255,12 @@
    "sha256": "d5a4624759a6d15796b5d1cc8f9675f471565ce868413d531f6cfbb8fa0a92d3"
   },
   {
+   "origem": "scripts/backup_producao.py",
+   "destino": "pipeline/scripts/backup_producao.py",
+   "bytes": 4354,
+   "sha256": "bc856094cf5a566368d8d7eda83c377e6f7e9e726bfa6cf4c3a889c3c4693bd3"
+  },
+  {
    "origem": "scripts/backup_projeto.py",
    "destino": "pipeline/scripts/backup_projeto.py",
    "bytes": 12495,
@@ -315,10 +321,16 @@
    "sha256": "15b5ffbca297902742a9d7bd39ce668392cea1eee8d897b169b97b066ac5f5be"
   },
   {
+   "origem": "scripts/comparar_riot_lcu.py",
+   "destino": "pipeline/scripts/comparar_riot_lcu.py",
+   "bytes": 2295,
+   "sha256": "1e21bb449083e08b5053a0aab4bb13fb4a6622af77cc1ae95b1391f60ecd789e"
+  },
+  {
    "origem": "scripts/configurar_segredos.ps1",
    "destino": "pipeline/scripts/configurar_segredos.ps1",
-   "bytes": 3556,
-   "sha256": "7324481d4bc39f31cc1a21c1d39321d8ec7d6de03a57cbf72a20d2f9daf49099"
+   "bytes": 4185,
+   "sha256": "c3ee1bab6cac5d01cee405000b6862637a353b19d84608e154321c20d47c01c1"
   },
   {
    "origem": "scripts/corte_editorial.py",
@@ -879,6 +891,12 @@
    "sha256": "cfa6d31c5df886d5ddc47b95048b465946586714c3b3a492fca50a91bc860028"
   },
   {
+   "origem": "scripts/testar_riot.py",
+   "destino": "pipeline/scripts/testar_riot.py",
+   "bytes": 1501,
+   "sha256": "3148609971067bea2a92ec47e4d58d74260c2e6170d8e1f94ec56f179cce4c09"
+  },
+  {
    "origem": "scripts/teste_b2_davinci.py",
    "destino": "pipeline/scripts/teste_b2_davinci.py",
    "bytes": 17154,
@@ -1281,6 +1299,12 @@
    "sha256": "33ce14d7fd6cd8a20fd1d3036886227183744013e9035683ce42292d92ecb75b"
   },
   {
+   "origem": "trabalho/producao_2026-11-30/capa_codex.py",
+   "destino": "producoes/2026-11-30-veigar/scripts/capa_codex.py",
+   "bytes": 3182,
+   "sha256": "569d9743fe2d03a8b410203cafabef15d28d5d2ab9f5fc1c9c9607e1564604ad"
+  },
+  {
    "origem": "trabalho/producao_2026-11-30/cartoes.py",
    "destino": "producoes/2026-11-30-veigar/scripts/cartoes.py",
    "bytes": 2192,
@@ -1295,8 +1319,8 @@
   {
    "origem": "trabalho/producao_2026-11-30/longo.py",
    "destino": "producoes/2026-11-30-veigar/scripts/longo.py",
-   "bytes": 18709,
-   "sha256": "8ccb1ca0f97dc602f7eebd03d27cb0a7f12ce98216e21d3efcaf8d5a2ce46039"
+   "bytes": 18834,
+   "sha256": "4cae898e6720b33e5db0a1c41807c11d73b0d58bbfe035abd909da68d2309d02"
   },
   {
    "origem": "trabalho/producao_2026-11-30/normaliza.py",
@@ -1319,8 +1343,8 @@
   {
    "origem": "trabalho/producao_2026-11-30/shorts.py",
    "destino": "producoes/2026-11-30-veigar/scripts/shorts.py",
-   "bytes": 11088,
-   "sha256": "d1ebe6d55e5d4385d1e0fa62d3adce13085419c95747f78200e63fba73d32348"
+   "bytes": 11216,
+   "sha256": "48c9348c8bd1b13a7be6f88dad352290f47bd025d363b0b19e7c7e06f1b0661c"
   },
   {
    "origem": "trabalho/producao_2026-11-30/textos.json",
@@ -1331,8 +1355,9 @@
   {
    "origem": "trabalho/producao_2026-11-30/tratar_criticas.py",
    "destino": "producoes/2026-11-30-veigar/scripts/tratar_criticas.py",
-   "bytes": 2967,
-   "sha256": "7ab6bb551640b26a5de7a4ac08ff07279fd12d39665ffc2f44dbb86af7599bdc"
+   "bytes": 4339,
+   "sha256": "fb64f2fae4780d9fdc57fb899ab3382ac2c509529aa327301ddea4e6bcd4563a"
   }
- ]
+ ],
+ "observacao": "teleprompter.py e 'Iniciar teleprompter (documentario).bat' mudaram no projeto local às 13:23 de 30/11 por outra tarefa (documentário, PR #2); ficam fora deste PR."
 }

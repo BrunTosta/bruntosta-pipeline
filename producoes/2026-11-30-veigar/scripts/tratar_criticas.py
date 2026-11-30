@@ -14,25 +14,35 @@ FORA = "Rejeitado: tempo fora do vídeo ou trecho errado. O longo tem 324 s; o G
 DECISOES = {
     "short_veigar_double_dragao": [
         ("rejeitado", FALA), ("rejeitado", FALA), ("rejeitado", FALA),
-        ("adiado", "Troca de texto do gancho ('DOUBLE KILL DE VEIGAR NA LUTA DO DRAGÃO' por 'Veigar chegou pra luta do dragão'): "
-                   "opção editorial válida, sem erro de fato. " + PRESERVAR),
+        ("rejeitado", "Bruno decidiu 'Manter' (30/11, decisão 3): o gancho repete a promessa do título do Short "
+                      "e o double chega aos 9 s de 22 s."),
     ],
+    # v2 (30/11, depois do "Pode cortar" do Bruno): a revisão da v1 pediu o corte do recall 6–14 s -> APLICADO
+    # (pedaços 959–966,9 + 973,2–1011,9). Estas são as críticas da revisão da v2 (46,6 s).
     "short_veigar_rendicao": [
-        ("adiado", "Enxugar o recall/farm de 6–14 s é plausível (sem fala nesse trecho). " + PRESERVAR),
-        ("adiado", "Mesmo trecho 6–14 s. " + PRESERVAR),
-        ("adiado", "Mesmo trecho 6–14 s. " + PRESERVAR),
-        ("adiado", "Trocar o gancho por 'Renderam aos 15:50' (tempo exato, confere com a Riot). " + PRESERVAR),
-        ("rejeitado", "Não há reação do Bruno na webcam no fim desta partida (ele quase não falou; transcrição só tem 3 falas, todas antes)."),
+        ("rejeitado", "Bruno decidiu 'Manter' (30/11, decisão 2): chips são dados reais da Riot e fazem parte do estilo aprovado."),
+        ("rejeitado", "A timeline oficial da Riot (match-v5) registra TOP_LANE OUTER_TURRET aos 904,0 s = 960,9 s na tela: "
+                      "a legenda 'TORRE DO TOP DERRUBADA' está correta."),
+        ("rejeitado", "Bruno decidiu 'Manter' (30/11, decisão 2): chip da assistência fica."),
+        ("rejeitado", "0–4 s não é estático: luta com a torre do top caindo aos 1,9 s (quadros conferidos)."),
+        ("rejeitado", "Bruno decidiu 'Manter' (30/11, decisão 2): a rendição é a promessa do título do Short; reordenar "
+                      "quebraria a cronologia e o fim no banner VITÓRIA."),
+        ("rejeitado", "Bruno decidiu 'Manter' (30/11, decisão 2): chips de torre e assistência ficam."),
     ],
+    # v2 (30/11): decisão 4 do Bruno APLICADA (lapso da saída da base 10,8 s -> 4,0 s, 13,5x). Críticas da revisão da v2:
     "longo_veigar_mid_double_dragao": [
-        ("adiado", "Diretriz geral (encurtar lapsos). Os lapsos já estão a 500% e só no silêncio (regra de ritmo). " + PRESERVAR),
-        ("adiado", "39–49 s é lapso de 500% saindo da base, sem fala. Corte seco é opção. " + PRESERVAR),
-        ("adiado", "97–109 s é lapso de 500% no mid, sem fala. " + PRESERVAR),
-        ("rejeitado", FORA),
-        ("rejeitado", FORA),
-        ("rejeitado", FORA),
-        ("adiado", "1:45–2:00 é trecho a 100% depois de lapso; sem fala do Bruno. " + PRESERVAR),
-        ("adiado", "Mesmo trecho 39–49 s. " + PRESERVAR),
+        ("rejeitado", "Bruno decidiu (30/11) parar de encurtar o longo: ele conta a partida inteira e está em 5:17 (mínimo 5 min). "
+                   "O longo tem 5:17, perto do mínimo de 5 min, e os lapsos já estão só no silêncio."),
+        ("rejeitado", "Webcam fixa no canto é o formato aprovado (rosto do Bruno, fundo desfocado); não cobre lance."),
+        ("rejeitado", "Cartão de runas com entrada seca marca a passagem da prévia para os dados (o próprio Codex discorda)."),
+        ("rejeitado", "32–39 s: Bruno decidiu parar de encurtar o longo (30/11)."),
+        ("rejeitado", "59–104 s: a maior parte já é lapso; Bruno decidiu parar de encurtar o longo (30/11)."),
+        ("rejeitado", "229–236 s: Bruno decidiu parar de encurtar o longo (30/11)."),
+        ("rejeitado", "349–356 s está fora do vídeo (o longo v2 tem 316,9 s): marcação errada do Gemini."),
+        ("rejeitado", "0:59–1:44: Bruno decidiu parar de encurtar o longo (30/11)."),
+        ("rejeitado", "Gancho que entrega o double: o Bruno manteve o mesmo padrão nos dois Shorts (decisões 2 e 3); "
+                      "o título do longo também promete o double/rendição."),
+        ("rejeitado", "0:32–0:39: Bruno decidiu parar de encurtar o longo (30/11)."),
     ],
 }
 

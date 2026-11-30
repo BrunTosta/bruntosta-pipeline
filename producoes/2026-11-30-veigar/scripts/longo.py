@@ -41,7 +41,7 @@ EDL = [
     (864.3, 872.4, 100, None),                     # "Que isso, hein, Bruno? / É o que o Gomes diria."
     ("CARTAO:runas", None, None, None),
     (64.0, 76.0, 100, "O COMEÇO"),                 # "Olha ele, todo empolgado, no mid lane."
-    (76.0, 130.0, 500, "A ROTA CONTRA\\NA SYNDRA"),
+    (76.0, 130.0, 1350, "A ROTA CONTRA\\NA SYNDRA"),   # 30/11, decisão 4 do Bruno: lapso de 10,8 s -> 4,0 s
     (346.0, 361.0, 100, None),                     # assist no Pyke + morte pro Pyke (corta antes da tela cinza)
     (400.0, 480.0, 500, None),                     # dragão do oceano pro time (440,4 na tela)
     (480.0, 496.5, 100, None),                     # morte pra Syndra
@@ -296,7 +296,8 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             mm, ss = divmod(int(it["b"] - it["a"]), 60)
             sinal = ("EMPATADO" if abs(om["diff"]) < 150 else f"+{om['diff'] / 1000:.1f}K".replace(".", ",") if om["diff"] > 0 else f"{om['diff'] / 1000:.1f}K".replace(".", ","))
             add(it["out"] + 0.2, it["out"] + it["dur"] - 0.2, "Lapso",
-                "{\\fad(150,150)}▶▶ 5x  ·  " + (f"{mm} MIN EM {int(it['dur'])} S" if mm else f"{ss} S EM {int(it['dur'])} S")
+                "{\\fad(150,150)}▶▶ " + f"{it['vel'] / 100:g}".replace(".", ",") + "x  ·  "
+                + (f"{mm} MIN EM {round(it['dur'])} S" if mm else f"{ss} S EM {round(it['dur'])} S")
                 + f"\\NOURO DO TIME AOS {int(om['min'])} MIN: {sinal}")
     for s in falas:
         texto = s["texto"].strip()

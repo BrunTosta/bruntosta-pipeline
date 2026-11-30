@@ -1,31 +1,31 @@
 {
  "video": "saida\\producao_2026-11-30\\longo_veigar_mid_double_dragao.mp4",
- "quando": "2026-11-30T12:29:09",
+ "quando": "2026-11-30T13:50:28",
  "master": {
   "caminho": "saida/producao_2026-11-30/longo_veigar_mid_double_dragao.mp4",
   "classe": "MASTER",
-  "bytes": 790679607,
-  "modificado": "2026-11-30T02:57:33",
+  "bytes": 773794706,
+  "modificado": "2026-11-30T13:44:55",
   "largura": 1920,
   "altura": 1080,
   "fps": 60.0,
   "codec": "h264 High",
-  "bitrate_video_kbps": 19278,
-  "duracao_s": 323.717,
-  "sha256": "5e39a6c92253e735582bdc5b0c313ede1e12d5e500f64855f2dfc342ff5a412f"
+  "bitrate_video_kbps": 19267,
+  "duracao_s": 316.917,
+  "sha256": "c1d368e535c70007c831beddae501db68ff3e44442cc15c4e066a8d75a4e9886"
  },
  "copia_revisada_pelo_gemini": {
-  "caminho": "trabalho/estudio/longo_veigar_mid_double_dragao/_rev720_longo_veigar_mid_double_dragao_5e39a6c92253.mp4",
+  "caminho": "trabalho/estudio/longo_veigar_mid_double_dragao/_rev720_longo_veigar_mid_double_dragao_c1d368e535c7.mp4",
   "classe": "PREVIEW",
-  "bytes": 109024627,
-  "modificado": "2026-11-30T12:27:18",
+  "bytes": 107220862,
+  "modificado": "2026-11-30T13:46:38",
   "largura": 1280,
   "altura": 720,
   "fps": 30.0,
   "codec": "h264 High",
-  "bitrate_video_kbps": 2583,
-  "duracao_s": 323.733,
-  "sha256": "3f4b5b0c74d3f957cf5d62404538a5e9aaebd247ab9652dbc40cc27043794d48"
+  "bitrate_video_kbps": 2594,
+  "duracao_s": 316.933,
+  "sha256": "502d8b84315f022009c2b2868819f419e89abdd02c3c17f72235a1b7a294a881"
  },
  "gemini_media_resolution": "normal",
  "papeis": {
@@ -33,10 +33,8 @@
   "codex": "NÃO viu o vídeo. Crítica textual do parecer do Gemini, dos fatos e do guia de referências.",
   "local": "Checagem técnica no MASTER em resolução original (scripts/checagem_tecnica.py → tecnica.json + quadros)."
  },
- "modelo_gemini": "gemini-3.6-flash",
+ "modelo_gemini": "gemini-3.1-flash-lite",
  "nota_gemini": 8,
- "mudanca_principal": "Cortar ou encurtar os trechos acelerados de caminhada/farm sem combate para manter o ritmo acelerado e aumentar a retenção.",
- "linguagem": [
-  "'abate' -> usar 'kill'"
- ]
+ "mudanca_principal": "Reduzir os tempos mortos com cortes rápidos ou edição dinâmica entre as lutas para manter o engajamento.",
+ "linguagem": []
 }

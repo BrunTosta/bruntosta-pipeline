@@ -35,3 +35,7 @@ __pycache__/
 *.zip
 *.7z
 *.bak
+
+# Logs que o coach e os testes gravam ao rodar dentro de pipeline/
+pipeline/entrada/
+pipeline/trabalho/coach_lol/

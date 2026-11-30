@@ -1,5 +1,0 @@
-{"hora": "2026-11-30T12:46:28.151", "tipo": "chat_recebido", "id": "a1", "autor": "@Layssamenezes", "texto": "Bruno então é ladrão de kill?", "origem": "youtube"}
-{"hora": "2026-11-30T12:46:29.159", "tipo": "chat_enviado", "id": "a1", "para": "rito", "tentativa": 1, "autor": "@Layssamenezes"}
-{"hora": "2026-11-30T12:46:30.667", "tipo": "chat_nova_tentativa", "id": "a1", "quem_falhou": "rito", "motivo": "cortada (o Bruno falou por cima)", "tentativa": 2}
-{"hora": "2026-11-30T12:46:34.212", "tipo": "chat_enviado", "id": "a1", "para": "gomes", "tentativa": 2, "autor": "@Layssamenezes"}
-{"hora": "2026-11-30T12:46:36.159", "tipo": "chat_respondido", "id": "a1", "por": "gomes", "autor": "@Layssamenezes", "pergunta": "Bruno então é ladrão de kill?", "resposta": "Layssa, ladrão não: oportunista!", "espera_s": 8.0, "tentativa": 2}

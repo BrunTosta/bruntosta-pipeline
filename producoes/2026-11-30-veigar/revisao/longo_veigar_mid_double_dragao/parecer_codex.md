@@ -1,20 +1,21 @@
 ## Narrativa
 
-Pelo parecer, o arco funciona. O teaser aos **00:00** promete a luta do Dragão da Montanha, e a double kill do Veigar em Syndra e Nasus paga essa promessa aos **05:35**. O maior risco de perder a galera está em **05:01–05:18**. São 17 segundos de trajeto acelerado logo antes da luta que o vídeo vendeu na abertura.
+O arco funciona como prévia. O título aos **0:00** já entrega a double kill, a luta começa a pegar aos **0:01** e a jogada confirma a promessa aos **0:13**. O risco de perder a galera vem depois, sobretudo entre **0:59 e 1:44**, com 45 segundos de farm que o Gemini descreve como pouco movimentados.
 
-**Régua do guia:** o corte já usa *cold open* e tem um clímax claro. O parecer confirma o teaser, mas não a duração de 3–8 segundos nem a reação na webcam como punchline. O que falta é aplicar o **corte por função** às transições.
+Na régua do guia, o vídeo já cumpre a ideia do **cold open com a melhor jogada** e traz **prova real** logo na abertura. O clímax aos 13 segundos passa da faixa de 3–8 s sugerida pelo guia. O que mais falta é **corte por função** na fase de rota. A webcam registra a reação real, mas o parecer não indica quando ela funciona como punchline.
 
 ## O que aplicar
 
-1. **05:01–05:18** — Encurte a ida ao dragão. Deixe só o trecho que situa a chegada e mantenha a entrada na luta em velocidade normal.
-2. **01:45–02:00** — Tire o farm repetitivo no mid. Preserve qualquer fala do Bruno que dê graça ou contexto ao trecho.
-3. **00:39–00:49** — Troque a caminhada da base em 5× por um corte direto para a chegada à rota.
+1. **0:59–1:44** — Enxugue o farm repetido. Preserve qualquer fala, decisão de rota ou detalhe que ajude a entender a jogada seguinte.
+2. **0:00–0:13** — Troque o texto que entrega a double kill por **“Veigar na luta do dragão”**. A luta já aparece aos **0:01**, e a double kill fica como payoff aos **0:13**.
+3. **0:32–0:39** — Corte o deslocamento que o Gemini marcou como vazio. Faça a emenda no áudio do jogo e mantenha o enquadramento.
 
 ## O que NÃO aplicar do parecer do Gemini
 
-- **Tratar a kill no Aatrox aos 03:50 como confirmada.** Os fatos registram essa kill com o placar em **22 × 10**, também o placar final. Como o parecer ainda aponta uma teamfight aos **07:00**, vale conferir o HUD aos **03:50** antes de usar essa marcação.
-- **Cortar todo trecho sem combate por padrão.** Uma fala engraçada, uma decisão ou uma reação real do Bruno pode fazer a cena valer. A aceleração, sozinha, não resolve uma caminhada longa.
+- **Mexer na webcam fixa aos 0:00.** A câmera gravada faz parte do formato. Use o alerta sobre o HUD para posicionar os textos novos em área livre.
+- **Animar o card da Riot aos 0:22 só porque entra de repente.** A entrada seca pode marcar a passagem da prévia para os dados. Vale ajustar se o card atrapalhar a leitura ou cobrir a jogada.
+- **Tratar a team fight de 6:52 como “decisiva”.** Os fatos confirmam vitória por rendição inimiga, e o parecer não demonstra que essa luta provocou a rendição.
 
 ## Nota
 
-**7/10.** O teaser tem um payoff confirmado. As transições alongam a espera, especialmente na chegada ao dragão. Nota editorial baseada no parecer, nos fatos e no guia.
+**7/10.** A abertura entrega uma jogada forte. O trecho longo de farm é o ponto que mais enfraquece o ritmo.

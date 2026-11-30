@@ -1,18 +1,18 @@
 {
- "quando": "2026-11-30T02:59:03",
+ "quando": "2026-11-30T13:27:48",
  "feito_por": "checagem técnica local (ffmpeg/ffprobe), não IA",
  "master": {
   "caminho": "saida/producao_2026-11-30/short_veigar_rendicao.mp4",
   "classe": "VERTICAL",
-  "bytes": 127953464,
-  "modificado": "2026-11-30T02:58:16",
+  "bytes": 111551008,
+  "modificado": "2026-11-30T13:27:29",
   "largura": 1080,
   "altura": 1920,
   "fps": 60.0,
   "codec": "h264 High",
-  "bitrate_video_kbps": 19017,
-  "duracao_s": 52.9,
-  "sha256": "5417fceeba1d82ef2ebb64c72861d508661b70678f8e0fd2d62fb584867db8a3"
+  "bitrate_video_kbps": 18817,
+  "duracao_s": 46.6,
+  "sha256": "82b5ce3c1ce012a8b0b6505f8f5380cdb68bfb7b85e996be22ed54534a1f9a15"
  },
  "medidas": {
   "lufs_integrado": -14.3,
@@ -37,18 +37,20 @@
  "quadros_resolucao_original": [
   "trabalho/estudio/short_veigar_rendicao/quadros_master/q_0001.00.png",
   "trabalho/estudio/short_veigar_rendicao/quadros_master/q_0007.00.png",
+  "trabalho/estudio/short_veigar_rendicao/quadros_master/q_0007.50.png",
+  "trabalho/estudio/short_veigar_rendicao/quadros_master/q_0008.20.png",
   "trabalho/estudio/short_veigar_rendicao/quadros_master/q_0013.00.png",
   "trabalho/estudio/short_veigar_rendicao/quadros_master/q_0019.00.png",
   "trabalho/estudio/short_veigar_rendicao/quadros_master/q_0025.00.png",
   "trabalho/estudio/short_veigar_rendicao/quadros_master/q_0031.00.png",
   "trabalho/estudio/short_veigar_rendicao/quadros_master/q_0037.00.png",
-  "trabalho/estudio/short_veigar_rendicao/quadros_master/q_0043.00.png",
-  "trabalho/estudio/short_veigar_rendicao/quadros_master/q_0049.00.png"
+  "trabalho/estudio/short_veigar_rendicao/quadros_master/q_0040.00.png",
+  "trabalho/estudio/short_veigar_rendicao/quadros_master/q_0043.00.png"
  ],
  "inspecao_visual": {
-  "quando": "2026-11-30T03:00:19",
+  "quando": "2026-11-30T13:34:51",
   "ok": true,
-  "nota": "Claude 30/11: quadros conferidos: gancho, chips torre/assistência/kills com placar oficial 20x10 e 22x10, banner VITÓRIA no fim, sem pós-jogo.",
+  "nota": "v2 46,6 s: corte em 7,9 s limpo (recall com Dr. Mundo -> entrada na luta), jaula ~9,5 s, chips no lugar, legenda do gancho fora do HUD, webcam no círculo, fim no banner VITÓRIA sem tela de honra; quadros 5-11 s e últimos 6 s conferidos",
   "feito_por": "Claude (coordenador), quadros PNG em resolução original"
  },
  "aprovado_tecnico": true,

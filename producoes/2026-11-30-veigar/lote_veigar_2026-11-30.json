@@ -14,7 +14,7 @@
    "ficheiro": "saida/producao_2026-11-30/longo_veigar_mid_double_dragao.mp4",
    "titulo": "Eles se RENDERAM aos 15 minutos (22 x 10 pra nós) | Veigar mid",
    "titulo_alternativo": "Double kill de Veigar no dragão… e o time deles desistiu aos 15",
-   "descricao": "Veigar mid na ranqueada solo: vitória aos 15:50, com o time inimigo se rendendo e 22 x 10 no placar.\n\nOs lances da partida: a troca com o Pyke na rota, o double kill na luta do Dragão da Montanha (Syndra e Nasus) e a luta final até o nexus.\n\nNúmeros oficiais da partida: KDA 6/4/3 · 9.158 de dano em campeões · 120 de farm · dois dragões pro time · placar final 22 x 10.\n\nE você: Veigar é mais forte no mid ou no bot? Comenta aí.\n\nCapítulos:\n0:00 Abertura: double kill no dragão\n0:21 Runas\n0:27 O começo\n0:39 A rota contra a Syndra\n3:00 A luta do dragão\n4:11 O final\n5:13 Fim de partida\n\nA partida e eu somos reais; os cortes, as legendas e os cartões da edição foram feitos com ajuda de IA.\n\n#leagueoflegends #lol #veigar\n\n🖼️ Miniatura: montada com uma foto minha e um quadro real da partida.",
+   "descricao": "Veigar mid na ranqueada solo: vitória aos 15:50, com o time inimigo se rendendo e 22 x 10 no placar.\n\nOs lances da partida: a troca com o Pyke na rota, o double kill na luta do Dragão da Montanha (Syndra e Nasus) e a luta final até o nexus.\n\nNúmeros oficiais da partida: KDA 6/4/3 · 9.158 de dano em campeões · 120 de farm · dois dragões pro time · placar final 22 x 10.\n\nE você: Veigar é mais forte no mid ou no bot? Comenta aí.\n\nCapítulos:\n0:00 Abertura: double kill no dragão\n0:21 Runas\n0:27 O começo\n0:39 A rota contra a Syndra\n2:54 A luta do dragão\n4:04 O final\n5:06 Fim de partida\n\nA partida e eu somos reais; os cortes, as legendas e os cartões da edição foram feitos com ajuda de IA.\n\n#leagueoflegends #lol #veigar\n\n🖼️ Miniatura: montada com uma foto minha e um quadro real da partida.",
    "tags": [
     "League of Legends",
     "LoL",
@@ -29,15 +29,15 @@
    "master": {
     "caminho": "saida/producao_2026-11-30/longo_veigar_mid_double_dragao.mp4",
     "classe": "MASTER",
-    "bytes": 790679607,
-    "modificado": "2026-11-30T02:57:33",
+    "bytes": 773794706,
+    "modificado": "2026-11-30T13:44:55",
     "largura": 1920,
     "altura": 1080,
     "fps": 60.0,
     "codec": "h264 High",
-    "bitrate_video_kbps": 19278,
-    "duracao_s": 323.717,
-    "sha256": "5e39a6c92253e735582bdc5b0c313ede1e12d5e500f64855f2dfc342ff5a412f"
+    "bitrate_video_kbps": 19267,
+    "duracao_s": 316.917,
+    "sha256": "c1d368e535c70007c831beddae501db68ff3e44442cc15c4e066a8d75a4e9886"
    }
   },
   {
@@ -97,15 +97,15 @@
    "master": {
     "caminho": "saida/producao_2026-11-30/short_veigar_rendicao.mp4",
     "classe": "VERTICAL",
-    "bytes": 127953464,
-    "modificado": "2026-11-30T02:58:16",
+    "bytes": 111551008,
+    "modificado": "2026-11-30T13:27:29",
     "largura": 1080,
     "altura": 1920,
     "fps": 60.0,
     "codec": "h264 High",
-    "bitrate_video_kbps": 19017,
-    "duracao_s": 52.9,
-    "sha256": "5417fceeba1d82ef2ebb64c72861d508661b70678f8e0fd2d62fb584867db8a3"
+    "bitrate_video_kbps": 18817,
+    "duracao_s": 46.6,
+    "sha256": "82b5ce3c1ce012a8b0b6505f8f5380cdb68bfb7b85e996be22ed54534a1f9a15"
    }
   }
  ]

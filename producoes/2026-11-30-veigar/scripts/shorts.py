@@ -37,7 +37,8 @@ SHORTS = {
                "chips": [(851.0, "KILL NA SYNDRA"), (853.5, "DOUBLE KILL · NASUS"), (857.2, "DRAGÃO DA MONTANHA PRO TIME")],
                "fim": "VEIGAR NO MID OU NO BOT?\\NCOMENTA AÍ"},
     "final": {"nome": "short_veigar_rendicao",
-              "pedacos": [(959.0, 1011.9)],
+              # 30/11 (Bruno aprovou "Pode cortar"): sem o recall/farm de 966,9–973,2 (crítica Gemini+Codex)
+              "pedacos": [(959.0, 966.9), (973.2, 1011.9)],
               "gancho": "ELES SE RENDERAM\\NAOS 15 MINUTOS",
               "chips": [(960.9, "TORRE DO TOP DERRUBADA"), (962.5, "ASSISTÊNCIA · DR. MUNDO NO NASUS"),
                         (978.5, "KILL NO PYKE · 20 x 10"), (995.0, "KILL NO AATROX · 22 x 10"), (1010.0, "VITÓRIA · 15:50")],
