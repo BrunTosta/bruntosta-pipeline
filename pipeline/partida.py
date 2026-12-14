@@ -108,6 +108,12 @@ class Partida:
                 return p
         return None
 
+    def _sou_eu(self, nome) -> bool:
+        """05/12: o nome do evento às vezes não bate com o nick do activePlayer (vinha "Seu aliado VOCÊ (Veigar)
+        morreu" e a Rita falava "Seu aliado Veigar morreu"). Vale o nick OU ser o mesmo jogador da lista."""
+        n = _nome(nome)
+        return bool(n) and (n == self.meu_nick or (bool(self.eu) and self._jogador(nome) is self.eu))
+
     def campeao(self, nome) -> str:
         p = self._jogador(nome)
         if p:
@@ -295,9 +301,9 @@ class Partida:
             vitima_nome, killer_nome = ev.get("VictimName", ""), k
             vitima, quem = self.campeao(vitima_nome), self.campeao(killer_nome)
             vitima_time, killer_time = self.time_de(vitima_nome), self.time_de(killer_nome)
-            eu_matei = _nome(k) == self.meu_nick
-            morri = _nome(vitima_nome) == self.meu_nick
-            assist = self.meu_nick in [_nome(a) for a in ev.get("Assisters", [])]
+            eu_matei = self._sou_eu(k)
+            morri = self._sou_eu(vitima_nome)
+            assist = any(self._sou_eu(a) for a in ev.get("Assisters", []))
             if vitima_time and killer_time and vitima_time == killer_time:
                 return "Morte registrada, mas os lados vieram contraditórios; não narre.", 0, 1
             if eu_matei or morri or assist:
@@ -326,17 +332,20 @@ class Partida:
             else:
                 return "Morte registrada, mas não deu para confirmar quem era aliado ou inimigo; não narre.", 0, 1
             if assist:
-                texto = texto[:-1] + " com a sua assistência."
-            return texto, 45 if assist else 25, 2 if assist else 1
+                # 08/12 (Bruno: "boa jogada é descartada só porque não peguei a kill"): assistência agora é lance DELE
+                # (começa com VOCÊ e importância 60, igual a kill), para a Rita reagir com a tela
+                texto = "VOCÊ deu a assistência: " + texto[0].lower() + texto[1:]
+                return texto, 60, 2
+            return texto, 25, 1
         if n == "Multikill":
             m = MULTI.get(ev.get("KillStreak", 2), "multikill")
             n_kills = ev.get("KillStreak", 2)
-            if _nome(k) == self.meu_nick:
+            if self._sou_eu(k):
                 return f"VOCÊ fez um {m.upper()}!", 80 + n_kills, {2: 3, 3: 4}.get(n_kills, 5)
             return f"{self.campeao(k)} ({self.lado(k)}) fez um {m}.", 50, 3 if self.lado(k) == "nosso time" else 2
         if n == "FirstBlood":
             r = ev.get("Recipient", "")
-            meu = _nome(r) == self.meu_nick
+            meu = self._sou_eu(r)
             lado = self.lado(r)
             if lado == "neutro":
                 return "First blood registrado, mas o lado não foi confirmado; não narre.", 0, 1
@@ -373,7 +382,7 @@ class Partida:
             else:
                 return f"Uma estrutura foi destruída: {coisa}, mas o lado não foi confirmado; não narre.", 0, 1
             if nossa_vitoria:
-                fui_eu = _nome(k) == self.meu_nick
+                fui_eu = self._sou_eu(k)
                 quem = "VOCÊ derrubou" if fui_eu else "Nosso time derrubou"
                 return f"{quem} {coisa} do time inimigo.", (50 if inib else 35 if fui_eu else 30), (3 if inib or fui_eu else 2)
             return f"O time inimigo derrubou {coisa} do NOSSO time.", 55 if inib else 35, 1

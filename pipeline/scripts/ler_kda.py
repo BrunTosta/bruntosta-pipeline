@@ -29,7 +29,10 @@ JANELA_MULTI = 10.0
 
 
 def modelos_ficheiro(formato):
-    return PASTA / "config" / f"kda_modelos_{formato}.npz"
+    f = PASTA / "config" / f"kda_modelos_{formato}.npz"
+    if formato == "2560x1440" and not f.exists():  # 04/12: gravação 1440p usa os dígitos de 1080p (normalizados)
+        f = PASTA / "config" / "kda_modelos_1920x1080.npz"
+    return f
 
 
 def extrair(video, layout, inicio=None, n=None):

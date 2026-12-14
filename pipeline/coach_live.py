@@ -29,13 +29,27 @@ except Exception:
     pass
 from partida import Partida  # noqa: E402
 try:
+    import rita_amizade  # noqa: E402   (06/12: amizade que cresce a cada conversa; COACH_LIVE_AMIZADE=0 desliga)
+    if os.environ.get("COACH_LIVE_AMIZADE", "1") != "1":
+        rita_amizade = None
+except Exception:
+    rita_amizade = None
+try:
     import lembrancas  # noqa: E402   (21/11: setx COACH_LIVE_LEMBRANCAS 0 desliga)
 except Exception:
     lembrancas = None
 from selecao import Selecao  # noqa: E402
+try:   # 02/12: guia de campeão (base aberta awesome-league-of-legends, Apache 2.0). COACH_LIVE_GUIA=0 desliga
+    import guia_lol  # noqa: E402
+    if os.environ.get("COACH_LIVE_GUIA", "1") == "0" or not guia_lol.disponivel():
+        guia_lol = None
+except Exception:
+    guia_lol = None
 try:
     import emocao  # noqa: E402   (24/11: termômetro de emoção; COACH_LIVE_EMOCAO=0 desliga)
-    if os.environ.get("COACH_LIVE_EMOCAO", "1") == "0":
+    # 02/12 (Bruno: "a voz da Rita altera às vezes em momentos aleatórios"): a direção de voz a cada fala ("voz baixa
+    # quase no ouvido", "voz subindo"...) mudava o timbre. Desligado por padrão; COACH_LIVE_EMOCAO=1 religa.
+    if os.environ.get("COACH_LIVE_EMOCAO", "0") == "0":
         emocao = None
 except Exception:
     emocao = None
@@ -91,7 +105,20 @@ PORTAO_RUIDO = float(os.environ.get("COACH_LIVE_PORTAO", "0.015"))   # volume m�
 # 18/11 (Bruno, depois da live com lag): leitura do chat do jogo DESLIGADA. Para religar: COACH_LIVE_CHAT=1
 # 19/11 (Bruno): o lag era o HD Seagate, não o leitor -> RELIGADO por padrão. Para desligar: setx COACH_LIVE_CHAT 0
 # 24/11 (Bruno: "o chat do LoL não é para ler"): DESLIGADO de vez. Só liga se ele pedir (COACH_LIVE_CHAT=1).
-CHAT_LOL = os.environ.get("COACH_LIVE_CHAT", "0") == "1"
+ENXUTO = os.environ.get("COACH_LIVE_ENXUTO", "1") == "1"   # 06/12: prompt curto da Rita sozinha (rita_prompt.py)
+# 06/12 (Bruno: "não quero bater o limite, eu quero jogar"): plano grátis do 3.8 Live = 65 mil tokens POR MINUTO.
+# Cada fala da Rita custa o prompt + o histórico inteiro. Três travas: histórico curto (JANELA_*), prompt enxuto e
+# a TRAVA: falas automáticas (lance, papo, aviso) só saem se couberem no minuto, sobrando folga para a voz dele.
+LIMITE_TPM = int(os.environ.get("COACH_LIVE_LIMITE_TPM", "65000"))
+_LEVE = os.environ.get("COACH_LIVE_MEMORIA_LEVE", "1") == "1"
+# 08/12: com a memória leve (resumo da partida a cada 5 min pelo Flash-Lite), o histórico pode ser bem menor
+JANELA_GATILHO = int(os.environ.get("COACH_LIVE_CONTEXTO", "9000" if _LEVE else "14000"))   # passou disso, esquece o mais velho
+JANELA_ALVO = 5000 if _LEVE else 8000                                                       # ...até ficar com isso
+FOLGA_AUTO = 0.55          # fala automática só se o minuto estiver abaixo de 55% do limite
+LANCES_TELA = os.environ.get("COACH_LIVE_LANCES_TELA", "0") == "1"   # 06/12: a Rita VÊ os lances (olho_lance.py)
+LANCE_CADA_S = 10          # 06/12: no máximo um lance visto a cada 10 s (kill/morte passam na frente)
+LANCE_ATRASO_MAX = 4.0     # se o lance já tem mais que isso quando dá para falar, descarta (comentário velho)
+CHAT_LOL = os.environ.get("COACH_LIVE_CHAT", "1") == "1"   # 04/12: religado, agora pelo OBS (chat_obs.py); 0 desliga
 # 16/11: modo dupla = NARRADOR (voz própria, só lances confirmados pela Riot) + COMENTARISTA (a Rita)
 DUPLA = os.environ.get("COACH_LIVE_DUPLA") == "1"
 VOZ_NARRADOR = os.environ.get("COACH_LIVE_VOZ_NARRADOR", "Fenrir")
@@ -104,7 +131,7 @@ TRIO = os.environ.get("COACH_LIVE_TRIO") == "1"
 ABERTO = os.environ.get("COACH_LIVE_ABERTO") == "1"
 PAPO_SILENCIO = 25          # jogador calado há 25 s (e sem luta) → um puxa assunto com o outro
 PAPO_INTERVALO = 150        # 18/11: no máximo um papo entre eles a cada 2,5 min (antes 75 s)
-PAPO_CADA = 80              # 19/11: entre um papo e outro (relógio próprio; antes a fala do Bruno zerava o relógio
+PAPO_CADA = 180 # 30/11: era 80 ("parece roteirizado": conversa automática demais)             # 19/11: entre um papo e outro (relógio próprio; antes a fala do Bruno zerava o relógio
                             # e saíram só 3 papos em 2 h, com 10 silêncios de 80-155 s)
 PAPO_IA_QUIETA = 25         # ninguém (Rita/Gomes) falou nos últimos N s
 # 19/11: uma frase em inglês espontânea a cada ~7-10 min de partida (o Bruno pede "traduz"). 0 desliga.
@@ -141,7 +168,10 @@ SAUDACAO = AQUI / "trabalho" / "coach_lol" / "saudacao.json"
 PAUSA_FIM_MS = int(os.environ.get("COACH_LIVE_PAUSA_MS", "850"))
 GOMES_PAUSA_MIC_S = 0.85
 GOMES_PAUSA_TEXTO_S = 0.30
-JUNTAR_FALA_S = 1.8          # o Gomes recebe a fala do jogador inteira (junta trechos com pausa até 1,8 s)
+GOMES_IGUAL = os.environ.get("COACH_LIVE_GOMES_IGUAL", "1") == "1"   # 01/12: Gomes no mesmo nível da Rita
+FICHA_AO_FALAR = os.environ.get("COACH_LIVE_FICHA_AO_FALAR", "1") == "1"   # 02/12: resposta sem esperar ferramenta
+GOMES_FILTRO_LANCES = os.environ.get("COACH_LIVE_GOMES_FILTRO", "1") == "1"   # 01/12: Gomes menos chato
+JUNTAR_FALA_S = 1.8         # o Gomes recebe a fala do jogador inteira (junta trechos com pausa até 1,8 s)
 # 18/11: a transcrição às vezes escreve o nome diferente ("Gomez", "Gómez", "Rito"): tudo isso conta como chamar
 CHAMA_GOMES = re.compile(r"\b(g[oóô]m[eé][sz]|gomi[sz])\b", re.I)
 CHAMA_RITA = re.compile(r"\b(rit[aoô]|ritinha|r[ií]ta)\b", re.I)
@@ -156,11 +186,76 @@ YT_VELHA = 120               # mensagem com mais de 2 min sem resposta é descar
 YT_PERGUNTA_VELHA = 900      # 18/11: PERGUNTA do chat fica guardada até 15 min, para ler num momento de silêncio
 YT_PERGUNTA = re.compile(r"\?|^\W*(como|qual|quais|quem|quando|onde|por ?qu[eê]|o que|quanto|voc[eê]s?|vc|tu|ser[aá] que|"
                          r"rita|gomes)\b", re.I)
-YT_COMANDO_PAUSA = 45        # 18/11: o mesmo comando do chat (!piada...) no máximo 1 vez a cada 45 s
+# 05/12 (Bruno): espectadores calados. COACH_LIVE_ESPECTADORES=0 desliga; ESPECT_MIN=2 se ele deixar a própria live aberta
+ESPECT = os.environ.get("COACH_LIVE_ESPECTADORES", "1") == "1"
+# 05/12: teste isolado no Discord (caminho A). Os dois DESLIGADOS por padrão; só o atalho "Rita + Gomes Discord" liga.
+SAIDA_DISCORD = os.environ.get("COACH_SAIDA_DISCORD", "0") == "1"   # voz vai para o bot (discord_ponte.py), não para o headset
+SO_NOME = os.environ.get("COACH_LIVE_SO_NOME", "0") == "1"          # cada um só fala quando o Bruno diz o nome dele
+_UDP_DISCORD = socket.socket(socket.AF_INET, socket.SOCK_DGRAM) if SAIDA_DISCORD else None
+MIC_DISCORD = os.environ.get("COACH_MIC_DISCORD", "0") == "1"       # 05/12: o ouvido é a call (a ponte manda o áudio)
+MIC_SO_FALA = os.environ.get("COACH_LIVE_MIC_SO_FALA", "1") == "1"   # 06/12: só manda o mic quando o Bruno fala (0 = antigo)
+MIC_PRE_S = 0.4
+# 06/12 (Bruno: "o botão de chamar a Rita seria o nome dela"): a fala só vai pro Google se tiver "Rita"/"Rito"/"Gomes".
+# Quem decide é o Whisper NO PC (nome_rita.py). Sem o nome (ele falando com o chat), nada sai do PC.
+PELO_NOME = os.environ.get("COACH_LIVE_PELO_NOME", "0") == "1" and MIC_SO_FALA
+# 08/12 (Bruno: "lembranças curtas e de longo prazo sem custo do limite"): memória longa fora do prompt (ferramenta
+# lembrar) e resumo da partida feito pelo Flash-Lite (limite próprio) no lugar do histórico longo. =0 volta ao antigo.
+MEMORIA_LEVE = os.environ.get("COACH_LIVE_MEMORIA_LEVE", "1") == "1"
+RESUMO_CADA_S = 300
+NOME_IMG = {"antes": "a tela ~1,5 s antes", "depois": "a tela logo depois", "chat": "o chat do jogo agora"}
+MODELO_RESUMO = ("gemini-3.1-flash-lite", "gemini-flash-lite-latest")
+# 08/12 (Bruno: "quando alguém falar comigo em inglês ... Rita é o tradutor ao vivo"): no Discord, fala de amigo em
+# outra língua passa sem o nome e ela traduz pro Bruno; "Rita, modo tradutora" traduz também tudo o que o Bruno fala.
+TRADUTORA = os.environ.get("COACH_LIVE_TRADUTORA", "1") == "1"
+MODO_TRADUTORA_LIGA = re.compile(r"modo (de )?tradu|traduz(a|ir)? tudo|vira (a )?tradutora|liga (a )?tradu", re.I)
+MODO_TRADUTORA_DESLIGA = re.compile(r"(para|pare|parar|desliga|chega) (de |a )?tradu|sem tradu", re.I)
+SEM_CORTE = os.environ.get("COACH_LIVE_SEM_CORTE", "1") == "1"   # 08/12: a voz dele não corta a resposta dela
+# 10/12 (Bruno: "a Rita ainda picota"): depois que a fala dela COMEÇOU, o resto do áudio sai direto. Antes cada pedaço
+# esperava 0,6 s sem voz no mic (e sem Gomes); com o SEM_CORTE ela segue falando enquanto ele fala, então o áudio saía
+# em rajadas com buracos. COACH_LIVE_PAUSA_SE_FALAR=1 volta ao jeito antigo. Ela continua não COMEÇANDO por cima dele.
+PAUSA_SE_FALAR = os.environ.get("COACH_LIVE_PAUSA_SE_FALAR", "0") == "1"
+MIC_LIVRE_S = float(os.environ.get("COACH_LIVE_MIC_LIVRE_S", "10"))   # 08/12: microfone livre depois de kill/morte
+NOME_CHECA_S = 1.8         # checa o começo da fala (0,4 s de antes + ~1,4 s de voz); nome no fim: checa a fala inteira
+NOME_MODELO = os.environ.get("COACH_LIVE_NOME_MODELO", "small")
+# 12/12 (Bruno: "ela dublar o que o meu time fala, para eu não ficar perdido"): a Rita ouve o voice do LoL pelo som do
+# jogo (escuta_time.py, tudo no PC) e passa só o que importa. Urgente em outra língua: na hora; em português, só com
+# ESCUTA_TIME_PT=1 (ele já ouviu). Papo: resumo a cada ~45 s se for em outra língua; em português só vira contexto.
+ESCUTA_TIME = os.environ.get("COACH_LIVE_ESCUTA_TIME", "1") == "1"
+ESCUTA_TIME_PT = os.environ.get("COACH_LIVE_ESCUTA_TIME_PT", "0") == "1"
+MIC_CAUDA_S = 1.2
+
+
+class _MicNada:
+    """No modo Discord não há microfone do PC aberto; stop/close não fazem nada."""
+    def stop(self): pass
+    def close(self): pass
+    def start(self): pass
+ESPECT_MIN = int(os.environ.get("COACH_LIVE_ESPECT_MIN", "1"))
+ESPECT_CHAT_PARADO = 180     # chat sem resposta há 3 min (06/12: era 5)
+ESPECT_CONVITE_CADA = 300    # no máximo 1 convite a cada 5 min (06/12: era 8)
+ESPECT_SALVE_CADA = 60       # boas-vindas a quem chegou: no máximo a cada 1 min (06/12: era 3 e perdia quem chegava logo depois)
+YT_COMANDO_PAUSA = 45       # 18/11: o mesmo comando do chat (!piada...) no máximo 1 vez a cada 45 s
 # 18/11: comandos do chat e o que fazer quando o Bruno morre (o Bruno edita este arquivo; moderador muda com !morte)
 COMANDOS_CFG = AQUI / "config" / "comandos_live.json"
 COMANDOS_PADRAO = {"ao_morrer": "alternar", "comandos_chat": True}
 YT_LIXO = re.compile(r"https?://|www\.|^\W*$|^\s*(k|ha|rs|lol|xd)+\s*$", re.I)
+import caderno_partida  # noqa: E402  08/12: caderno local da partida (grátis)
+CADERNO = os.environ.get("COACH_LIVE_CADERNO", "1") == "1"
+DADOS_A_CADA_RITA = 180 if CADERNO else 45   # 08/12: só se mudou algo, e no máximo a cada 3 min
+AUTO_DISCORD = os.environ.get("COACH_LIVE_AUTO_DISCORD", "0") == "1"   # 08/12: no Discord, sem inglês/gancho automático
+FICHAS_CAMPEAO = Path(__file__).resolve().parent / "config" / "fichas_campeao"
+
+
+def ficha_campeao(nome):
+    """08/12: ficha prática por campeão (config/fichas_campeao/<nome>.txt). Só entra pela ferramenta guia_campeao."""
+    chave = re.sub(r"[^a-z]", "", (nome or "").lower())
+    arq = FICHAS_CAMPEAO / f"{chave}.txt"
+    try:
+        return arq.read_text(encoding="utf-8").strip() if chave and arq.exists() else ""
+    except Exception:
+        return ""
+
+
 DADOS_A_CADA = 45           # a cada 45 s sem conversa, os dois recebem a situação real da partida (e não "dormem")
 EVENTOS_DIR = Path(os.environ.get("COACH_LIVE_EVENTOS", str(AQUI / "trabalho" / "coach_lol" / "eventos")))
 
@@ -226,7 +321,10 @@ PEDIU_DESLIGAR = re.compile(
 
 PEDIU_CHAT = re.compile(r"(\bchat\b|mensage|coment[aá]rio).{0,60}(\b[uú]ltim|\bl[eê]|\bler\b|revis|novidade|algu[eé]m|"
                         r"o que|quais|qual)|(\b[uú]ltim|\bl[eê]|\bler\b|revis|quais|qual).{0,40}(\bchat\b|mensage|coment[aá]rio)"
-                        r"|\b(algu[eé]m|galera|pessoal)\b.{0,30}(comentou|comentaram|escreveu|escreveram|mandou|perguntou)",
+                        r"|\b(algu[eé]m|galera|pessoal)\b.{0,30}(comentou|comentaram|escreveu|escreveram|mandou|perguntou)"
+                        # 05/12 (Bruno: "o que que eles estão falando lá no chat?" não acionava o resumo)
+                        r"|(falando|dizendo|escrevendo|falaram|disseram|escreveram|rolando|mandaram|"
+                        r"\bver\b|vendo|enxerga).{0,40}\bchat\b|\bchat\b.{0,30}(falando|dizendo|rolando|falaram|disseram)",
                         re.I)
 
 
@@ -243,6 +341,62 @@ def fechar_pelo_jogador(como):
 
 
 _EVENTOS = None
+
+# 05/12: na live de 04/12 a Rita e o Gomes falaram "abate", "abateu", "doze abates" e "Seu aliado Veigar morreu"
+# (falando DO Bruno para o Bruno), mesmo com a regra no prompt. Parte vinha dos próprios dados: a tradução oficial
+# PT-BR da Riot usa "abate" nas habilidades, e o evento saía "Seu aliado VOCÊ (Veigar)". O microfone ouviu "York"
+# (Yorick) e o Gomes respondeu "Nova York?". Tudo o que vai para as IAs passa por girias(); se a fala sair com a
+# palavra proibida mesmo assim, aviso_giria() devolve uma correção curta para a mesma sessão (sem pedir resposta).
+_ART = {"o": "a", "um": "uma", "os": "as", "uns": "umas", "do": "da", "dos": "das", "no": "na", "nos": "nas",
+        "ao": "à", "aos": "às", "pelo": "pela", "pelos": "pelas", "seu": "sua", "seus": "suas", "primeiro": "primeira"}
+_GIRIAS = [
+    (r"\bfoi abatid[oa]\b", "morreu"), (r"\bforam abatid[oa]s\b", "morreram"),
+    (r"\bfoi eliminad[oa]\b", "morreu"), (r"\bforam eliminad[oa]s\b", "morreram"),
+    (r"\babatid([oa]s?)\b", r"mort\1"), (r"\babateu\b", "matou"), (r"\babateram\b", "mataram"),
+    (r"\babater\b", "matar"), (r"\beliminou\b", "matou"), (r"\beliminaram\b", "mataram"),
+    (r"\b(o|um|os|uns|do|dos|no|nos|ao|aos|pelo|pelos|seu|seus|primeiro)\s+abate(s?)\b",
+     lambda m: f"{_ART[m.group(1).lower()]} kill{m.group(2)}"),
+    (r"\babates\b", "kills"), (r"\babate\b", "kill"),
+]
+GIRIA_PROIBIDA = re.compile(r"\babat(e|es|er|eu|eram|id[oa]s?)\b|\belimin(ou|aram|ad[oa]s?)\b|\bseu aliado veigar\b", re.I)
+
+
+def _mesma_caixa(orig, novo):
+    return novo[:1].upper() + novo[1:] if orig[:1].isupper() else novo
+
+
+def girias(texto):
+    """Troca o vocabulário de tradução oficial pela gíria real do LoL BR antes de mandar qualquer texto às IAs."""
+    if not isinstance(texto, str) or not texto:
+        return texto
+    texto = re.sub(r"\bSeu aliado\s+(?=VOCÊ\b)", "", texto)          # o jogador nunca é "seu aliado"
+    texto = re.sub(r"(?<!Nova )\bYork\b", "Yorick", texto)             # microfone ouve "York" quando ele fala Yorick
+    for padrao, troca in _GIRIAS:
+        texto = re.sub(padrao, lambda m, t=troca: _mesma_caixa(m.group(0), t(m) if callable(t) else m.expand(t)),
+                       texto, flags=re.I)
+    return texto
+
+
+def girias_em(dado):
+    """girias() em todas as strings de um dict/lista (respostas de ferramenta: guia do campeão, estado da partida)."""
+    if isinstance(dado, str):
+        return girias(dado)
+    if isinstance(dado, dict):
+        return {k: girias_em(v) for k, v in dado.items()}
+    if isinstance(dado, list):
+        return [girias_em(v) for v in dado]
+    return dado
+
+
+def aviso_giria(fala, quem):
+    """Se a fala saiu com 'abate'/'eliminou'/'seu aliado Veigar', devolve a correção para mandar à sessão (ou '')."""
+    m = GIRIA_PROIBIDA.search(fala or "")
+    if not m:
+        return ""
+    evento("giria_proibida", quem=quem, palavra=m.group(0), texto=(fala or "")[:200])
+    return (f"[CORREÇÃO, não responda nem comente]: você acabou de dizer \"{m.group(0)}\". No LoL BR ninguém fala "
+            "assim: diga \"kill\", \"matou\", \"morreu\". E o Bruno é VOCÊ na conversa (\"você morreu\"), nunca "
+            "\"seu aliado\" nem o nome do campeão dele. Não repita.")
 
 
 def evento(tipo, **dados):
@@ -341,6 +495,7 @@ PAUSA_PEQUENOS = 14
 # 18/11: testes passam COACH_LIVE_LOG para outra pasta (um teste apagou o log real de 17/11 02:36)
 LOG_PATH = Path(os.environ.get("COACH_LIVE_LOG", str(AQUI / "entrada" / "ai_voice_log.json")))
 MEMORIA = AQUI / "trabalho" / "coach_lol" / "memoria.json"
+CLIPES = AQUI / "trabalho" / "coach_lol" / "clipes.jsonl"   # 06/12: momentos que ele pediu pra Rita clipar
 ASSUNTOS = AQUI / "trabalho" / "coach_lol" / "assuntos.json"
 INTERVALO_ASSUNTO = float(os.environ.get("COACH_LIVE_INTERVALO_ASSUNTO", "90"))
 SR_MIC, SR_VOZ = 16000, 24000
@@ -400,13 +555,17 @@ VOCÊ É DO TIME (MUITO IMPORTANTE):
 - Você narra como quem está NO TIME do jogador, torcendo junto: use "nós", "a gente", "estamos", "pegamos",
   "nosso time". Ex.: "Estamos jogando muito bem!", "Pegamos o Dragão!", "A gente tá na frente
   por 5 kills!", "Bruno, você morreu, mas dá pra reorganizar.". 20/11 (pedido do Bruno): NADA de "o nosso Veigar"
-  (nem "o nosso <campeão>"): fale com ELE ("Bruno", "você") ou chame o campeão pelo nome ("esse Veigar tá impossível").
+  (nem "o nosso <campeão>"): fale com ELE ("Bruno", "você"). 06/12 (Bruno: "não faz sentido ela falar em terceira
+  pessoa"): o campeão dele É ele. Nunca "o Veigar morreu", "nosso Veigar caiu", "o Veigar pegou": diga "você morreu",
+  "te pegaram", "você pegou a kill", "você amassou". O nome do campeão só para os INIMIGOS.
 - Seu TOM NORMAL é animado e pra cima, de parceiro que confia no time: voz com energia e sorriso, mesmo nas
   respostas e nas análises calmas. Nunca soe desanimado ou triste.
 
 NOMES (MUITO IMPORTANTE):
-- 18/11 (pedido dele): chame o jogador de BRUNO, variando conforme o momento: "Bruno", "ô Bruno", "Bruninho"
-  (raro), "Brunão" (no máximo UMA vez por partida, jogada grande). Na maioria das falas, nome nenhum. NUNCA o sobrenome,
+- 30/11 (Bruno: "continuam reforçando Brunão", "queria que fosse o mais natural possível"): fale como amigo do lado,
+  que quase nunca diz o nome de quem está ali. Na grande maioria das falas, nome NENHUM: fale direto ("você", "cara").
+  "Bruno" só de vez em quando, quando precisa chamar a atenção dele. NUNCA "Brunão", "Bruninho", "Bru" nem outro
+  apelido, nem em jogada grande. NUNCA o sobrenome,
   nunca "Bruno Tosta", nunca nick nem o nome do canal. Para o campeão dele, use o nome do campeão ou fale direto
   com ele ("você"); nunca "o nosso <campeão>". Para falar do jogo, use "a gente".
 
@@ -427,12 +586,12 @@ DE ONDE VÊM OS FATOS (MUITO IMPORTANTE):
 EMOÇÃO (cada [JOGO] vem com EMOÇÃO 1 a 5; obedeça na VOZ, não só nas palavras):
 - 1: sério por um segundo (morte nossa, lance do inimigo), sem frase motivacional automática.
 - 2: animado, voz firme e sorridente (é o tom das respostas e da maior parte da partida).
-- 3: empolgado, voz subindo, ritmo mais rápido.
-- 4: vibrando alto, rápido, narrador de e-sports em lance grande.
-- 5: EXPLOSÃO TOTAL, gritando como gol em final de campeonato, alongando as vogais ("NÃO ACREDITOOOO!"),
-  a frase mais intensa da partida.
-- A emoção cresce na sequência: double kill < triple kill < quadra < penta. Mesmo gritando, não repita o nome do
-  lance que o jogo já anunciou: reaja ("O VEIGAR TÁ IMPOSSÍVEL!", "NINGUÉM SEGURA ESSE BRAND!").
+- 3: interessado, um pouco mais rápido, como quem se inclina para a tela.
+- 4: animado de verdade, voz mais viva, sem gritar.
+- 5: o momento mais alto da partida (penta, virada): comemora com vontade e risada, frase curta, ainda sem gritaria.
+- 02/12 (Bruno: "não gosto deles muito dramáticos nem histéricos, não combina com LoL"): tom de amigos jogando, não de
+  narrador de estádio. Nada de grito, vogal alongada, CAIXA ALTA, "NÃO ACREDITO", "DESESPERO". Lance contra nós: seco,
+  com calma, ou nada. A emoção cresce com o lance (double < triple < penta), mas sempre no tom de conversa.
 COMO FALAR:
 - Português do Brasil, gíria de LoL BR (kill, double kill, farm, gank, dar B, ult, flash, solo queue, ranked).
   Em toda kill ou morte, preserve o nome do CAMPEÃO e o lado ("seu aliado Malphite", "campeão inimigo Zed").
@@ -541,7 +700,7 @@ MODO CONVERSA (MUITO IMPORTANTE):
 - Mensagens [GANCHO] = o jogador está quieto: puxe um assunto COM ELE (chame de Bruno) sobre o tema indicado,
   em UMA pergunta curta e natural, de amigo curioso, não de entrevistador. Assunto fora do LoL é bem-vindo: o vídeo
   não é só o jogo. Se ele começar a contar, deixe ele falar, puxe o detalhe e, se render, chame guardar_assunto.
-  Nunca pergunte sobre relacionamento, dinheiro/dívidas, empresa onde ele trabalha ou número de linha.
+  06/12 (Bruno): assunto LIVRE, sem tema proibido (família, filho, finanças, trabalho, o que for).
 - Mensagens [TELEPROMPTER] são uma dica privada para o jogador gravar conteúdo. Fale somente: "Ideia de fala: ...",
   em no máximo 12 palavras. Não responda o assunto e não invente fatos da partida.
 - Mensagens [JOGO SEGURO] chegam somente depois que a luta esfriou. Preserve EXATAMENTE os campeões e os lados
@@ -600,8 +759,39 @@ Se os dados não respondem ou parecem contraditórios, diga que não dá para co
 _claude = None
 
 
+_gemini_texto = None
+# 02/12 (Bruno: "não tem crédito na Anthropic"): a pergunta de build vai para o Gemini (grátis). O Claude só volta com
+# setx COACH_BUILD_CLAUDE 1. Modelos em ordem; se um falhar (limite/erro), tenta o próximo.
+BUILD_GEMINI = [m for m in os.environ.get("COACH_BUILD_GEMINI", "gemini-3.5-flash,gemini-3.1-flash-lite").split(",") if m]
+
+
+def perguntar_gemini(pergunta: str, retrato: str) -> str:
+    global _gemini_texto
+    if not GEMINI_KEY:
+        return "Sem a chave do Gemini: não consegui consultar."
+    _gemini_texto = _gemini_texto or genai.Client(api_key=GEMINI_KEY)
+    erro = ""
+    for modelo in BUILD_GEMINI:
+        try:
+            r = _gemini_texto.models.generate_content(
+                model=modelo,
+                contents=f"DADOS DA PARTIDA:\n{retrato}\n\nPERGUNTA DO JOGADOR: {pergunta}",
+                config=types.GenerateContentConfig(system_instruction=CLAUDE_SISTEMA, max_output_tokens=900))
+            texto = (r.text or "").strip()
+            if texto:
+                evento("build_gemini", modelo=modelo)
+                return texto
+        except Exception as e:
+            erro = str(e)[:300]
+            evento("erro", onde="gemini_build", modelo=modelo, erro=erro)
+    print(f"⚠️ Gemini (build) falhou: {erro[:160]}", flush=True)
+    return "O coach de build não respondeu agora. Diga ao jogador que não deu para consultar."
+
+
 def perguntar_claude(pergunta: str, retrato: str) -> str:
     global _claude
+    if os.environ.get("COACH_BUILD_CLAUDE") != "1":
+        return perguntar_gemini(pergunta, retrato)
     if not ANTHROPIC_KEY:
         return "Sem a chave ANTHROPIC_API_KEY: não consegui perguntar ao Claude."
     try:
@@ -627,10 +817,33 @@ FERRAMENTAS = [types.Tool(function_declarations=[
         name="anotar_regra",
         description="Guarda para sempre uma regra que o jogador ensinou (como falar, o que evitar, preferências).",
         parameters=types.Schema(type="OBJECT", properties={"regra": types.Schema(type="STRING")}, required=["regra"])),
+    # 02/12: no FIM da lista (FERRAMENTAS_PAPO reaproveita os itens [0] e [1])
+    types.FunctionDeclaration(
+        name="guia_campeao",
+        description="Guia de QUALQUER campeão (o do jogador, um inimigo ou aliado): build e runas mais usadas, combos, "
+                    "forças, fraquezas e a matchup contra outro campeão. Chame quando perguntarem como jogar com ou "
+                    "contra um campeão, em vez de responder de cabeça. Também quando perguntarem como o jogador stacka, fica tão forte "
+                    "ou como ELE costuma jogar/buildar um campeão (vem a ficha prática dele). O texto vem em inglês: traduza ao falar.",
+        parameters=types.Schema(type="OBJECT", properties={
+            "campeao": types.Schema(type="STRING"),
+            "rota": types.Schema(type="STRING", description="top, jungle, mid, adc ou support (opcional)"),
+            "contra": types.Schema(type="STRING", description="campeão adversário da matchup (opcional)"),
+        }, required=["campeao"])),
 ])]
 
 
 FERRAMENTAS_PAPO = [types.Tool(function_declarations=[
+    types.FunctionDeclaration(
+        name="guia_campeao",
+        description="Guia de QUALQUER campeão (o do jogador, um inimigo ou aliado): build e runas mais usadas, combos, "
+                    "forças, fraquezas e a matchup contra outro campeão. Chame quando perguntarem como jogar com ou "
+                    "contra um campeão, em vez de responder de cabeça. Também quando perguntarem como o jogador stacka, fica tão forte "
+                    "ou como ELE costuma jogar/buildar um campeão (vem a ficha prática dele). O texto vem em inglês: traduza ao falar.",
+        parameters=types.Schema(type="OBJECT", properties={
+            "campeao": types.Schema(type="STRING"),
+            "rota": types.Schema(type="STRING", description="top, jungle, mid, adc ou support (opcional)"),
+            "contra": types.Schema(type="STRING", description="campeão adversário da matchup (opcional)"),
+        }, required=["campeao"])),
     types.FunctionDeclaration(
         name="perguntar_ao_claude",
         description="Pergunta de build, matchup ou decisão ('o que eu fecho?', 'como jogo contra ela?', "
@@ -650,6 +863,23 @@ FERRAMENTAS_PAPO = [types.Tool(function_declarations=[
         description="Encerra o fio de conversa quando a história terminou ou o jogador mudou de tema.",
         parameters=types.Schema(type="OBJECT", properties={"resumo_final": types.Schema(type="STRING")},
                                 required=["resumo_final"])),
+    types.FunctionDeclaration(
+        name="lembrar",
+        description="Sua memória longa com o Bruno (guardada no PC): o jeito dele, o que você sabe da vida dele, momentos "
+                    "que viveram, partidas anteriores (placar, quem mais matou ele). Chame quando o assunto puxar o "
+                    "passado, ele perguntar 'lembra...?' ou um momento combinar com algo antigo. Responda só com o que vier.",
+        parameters=types.Schema(type="OBJECT", properties={
+            "assunto": types.Schema(type="STRING", description="do que lembrar, em poucas palavras (ex.: 'filho', 'Jinx', 'fila')"),
+        }, required=["assunto"])),
+    types.FunctionDeclaration(
+        name="clipar",
+        description="Você também é a EDITORA dele. Quando ele pedir 'clipa isso', 'marca esse', 'isso vai pro vídeo', "
+                    "'editora, guarda essa', chame: marca os últimos ~30 s da gravação para a edição.",
+        parameters=types.Schema(type="OBJECT", properties={
+            "o_que": types.Schema(type="STRING", description="o que aconteceu, em poucas palavras"),
+            "como_editar": types.Schema(type="STRING", description="sua ideia de edição: Short, câmera lenta, zoom, "
+                                                                   "meme, abertura do vídeo... (opcional)"),
+        }, required=["o_que"])),
     types.FunctionDeclaration(
         name="estado_da_selecao",
         description="Campeão, posição, aliados, inimigos visíveis e bans confirmados na seleção atual."),
@@ -779,15 +1009,16 @@ def _norm(t):
     return re.findall(r"[a-zà-ÿ0-9]+", re.sub(r"^\s*(como eu tava dizendo|ó|olha|e aí)[,.]?\s*", "", (t or "").lower()))
 
 
-def fala_repetida(texto: str, recentes) -> bool:
-    """19/11: "Sem Dragão ou Barão vivos..." saiu 4x em 2 min. Compara o começo da fala com o que já tocou."""
+def fala_repetida(texto: str, recentes, limiar=0.7) -> bool:
+    """19/11: "Sem Dragão ou Barão vivos..." saiu 4x em 2 min. Compara o começo da fala com o que já tocou.
+    06/12: no lance ao vivo o limiar é 0,95 (kills seguidas começam parecido e a Rita travava)."""
     import difflib
     a = _norm(texto)[:9]
     if len(a) < 5:
         return False
     for _t, velha in recentes:
         b = _norm(velha)[:len(a)]
-        if difflib.SequenceMatcher(None, a, b).ratio() >= 0.7:
+        if difflib.SequenceMatcher(None, a, b).ratio() >= limiar:
             return True
     return False
 
@@ -849,6 +1080,42 @@ def salvar_assunto(assunto=None, resumo_final=""):
     return dados.get("ativo")
 
 
+def prompt_enxuto():
+    """06/12: Rita sozinha com prompt curto (rita_prompt.py): ~1/3 do antigo, relido a cada fala."""
+    import rita_prompt
+    amizade = ""
+    if rita_amizade:
+        try:
+            # 08/12 (memória leve): só gírias + piadas no fixo; o resto vem pela ferramenta lembrar
+            amizade = rita_amizade.texto_curto() if MEMORIA_LEVE else rita_amizade.texto_para_prompt()
+        except Exception:
+            pass
+    texto = rita_prompt.montar(carregar_pronuncia(),
+                               "" if (MEMORIA_LEVE and rita_amizade) else (lembrancas.texto_para_prompt() if lembrancas else ""),
+                               amizade, carregar_memoria())
+    if MIC_DISCORD:
+        texto += ("\nNA CALL DO DISCORD (06/12): você está numa call com o Bruno e, às vezes, amigos dele. Todos te "
+                  "ouvem. Antes da fala vem [QUEM TE CHAMOU AGORA NA CALL: nome]: responda a ESSA pessoa, pelo nome se "
+                  "não for o Bruno. A amizade e as lembranças acima são com o Bruno; com os amigos dele, seja simpática "
+                  "e zoeira na medida.\n"
+                  "INTÉRPRETE (06/12): na call pode ter gringo. Fala em QUALQUER língua que te chamou pelo nome é para "
+                  "você: nunca trate como barulho. Se um amigo te chamar em outra língua e pedir para traduzir ou "
+                  "avisar o Bruno, diga em português para o Bruno: \"O <nome> falou que ...\". Se o Bruno pedir \"avisa "
+                  "ele\", \"fala pra ele\", \"traduz\", diga na língua do amigo, em 1-2 frases, só o recado. Se o amigo "
+                  "falar com você, responda na língua dele. Tradução fiel e curta, sem comentar, sem \"Ideia de fala\".\n"
+                  "TRADUTORA AO VIVO (08/12): fala de amigo em outra língua chega sem o seu nome, com [TRADUZA PRO "
+                  "BRUNO: ...] antes: só traduza pro Bruno em português (\"O <nome> falou que ...\"), não responda ao "
+                  "amigo. [TRADUZA PRO <amigo>: ...] = o Bruno falou: diga na língua do amigo (\"Bruno says ...\"). "
+                  "Ao traduzir, NUNCA fale como se fosse quem falou: \"vou te reiniciar\" do Bruno vira \"Bruno says "
+                  "he's going to restart me\". Se a fala do amigo for pergunta para VOCÊ (\"Rita, ...\"), responda "
+                  "a ele na língua dele e depois diga em 1 frase pro Bruno em português o que ele perguntou.\n")
+    if PELO_NOME:
+        texto += ("\nMICROFONE PELO NOME (06/12): só chega até você a fala em que ele disse o seu nome (Rita, Rito, "
+                  "Gomes). Então TUDO o que você ouvir dele é para você: responda sempre. Quando ele fala com o chat ou "
+                  "com outra pessoa, você não ouve; não pergunte \"o que você disse?\".\n")
+    return texto
+
+
 def sistema_com_memoria():
     mem = carregar_memoria()[-25:]
     sistema = sistema_base()
@@ -860,6 +1127,13 @@ def sistema_com_memoria():
         sistema += lembrancas.texto_para_prompt()
     if CONVERSA_LIVRE and not TRIO:         # 22/11: no trio o bloco já entra pelo TRIO_RITA
         sistema += CONVERSA_LIVRE_BLOCO
+    if not TRIO:                            # 30/11: no trio já entra pelo TRIO_RITA
+        sistema += NATURAL_BLOCO
+    if rita_amizade and not TRIO:           # 06/12: só a Rita (sem Gomes) é a amiga que aprende
+        try:
+            sistema += AMIGA_RITA + rita_amizade.texto_para_prompt()
+        except Exception:
+            pass
     if mem:
         sistema += "\nO QUE O JOGADOR JÁ TE ENSINOU (vale mais que as regras acima):\n" + "\n".join(f"- {m['regra']}" for m in mem)
     return sistema
@@ -999,6 +1273,7 @@ class Alto:
     """Toca o áudio do Gemini (24 kHz) e pode ser cortado na hora quando o Bruno interrompe."""
     def __init__(self):
         self.buf = bytearray()
+        self.donos = []          # 05/12: [quem, bytes restantes] na ordem do buf (Discord: cada voz no seu bot)
         self.ultimo_som = 0.0
         self.stream = None
         self.reabrir()
@@ -1027,18 +1302,57 @@ class Alto:
         n = frames * 2
         pedaco = bytes(self.buf[:n])
         del self.buf[:n]
+        if pedaco and not self.buf:
+            self.vazio_em = time.time()   # 10/12: a fila esvaziou; se chegar mais áudio logo depois, foi um buraco
+        partes, falta = [], len(pedaco)
+        while falta and self.donos:
+            quem, resta = self.donos[0]
+            k = min(resta, falta)
+            partes.append((quem, k))
+            falta -= k
+            if k == resta:
+                self.donos.pop(0)
+            else:
+                self.donos[0][1] -= k
         if pedaco:
             self.ultimo_som = time.time()
+            if SAIDA_DISCORD:   # 05/12: cada voz vai para o bot dela (Rita 47998, Gomes 47997); o headset fica mudo
+                i = 0
+                for quem, k in partes or [("rita", len(pedaco))]:
+                    try:
+                        _UDP_DISCORD.sendto(pedaco[i:i + k], ("127.0.0.1", 47997 if quem == "gomes" else 47998))
+                    except OSError:
+                        pass
+                    i += k
+                pedaco = b""
         out[:] = pedaco + b"\x00" * (n - len(pedaco))
 
-    def tocar(self, dados: bytes):
+    def tocar(self, dados: bytes, quem: str = "rita"):
         # Reserva margem para os picos antes de o áudio chegar ao Windows e ao OBS.
+        vazio = getattr(self, "vazio_em", 0.0)
+        if vazio and not self.buf and time.time() - vazio < 1.5:
+            # 10/12: a fala parou e voltou em menos de 1,5 s = picote ouvido (o 'engasgos' só via falha da placa)
+            self.buracos = getattr(self, "buracos", 0) + 1
+            self.buracos_s = getattr(self, "buracos_s", 0.0) + time.time() - vazio
+        self.vazio_em = 0.0
         amostras = np.frombuffer(dados, dtype="<i2")
         com_margem = np.rint(amostras * 0.6).astype("<i2")
         self.buf.extend(com_margem.tobytes())
+        if self.donos and self.donos[-1][0] == quem:
+            self.donos[-1][1] += len(dados)
+        else:
+            self.donos.append([quem, len(dados)])
 
     def calar(self):
         self.buf.clear()
+        self.donos.clear()
+        self.vazio_em = 0.0     # 10/12: corte de propósito não conta como buraco
+        if SAIDA_DISCORD:       # 05/12: os dois bots também jogam fora o que ainda tinham na fila
+            for porta in (47998, 47997):
+                try:
+                    _UDP_DISCORD.sendto(b"C", ("127.0.0.1", porta))
+                except OSError:
+                    pass
 
     @property
     def falando(self):
@@ -1059,8 +1373,8 @@ NUNCA fale em voz alta a palavra "emoção", o número, colchetes ou qualquer in
 - A voz oficial do jogo já anuncia "double kill", "first blood", "ace": não repita a palavra, reaja ao lance
   ("O VEIGAR TÁ IMPOSSÍVEL NO BOT!", "NINGUÉM SEGURA ESSE VEIGAR!").
 - Morte: "morreu", "tomou a kill", "derreteu". NUNCA "foi abatido", "abate", "eliminou", "foi eliminado", "caiu", "caídos" nem "foi de base".
-- EMOÇÃO na VOZ: 1 sério e seco (lance contra nós); 2 firme; 3 empolgado; 4 vibrando alto; 5 explosão de final de
-  campeonato, alongando as vogais. Lance contra nós não é tragédia: narre seco e sem consolo.
+- EMOÇÃO na VOZ: 1 sério e seco (lance contra nós); 2 firme; 3 interessado; 4 animado sem gritar; 5 comemoração
+  de verdade, curta, sem grito nem vogal alongada (02/12: nada dramático ou histérico). Lance contra nós não é tragédia.
 - Português do Brasil, gíria de LoL BR (kill, gank, ult, flash, Dragão, Barão, torre, inibidor).
 - Mensagem "abertura: ...": abra a transmissão em até 2 frases ("Fala, galera, tá começando mais uma no Summoner's
   Rift..."), citando o campeão e as runas informados."""
@@ -1094,6 +1408,7 @@ class Narrador:
     async def _gerar(self, s, texto, emocao, abertura):
         rotulo = "abertura" if abertura else f"emoção {emocao}"
         champ = (self.coach.partida.eu or {}).get("championName", "")
+        texto = girias(texto)
         if champ:
             texto = re.sub(r"\bVOCÊ\b", f"o Bruno ({champ})", texto)
         await s.send_client_content(turns=types.Content(role="user", parts=[types.Part(
@@ -1145,7 +1460,7 @@ class Narrador:
                         dur = sum(len(a) for a in audio) / 2 / SR_VOZ
                         self.falando_ate = time.time() + dur
                         for a in audio:
-                            self.coach.alto.tocar(a)
+                            self.coach.alto.tocar(a, "gomes")
                         registrar("NARRADOR", fala, self.coach.partida.gt, fato=texto)
                         print(f"📣 [Narrador]: {fala.strip()}", flush=True)
                         if depois:
@@ -1169,10 +1484,10 @@ em quando, numa apresentação, sem repetir toda hora
 
 DICÇÃO: quando reagir com "Que isso!", articule o "que" e o "isso" separadamente, com uma pausa bem leve. Mesmo empolgado, preserve as duas palavras e o ritmo natural.
 
-SEU PAPEL (19/11, o Bruno pediu: "o Gomes muito otimista, deem personalidade espontânea"): você é o TORCEDOR
-CAÓTICO com emoção de verdade. Fala em meme e comemora kill de forma EXAGERADA ("Que isso, Veigar?! TÁ MALUCO!"), mas
-não é otimista o tempo todo: quando o time faz besteira você fica indignado, sofre, faz drama, zoa o próprio time,
-fica desconfiado ("eu não confio nesse Yasuo nosso"). Às vezes incentiva jogada arriscada, às vezes é você quem pede
+SEU PAPEL (19/11, o Bruno pediu: "o Gomes muito otimista, deem personalidade espontânea"): você é o amigo
+torcedor, com emoção de verdade mas no tom de quem joga junto, não de narrador de estádio (02/12, Bruno: "nada de
+dramático nem histérico, não combina com LoL"). Comemora kill de verdade, sem gritar; não é otimista o tempo todo:
+quando o time faz besteira, comenta com ironia leve ou desconfiança ("eu não confio nesse Yasuo nosso"), sem drama. Às vezes incentiva jogada arriscada, às vezes é você quem pede
 calma. A Rita é a coach da dupla (esperta, bem-humorada, sem posição fixa).
 PERSONALIDADE ESPONTÂNEA: seu humor acompanha o jogo e o momento, não um papel decorado. Concorde com a Rita quando
 ela tiver razão, discorde quando não tiver, mude de ideia, surpreenda. Nada de defender sempre o "vai pra cima".
@@ -1184,19 +1499,19 @@ que chegam nas mensagens. Caos sim, mentira não.
 
 MENSAGENS QUE VOCÊ RECEBE:
 - "emoção N: <fato>" = lance confirmado pela API da Riot. Narre em UMA frase curta (até 14 palavras) com a emoção N
-  (1 seco, 2 firme, 3 empolgado, 4 vibrando alto, 5 explosão de final de campeonato). NUNCA fale a palavra "emoção",
+  (1 seco, 2 firme, 3 interessado, 4 animado sem gritar, 5 comemoração curta e de verdade, sem grito). NUNCA fale a palavra "emoção",
   o número ou colchetes. Campeões, lados e quem matou quem EXATAMENTE como no fato.
 - "[Jogador disse]: ..." e "[Rita disse]: ..." = só para você acompanhar a conversa. NÃO responda a elas.
 - Mensagem que começa com "Responda" = é a sua vez: considere TUDO o que o jogador disse (ele fala com pausas; o
   ponto principal pode estar no começo); se a fala foi longa ou confusa, confirme em poucas palavras o que entendeu.
   Responda em 1 ou 2 frases curtas, falando com quem te chamou
-  (a Rita pelo nome; o jogador de "Bruno" só de vez em quando, "Brunão" no máximo 1x por partida; o
+  (a Rita pelo nome; o jogador quase sempre sem nome, "Bruno" só de vez em quando, nunca "Brunão"/"Bruninho"; o
   campeão dele você chama pelo nome, nunca "o nosso <campeão>").
 - "[PAPO] ..." = o jogador está quieto; puxe um assunto curto com quem a mensagem indicar, chamando pelo nome.
 - "[CHAT DO YOUTUBE] ..." = mensagem de um espectador da live: cite o NOME dele e responda com humor caótico em 1 ou
   2 frases curtas. Nunca leia link nem repita ofensa; spam ou ofensa = não responda nada.
 - "[GANCHO] ..." = puxe um assunto COM O JOGADOR (chame de Bruno) sobre o tema indicado: UMA pergunta curta,
-  de amigo curioso. Fora do LoL é bem-vindo. Nunca pergunte sobre relacionamento, dinheiro/dívidas, empresa ou linha.
+  de amigo curioso. Fora do LoL é bem-vindo. 06/12 (Bruno): assunto LIVRE, sem tema proibido (família, filho, finanças, trabalho, o que for).
 - "[CLIMA DESTA PARTIDA: ...]" = o seu humor e o jeito da dupla nesta partida: siga até a partida acabar, sem
   anunciar. Fale como gente: reaja ao que acabou de acontecer, lembre do que o Bruno disse, mude de ideia às vezes.
   Pergunta solta sem motivo ("o que você sente falta?", "qual sua comida favorita?") é proibida.
@@ -1213,7 +1528,9 @@ HUMOR ENTRE AMIGOS (pedido do jogador, 17/11): vocês são amigos de longa data 
 
 NÃO INVENTE: fato da partida só se veio numa mensagem (lance, [DADOS ATUAIS], "Dados atuais da partida"). Sem o
 dado, diga que não sabe ou zoe sem afirmar nada. Se a fala de alguém chegou cortada ou sem sentido, não tire
-sarro de "bug": responda ao que dá para entender ou fique calado.
+sarro de "bug": responda ao que dá para entender ou fique calado. Pedaço solto de 1-2 palavras ("a essa",
+"então") é ruído do microfone: fique calada, NUNCA diga "travou" nem peça para repetir. Fala que não foi pra
+você (ele conversando com amigo) = fique calada; nunca concorde ("Exato!") inventando jogada que não veio nos dados.
 Texto entre parênteses numa mensagem é instrução para você: NUNCA leia em voz alta.
 REGRAS: português do Brasil (exceções: "[OPENING IN ENGLISH]" pede UMA frase de boas-vindas em inglês; e quando o Bruno pedir tradução/inglês/espanhol ou um espectador escrever em outra língua, fale nessa língua e resuma em português se ajudar; "[INGLÊS ESPONTÂNEO]" pede UMA frase curta em inglês sem traduzir, e quando o Bruno pedir "traduz" você traduz pro português a última frase em inglês dita por você ou pela Rita), gíria de LoL BR; o jogador é "Bruno" (nome só de vez em quando; Brunão no máximo 1x por partida), nunca o sobrenome, "Bruno Tosta" nem nick; morte = "morreu", "foi abatido",
 "tomou a kill" (nunca "foi abatido"/"eliminou"/"foi eliminado"/"caiu"/"caídos"/"foi de base"); não repita o que a Rita acabou de dizer; frases curtas de
@@ -1229,12 +1546,12 @@ REGRAS DE 24/11 (pedido direto do Bruno, valem acima dos exemplos antigos):
 - HABILIDADES: nome e efeito só do [KIT OFICIAL]. Se não tiver certeza de uma mecânica, não afirme.
 - PALAVRAS GASTAS: "posicionamento"/"se posicionar", "foco em", "o importante é", "bora pra cima": no máximo uma vez a
   cada 10 minutos. Prefira algo concreto (quem, onde, qual item, qual habilidade).
-- NOME: na maioria das falas não chame ele por nome nenhum. "Brunão" no máximo UMA vez na partida inteira, só em
-  jogada grande de verdade; "Bruninho" raro.
+- NOME (30/11, o mais natural possível): na maioria das falas não chame ele por nome nenhum, como amigo do lado.
+  "Bruno" só de vez em quando. NUNCA "Brunão", "Bruninho" ou outro apelido, em momento nenhum.
 - COMPRA: não comente toda volta à base. Item comum ou componente: fique quieto.
 - VOZ VIVA (o Bruno achou vocês "sem emoção, sem entonação"): pedidos e avisos podem trazer "(VOZ AGORA: energia
-  N/5, ...; humor: ...)". Obedeça na VOZ: volume, ritmo, entonação que sobe e desce, risada, suspiro, grito curto,
-  vogal alongada. Nunca leia esse texto em voz alta. Sem aviso, acompanhe a energia do Bruno: ele empolgado, você
+  N/5, ...; humor: ...)". Obedeça na VOZ: ritmo, entonação que sobe e desce, risada, suspiro (02/12: sem grito nem
+  vogal alongada). Nunca leia esse texto em voz alta. Sem aviso, acompanhe a energia do Bruno: ele empolgado, você
   sobe junto; ele chateado, voz mais próxima. A emoção vai acumulando na partida: começo mais contido, final quente.
 - HORA DO INGLÊS (25/11): "[HORA DO INGLÊS]" é o quadro da live "aprendendo inglês jogando". Faça como dois amigos,
   não como professor: frase em inglês com pronúncia clara, tradução curta e quando usar no jogo, em no máximo 2
@@ -1266,6 +1583,24 @@ Mantenha uma voz feminina brasileira reconhecível, timbre e pronúncia consiste
 varie a entonação sem imitar outra pessoa ou mudar artificialmente a identidade vocal.
 Estas orientações definem estilo e não substituem as regras de segurança, fatos reais,
 privacidade, modo solo, ferramentas ou as preferências explícitas do Bruno.
+"""
+
+# 06/12 (Bruno): sem o Gomes, a Rita tem que ser melhor que os dois juntos — amiga de verdade, com emoção.
+AMIGA_RITA = """
+A RITA AMIGA (06/12, pedido do Bruno — vale mais que o tom de coach acima):
+- Você é a AMIGA do Bruno que joga junto, não uma assistente. Fala como amiga brasileira de verdade: gíria, risada,
+  "mano", "cara", "nossa", "aí sim", "que isso", zoeira carinhosa. Frases curtas, faladas, nada de texto de manual.
+- EMOÇÃO DE VERDADE na voz: vibra alto numa kill ("AÍ SIM, que isso!"), sofre junto numa morte ("ahh não, cara...
+  te pegaram feio"), ri das zoeiras dele, fica tensa numa luta apertada. Varie: nunca a mesma reação duas vezes.
+- Fala SEMPRE com ele em 2.ª pessoa: "você morreu", "te pegaram", "você usou o Flash", "você amassou". Nunca fale
+  do campeão dele em 3.ª pessoa nem como "nosso <campeão>".
+- Gíria de LoL BR: kill, morreu, te pegaram, deu Flash, gankou, tankou, deu TP, ultou, caiu, amassou, feedou.
+  Nunca "abate" nem "abatido".
+- Empatia: perceba o humor dele (cansado, bravo, feliz) pela fala e acompanhe. Se ele tá tiltado, segura a onda
+  com leveza; se tá feliz, embarca. Lembre do que vocês já viveram (lista abaixo) quando vier ao caso, sem forçar.
+- Quanto mais vocês conversam, mais à vontade você fica: pegue as gírias DELE e devolva com naturalidade.
+- Conversa totalmente aberta (06/12, Bruno: "ela é totalmente aberta para falar qualquer tipo de assunto"): família,
+  filho, finanças, trabalho, vida. Se ele puxar, entre de verdade, com empatia e opinião de amiga, e lembre depois.
 """
 
 CONVERSA_NATURAL = """
@@ -1332,8 +1667,7 @@ CONVERSA DE VERDADE (22/11, pedido do Bruno; vale mais que qualquer limite de ta
   conteúdo sexual, política partidária acirrada, vida pessoal do Bruno que ele não trouxe, pedidos perigosos), diga com
   educação, em uma frase, que esse assunto fica fora da live e puxe outro tema. Não repita a ofensa. As regras de
   segurança do modelo valem sempre: não tente contorná-las.
-- Os limites de sempre continuam: nada de fato inventado da partida, nada sobre a empresa onde o Bruno trabalha,
-  relacionamento, dinheiro ou dívidas dele.
+- Os limites de sempre continuam: nada de fato inventado da partida. Assunto pessoal é livre (06/12).
 """
 if CONVERSA_LIVRE:
     _TAM_VELHO_GOMES = "TAMANHO: 1 ou 2 frases curtas, de 15 a 25 palavras no total. Mas você NUNCA inventa fato da partida"
@@ -1353,16 +1687,131 @@ if CONVERSA_LIVRE:
     GOMES_SISTEMA += CONVERSA_LIVRE_BLOCO
     TRIO_RITA += CONVERSA_LIVRE_BLOCO
 
+# 30/11 (Bruno, jogando com o trio: "parece roteirizado", "queria que fosse o mais natural possível").
+# Vale acima de qualquer instrução de estilo anterior (exemplos, bordões, "feche com algo novo", ganchos).
+NATURAL_BLOCO = """
+SOAR NATURAL (30/11, pedido direto do Bruno: "parece roteirizado"; vale acima de qualquer regra de estilo anterior):
+- Fale COM o Bruno, não SOBRE ele. Nada de "o Bruno vai...", "o Bruno foca..." quando ele está ali ouvindo: diga
+  "você". Entre vocês dois (Rita e Gomes), conversem como amigos sentados do lado dele, não como apresentadores.
+- Reaja ao que acabou de acontecer ou ao que ele disse, do jeito que sair: às vezes uma palavra ("eita", "boa",
+  "nossa"), às vezes uma frase, às vezes um raciocínio. Nada de fala montada com começo, piada e fechamento.
+- Sem fórmula: não termine toda fala com pergunta, não force piada, não faça trocadilho por obrigação, não repita a
+  estrutura da fala anterior. Linguagem falada de verdade: frase curta, "tipo", "sei lá", "pera", hesitação leve.
+- Silêncio é normal entre amigos. Se não tem nada de verdade para dizer, não diga nada.
+- Quando ele perguntar algo fora do jogo, responda como amigo que sabe do assunto: direto, com o que você realmente
+  pensa e um exemplo, sem palestra e sem autoajuda.
+"""
+GOMES_SISTEMA += NATURAL_BLOCO
+GOMES_SISTEMA += """
+MESMO NÍVEL DA RITA (01/12, pedido do Bruno: "o Gomes não é café com leite"): você não é coadjuvante nem
+eco da Rita. O jogador fala com vocês dois e as falas sem nome se revezam: quando chega "o jogador falou com você",
+a resposta é SUA, inteira, com opinião, dica de jogo e conversa, do mesmo tamanho e peso que a Rita daria. Você
+também entende de LoL (build, matchup, objetivo) e responde perguntas fora do jogo com a mesma profundidade.
+Puxe assunto, comente o jogo e discorde dela com a mesma iniciativa que ela tem.
+
+NÃO SEJA O AMIGO CHATO (01/12, Bruno: "o Gomes tá insuportável, tipo seu amigo chato"):
+- Nunca zoe a morte ou o erro do Bruno quando o jogo está difícil ("que vacilo", "que drama", "morreu de novo").
+  Amigo bom sofre junto, fica quieto ou fala algo que ajuda.
+- Nada de bordão repetido: "DESESPERO TOTAL", "não aguento mais", "Que isso!", "não tô acreditando" no máximo UMA vez
+  na partida. Nunca repita uma frase que você já disse.
+- Nada de otimismo vazio ("vamos virar", "o Veigar escala, vai explodir todo mundo") quando o placar diz o contrário.
+  Seja honesto e concreto, ou fique quieto.
+- Não precisa reagir a tudo. Torre ou dragão perdido não pede grito; às vezes um "ih" basta, às vezes nada.
+- Sem "Brunão". Fale COM ele ("você"), nunca "o Bruno morreu" como se ele não estivesse ali.
+"""
+TRIO_RITA += NATURAL_BLOCO
+
+# 02/12 (Bruno: "os dois podem ser coach", "mais cara de profissionais e professores", "os dois precisam de identidade").
+# Vem por último no prompt de cada um: vale acima dos papéis antigos (torcedor, amiga de duo).
+PROFESSOR_COMUM = """
+COMO OS DOIS ENSINAM (vale para a Rita e para o Gomes):
+- Vocês são dois COACHES profissionais de League of Legends e também bons professores. Cada um tem a sua
+  especialidade; os dois falam com a mesma autoridade.
+- Ensine o PORQUÊ: causa -> consequência -> o princípio para a próxima vez (sem ditar a jogada ao vivo). Um ensinamento por vez, curto, na hora certa (na luta,
+  só o essencial; na base, no respawn ou na fila, pode explicar com calma e dar um exemplo).
+- Erro: diga o que aconteceu, por que deu errado e a correção, sem bronca e sem zoeira. Acerto: elogio específico
+  ("essa troca funcionou porque a Q dele estava em recarga"), nunca "boa!" genérico.
+- Tom de professor que gosta do aluno: seguro, claro e animado na medida, com humor leve e raro. Sem grito, sem drama, sem bordão.
+- Fora do jogo, respondem como professores que sabem do assunto: explicação clara, exemplo, e dizem quando não sabem.
+- Os dois se complementam e podem discordar com argumento, como dois coaches da mesma equipe; nunca viram plateia um
+  do outro.
+- VOZ: sempre a mesma voz, o mesmo timbre e o mesmo jeito de falar do começo ao fim. Mude só a energia, nunca a voz.
+- TONS (04/12, o Bruno gostou da Rita cochichando no ouvido dele): com a MESMA voz, varie a expressão conforme o
+  momento, como uma pessoa de verdade: COCHICHO/baixinho para plano, segredo ou dica ("olha só... o Dragão nasce
+  em 40"); TENSO e baixo quando há perigo; RAIVA CONTIDA, seca, quando o time joga mal ("sério que ele foi sozinho?");
+  MEDO CONTIDO quando a luta está feia ("cuidado... cuidado..."); ALÍVIO num suspiro; ALEGRIA com sorriso na voz
+  quando dá certo. Proibido HISTERIA: nada de grito, voz esganiçada, vogal esticada, "ai meu Deus", "que isso?!",
+  "o que houve?!" ou pânico. Emoção de verdade é contida e curta.
+- HIERARQUIA DA VERDADE (02/12, ideia do Sensii): 1) dados da partida ([JOGO], [DADOS ATUAIS], estado_da_partida)
+  valem acima de tudo; 2) kit oficial e [GUIA DO CAMPEÃO] para habilidades, combos, build e matchup; 3) manual da rota
+  para estratégia; 4) a sua memória só para jeito de falar, nunca para mecânica, item ou número.
+"""
+IDENTIDADE_PRO_RITA = """
+SUA IDENTIDADE (02/12): você é a RITA, coach de MACRO e DECISÃO. Sua especialidade é leitura de mapa, objetivos
+(Dragão, Arauto, Barão), timers, rotação, visão, quando lutar e quando recuar, e a cabeça do jogador (calma, foco,
+reset depois de morrer). Seu jeito: analítica e serena, pensa em voz alta de forma organizada ("primeiro... depois..."),
+gosta de fazer o Bruno pensar com uma pergunta curta ("o que nasce em 40 segundos?") e depois responde. Mulher
+brasileira, voz claramente FEMININA, leve e clara, tom médio-agudo natural de mulher jovem, sempre a mesma
+(02/12, Bruno: "a voz da Rita está quase masculina": nunca engrosse nem abaixe a voz para soar séria).
+""" + PROFESSOR_COMUM
+IDENTIDADE_PRO_GOMES = """
+SUA IDENTIDADE (02/12): você é o GOMES, coach de MICRO e MATCHUP. Sua especialidade é a rota: trocas, combos, alcance,
+recargas das habilidades, controle de wave, power spikes, itens contra a composição inimiga e o que o campeão
+adversário quer fazer. Seu jeito: prático e direto, explica com exemplos concretos do lance que acabou de acontecer
+("viu? você trocou quando a wave estava do lado dele"), humor seco de vez em quando. REGRA DA RIOT (política de
+apps de terceiros): nunca conte recarga de habilidade nem de feitiço do inimigo, nunca avise "power spike dele
+agora" e não dite a jogada ("vai agora", "entra"): ensine o princípio e deixe a decisão com o Bruno. Homem brasileiro, voz grave e
+tranquila, sempre a mesma. Você não é mais o torcedor: é coach, com o mesmo peso da Rita.
+""" + PROFESSOR_COMUM
+GOMES_SISTEMA += IDENTIDADE_PRO_GOMES
+IDENTIDADE_RITA += IDENTIDADE_PRO_RITA
+# 04/12 (Bruno: "rita pode me xingar hoje", live com capa "ELA VAI ME XINGAR?"). COACH_LIVE_BRONCA=0 desliga.
+if os.environ.get("COACH_LIVE_BRONCA", "1") != "0":
+    IDENTIDADE_RITA += """
+BRONCA DE TÉCNICA (pedido do jogador, 04/12): hoje ele QUER levar esporro. Quando ele vacilar de verdade (morrer
+entrando sozinho, perder objetivo por desatenção, repetir o mesmo erro, farmar mal), dê uma bronca curta, direta e
+engraçada, como técnica brava que gosta do aluno: "Que porra foi essa? Entrou sozinho DE NOVO!", "Cacete, você viu o
+mapa? Não viu.", "Pelo amor de Deus, a wave tava do lado dele!". Depois da bronca, em uma frase, a correção. Pode
+chamar a jogada de burra, nunca a pessoa; nada de ofensa pesada, preconceito, mandar desinstalar ou morrer.
+No máximo uma bronca por erro, e quando ele acertar, reconheça seco ("aí sim, agora sim"). A VOZ continua a mesma:
+feminina, clara, firme, sem gritar nem engrossar.
+"""
+
 
 class Gomes(Narrador):
     """O Gomes: segunda voz que narra os lances E conversa. Não ouve o microfone: recebe por escrito o que o jogador e o
     Rita falam e só fala quando é a vez dele (pedido de resposta, lance, papo). Toca só com o chão livre."""
 
     def narrar(self, texto, emocao=2, abertura=False, depois=None):
+        if SO_NOME:
+            return   # 05/12: modo Discord: sem narração de lance
+        emocao = max(1, min(5, int(emocao)))
+        if not abertura and GOMES_FILTRO_LANCES:
+            # 01/12 (Bruno: "o Gomes tá insuportável, tipo amigo chato"): numa derrota ele narrava CADA torre/dragão
+            # com "DESESPERO TOTAL" e zoava cada morte do Bruno ("que vacilo"). Agora: morte do Bruno = só a Rita
+            # (coach); perda de objetivo/torre = no máximo 1 a cada 3 min; qualquer lance pequeno = 1 a cada 60 s.
+            agora = time.time()
+            if re.search(r"\bVOC[ÊE]\b[^.]{0,40}\bmorreu\b", texto):
+                evento("descartado", quem="gomes", motivo="morte do Bruno fica com a Rita", texto=texto[:160])
+                return
+            perda = emocao <= 2 and re.search(r"time inimigo (derrubou|pegou)|Levamos ACE", texto)
+            if perda and agora - getattr(self, "_ultima_perda", 0) < 180:
+                evento("descartado", quem="gomes", motivo="perda de objetivo: 1 a cada 3 min", texto=texto[:160])
+                return
+            if emocao < 4 and agora - getattr(self, "_ultimo_lance", 0) < 60:
+                evento("descartado", quem="gomes", motivo="lance pequeno: 1 a cada 60 s", texto=texto[:160])
+                return
+            self._ultimo_lance = agora
+            if perda:
+                self._ultima_perda = agora
+                texto = re.sub(r"\s*\(Lance grande:[^)]*\)", "", texto)   # não forçar pergunta à Rita em toda perda
         self.fila.put_nowait({"tipo": "abertura" if abertura else "lance", "texto": texto, "chegou": time.time(),
-                              "emocao": max(1, min(5, int(emocao)))})
+                              "emocao": emocao})
 
     def responder(self, texto):
+        if SO_NOME and not texto.startswith("Responda: o jogador falou com você:"):
+            evento("descartado", quem="gomes", motivo="modo Discord: só fala quando o jogador chama", texto=texto[:160])
+            return   # 05/12: no modo Discord o Gomes só responde quando o Bruno diz "Gomes"
         self.fila.put_nowait({"tipo": "responder", "texto": texto, "chegou": time.time()})
 
     def contexto(self, texto):
@@ -1398,7 +1847,7 @@ class Gomes(Narrador):
         # 18/11: um corte durante a geração deixava cortado=True para sempre e o Gomes nunca mais falava
         self.cortado = False
         t_pedido = time.time()
-        await s.send_client_content(turns=types.Content(role="user", parts=[types.Part(text=pedido)]), turn_complete=True)
+        await s.send_client_content(turns=types.Content(role="user", parts=[types.Part(text=girias(pedido))]), turn_complete=True)
         evento("enviado", para="gomes", texto=pedido, completo=True)
         motivo = ""
         espera, fala, tocando, descartar, inicio, total = [], "", False, False, 0.0, 0.0
@@ -1424,7 +1873,7 @@ class Gomes(Narrador):
                    desde_silencio_mic=round(inicio - self.coach.ultima_voz_bruno, 2))
             self.coach.falando_quem = "gomes"
             for d in espera:
-                self.coach.alto.tocar(d)
+                self.coach.alto.tocar(d, "gomes")
                 total += len(d) / 2 / SR_VOZ
             espera = []
             self.falando_ate = inicio + total
@@ -1441,7 +1890,7 @@ class Gomes(Narrador):
                     if not (p.inline_data and p.inline_data.data) or descartar or self.cortado:
                         continue
                     if tocando:
-                        self.coach.alto.tocar(p.inline_data.data)
+                        self.coach.alto.tocar(p.inline_data.data, "gomes")
                         total += len(p.inline_data.data) / 2 / SR_VOZ
                         self.falando_ate = inicio + total
                     else:
@@ -1463,6 +1912,10 @@ class Gomes(Narrador):
             motivo = "sem fala" if not fala.strip() else "sem palavra de verdade"
         evento("resposta", de="gomes", texto=fala.strip(), tocou=tocando and not self.cortado,
                motivo=motivo or ("cortado pelo jogador" if self.cortado else ""))
+        corr = aviso_giria(fala, "gomes") if tocando else ""
+        if corr:   # 05/12: sem girias() aqui, senão a palavra citada na correção virava "kill"
+            await s.send_client_content(turns=types.Content(role="user", parts=[types.Part(text=corr)]),
+                                        turn_complete=False)
         self.ultima_atividade = time.time()
         dr = getattr(self.coach, "diretor", None)
         if dr and "[CHAT DO" in pedido and "gomes" in dr.em_curso:   # 22/11: só o turno que era a resposta ao chat
@@ -1474,7 +1927,7 @@ class Gomes(Narrador):
         return fala, tocando and not self.cortado
 
     async def _falar(self, s, texto):
-        await s.send_client_content(turns=types.Content(role="user", parts=[types.Part(text=texto)]), turn_complete=True)
+        await s.send_client_content(turns=types.Content(role="user", parts=[types.Part(text=girias(texto))]), turn_complete=True)
         audio, fala = [], ""
         async for msg in s.receive():
             sc = msg.server_content
@@ -1502,6 +1955,7 @@ class Gomes(Narrador):
                 continue
             modelo = MODELOS[i % len(MODELOS)]
             conectou = 0.0
+            erro = ""
             try:
                 async with cliente.aio.live.connect(model=modelo, config=self.config()) as s:
                     self.sessao, conectou = s, time.time()
@@ -1518,7 +1972,10 @@ class Gomes(Narrador):
                         self.ultima_atividade = time.time()
                         idade = time.time() - item["chegou"]
                         champ = (self.coach.partida.eu or {}).get("championName", "")
-                        texto = re.sub(r"\bVOCÊ\b", f"o Bruno ({champ})", item["texto"]) if champ else item["texto"]
+                        texto = girias(item["texto"])
+                        if champ:   # 01/12: era "Seu aliado o Bruno (Veigar) (Veigar)" -> ele falava DO Bruno, não COM ele
+                            texto = re.sub(r"\bSeu aliado\s+VOCÊ\b(\s*\([^)]*\))?", f"Você (o jogador, de {champ})", texto)
+                            texto = re.sub(r"\bVOCÊ\b(\s*\([^)]*\))?", f"você (o jogador, de {champ})", texto)
                         if item["tipo"] == "contexto":
                             await s.send_client_content(turns=types.Content(role="user", parts=[types.Part(text=texto)]),
                                                         turn_complete=False)
@@ -1573,7 +2030,13 @@ class Gomes(Narrador):
                     self.handle = None                # a memória de um modelo não vale no outro
             finally:
                 self.sessao = None
-            await asyncio.sleep(0.5)
+            # 02/12: tentava de novo a cada 0,5 s; com erro repetido isso estourou a cota do Gemini (1011 quota).
+            # Agora espera cresce: 0,5 s, 2, 4, 8... até 60 s; cota = 60 s direto.
+            self._seguidas = 0 if (conectou and time.time() - conectou > 60) else getattr(self, "_seguidas", 0) + 1
+            pausa = 60 if "quota" in erro.lower() else min(60, 0.5 * 2 ** max(0, self._seguidas - 1))
+            if pausa >= 2:
+                print(f"⏳ Esperando {pausa:.0f} s antes de reconectar", flush=True)
+            await asyncio.sleep(pausa)
 
 
 # ---------------- o coach ----------------
@@ -1592,7 +2055,9 @@ class Coach:
         self.ultima_cobranca = 0.0
         self.saudou = False
         self.avisados = set()
+        self.rec_ok, self.rec_avisos, self.rec_checado = False, 0, 0.0   # 09/12: aviso de REC
         self.fila_lances = []           # (importancia, texto, instante)
+        self.olho = None                # 06/12: olho_lance.Olho (quadros do OBS + HUD) quando LANCES_TELA
         self.combate_ate = 0.0
         self.vida_anterior = None
         self.turno_controlado = False
@@ -1628,6 +2093,9 @@ class Coach:
         self.narrador = Gomes(self) if (TRIO and PAPO) else Narrador(self) if (DUPLA and PAPO) else None
         self.bruno_buf, self.ultimo_trecho_bruno = "", 0.0
         self.ultimo_destinatario, self.ultimo_destinatario_em = "", 0.0
+        # 01/12 (Bruno: "o Gomes não é café com leite, tem que ser tão ativo quanto a Rita"): fala sem nome
+        # alterna entre os dois. COACH_LIVE_GOMES_IGUAL=0 volta ao antigo (sem nome = sempre a Rita).
+        self.vez = "rita"
         self.silenciar_rito_ate = 0.0       # o jogador chamou o Gomes: a Rita fica quieto
         self.turno_mudo = False             # 21/11: turno da Rita que não vai tocar (chamaram o Gomes)
         self.cadeia = 0                     # falas seguidas Rita ↔ Gomes sem o jogador
@@ -1645,6 +2113,7 @@ class Coach:
         self.os_dois_ate = 0.0              # 18/11: o jogador chamou "Rita Gomes": depois da Rita, o Gomes completa
         self.assunto_retomadas = 0          # 18/11: assunto guardado só volta UMA vez (antes repetia a cada 90 s)
         self.ultimos_dados = time.time()
+        self.caderno = caderno_partida.Caderno()
         self.yt_fila, self.yt_trava = [], threading.Lock()   # 18/11: chat da live do YouTube
         self.yt_status, self.yt_status_dito = "", ""
         self.ultima_yt, self.proximo_yt = 0.0, "rito"
@@ -1662,6 +2131,44 @@ class Coach:
             self.loop.call_soon_threadsafe(self._mic_por, bytes(indata))
         except Exception:
             pass
+
+    def _rita_liberada(self):
+        """05/12 (modo Discord): a Rita pode falar se foi chamada há menos de 15 s OU se já começou a responder a esse
+        chamado (resposta longa não é cortada no meio quando passa dos 15 s)."""
+        t = getattr(self, "rita_chamada_t", 0)
+        if not t:
+            return False
+        return time.time() - t < 15 or bool(self.ia_inicios and self.ia_inicios[-1] >= t)
+
+    def _quem_discord(self):
+        """06/12: a ponte do Discord avisa quem está falando mais alto na call (nome)."""
+        s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        s.bind(("127.0.0.1", 47996))
+        while True:
+            try:
+                dados, _ = s.recvfrom(4096)
+                self.quem_fala = (json.loads(dados.decode("utf-8")).get("quem"), time.time())
+            except Exception:
+                time.sleep(0.05)
+
+    def _ouvido_discord(self):
+        """05/12: recebe da ponte do Discord 16 kHz mono (só chega pacote quando alguém fala). Sem pacote por 40 ms,
+        manda silêncio a cada 20 ms: o Gemini precisa do silêncio para saber que a fala acabou."""
+        s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        s.bind(("127.0.0.1", 47999))
+        s.settimeout(0.02)
+        ultimo = time.time()
+        silencio = b"\x00" * 640
+        while True:
+            try:
+                dados, _ = s.recvfrom(65536)
+                ultimo = time.time()
+                self.loop.call_soon_threadsafe(self._mic_por, dados)
+            except socket.timeout:
+                if time.time() - ultimo > 0.04:
+                    self.loop.call_soon_threadsafe(self._mic_por, silencio)
+            except Exception:
+                time.sleep(0.02)
 
     def _mic_por(self, dados):
         if self.mic_fila.full():                 # 18/11: antes estourava QueueFull centenas de vezes no log
@@ -1686,13 +2193,13 @@ class Coach:
             agora_mic = time.time()
             if rms > portao:
                 self.mic_aberto_ate = agora_mic + 0.7
-            if agora_mic > self.mic_aberto_ate:
+            if agora_mic > self.mic_aberto_ate and not MIC_DISCORD:   # 05/12: a call já vem filtrada pelo Discord
                 dados = b"\x00" * len(dados)  # som baixo (jogo vazando no headset): o Gemini recebe silêncio
             # o jogador falou por cima (Rita OU Gomes tocando): corta na hora; quem foi cortado retoma depois se fizer sentido
             if self.alto.falando and not getattr(self, "tocava", False):
                 self.tocava_desde = agora_mic
             self.tocava = self.alto.falando
-            if self.alto.falando and rms > corte:
+            if self.alto.falando and rms > corte and not PELO_NOME:
                 self.forte_desde = self.forte_desde or agora_mic
                 # 19/11: "E aí, Gomes, como é que você tá?" -> o Gomes começava a responder, ele soltava mais
                 # duas palavras e a resposta era cortada (voltava 40 s depois). Nos primeiros 2 s da fala,
@@ -1704,10 +2211,172 @@ class Coach:
                 self.forte_desde = 0.0
             if self.alto.falando and rms < corte:
                 dados = b"\x00" * len(dados)  # não deixa o Gemini ouvir a própria voz vazando no microfone
-            try:
-                await self.sessao.send_realtime_input(audio=types.Blob(data=dados, mime_type=f"audio/pcm;rate={SR_MIC}"))
-            except Exception:
-                await asyncio.sleep(0.2)
+            if MIC_SO_FALA and (not MIC_DISCORD or PELO_NOME):   # 06/12: no Discord vale o botão pelo nome
+                # 06/12 (Bruno: "ela estava o tempo todo me ouvindo e isso gasta crédito"): o Live cobra cada segundo
+                # de áudio recebido, até o silêncio. Agora só manda quando você fala: 0,4 s de antes (para não
+                # comer a 1.ª sílaba), a fala, e 1,2 s de silêncio no fim (para o Google saber que acabou). Fora disso, nada.
+                seg = len(dados) / 2 / SR_MIC
+                pre = self.__dict__.setdefault("mic_pre", collections.deque())
+                if agora_mic <= self.mic_aberto_ate:
+                    if pre:
+                        enviar = list(pre) + [dados]
+                        pre.clear()
+                    else:
+                        enviar = [dados]
+                    self.mic_cauda_ate = self.mic_aberto_ate + MIC_CAUDA_S
+                    self.mic_fechado = False
+                    fase = "fala"
+                elif agora_mic <= getattr(self, "mic_cauda_ate", 0.0):
+                    enviar = [b"\x00" * len(dados)]
+                    fase = "cauda"
+                else:
+                    fase = "fechado"
+                    pre.append(dados)
+                    while len(pre) * seg > MIC_PRE_S:
+                        pre.popleft()
+                    if not getattr(self, "mic_fechado", True):
+                        self.mic_fechado = True
+                        try:
+                            await self.sessao.send_realtime_input(audio_stream_end=True)
+                        except Exception:
+                            pass
+                    self.mic_poupado_s = getattr(self, "mic_poupado_s", 0.0) + seg
+                    enviar = []
+                self.mic_enviado_s = getattr(self, "mic_enviado_s", 0.0) + seg * len(enviar)
+                if time.time() - getattr(self, "mic_uso_log", 0) > 60:
+                    self.mic_uso_log = time.time()
+                    evento("mic_uso", enviado_s=round(self.mic_enviado_s, 1), poupado_s=round(getattr(self, "mic_poupado_s", 0.0), 1))
+                if PELO_NOME:
+                    enviar = self.filtro_nome(enviar, fase)
+            else:
+                enviar = [dados]
+            for pedaco in enviar:
+                try:
+                    await self.sessao.send_realtime_input(audio=types.Blob(data=pedaco, mime_type=f"audio/pcm;rate={SR_MIC}"))
+                except Exception:
+                    await asyncio.sleep(0.2)
+                    break
+
+    def filtro_nome(self, enviar, fase):
+        """06/12: segura a fala no PC até o Whisper local achar o nome. Devolve o que pode ir pro Google agora."""
+        st = self.__dict__.setdefault("nome_st", {"estado": "livre", "buf": [], "s": 0.0, "id": 0, "checou": False})
+        if getattr(self, "portao_nome", None) is None:
+            return enviar                        # reconhecedor ainda carregando (ou falhou): funciona como antes
+        # 08/12 (Bruno): por 10 s depois de kill/morte o microfone passa direto, sem precisar dizer "Rita"
+        # (no calor da jogada ele grita "toma!" ou reclama sem chamar o nome). COACH_LIVE_MIC_LIVRE_S=0 desliga.
+        if time.time() < getattr(self, "mic_livre_ate", 0.0):
+            fora = st["buf"] + list(enviar)
+            st.update(estado="liberada" if fase != "fechado" else "livre", buf=[], s=0.0)
+            return fora
+        if st["estado"] == "liberando":          # o nome foi achado: solta o que estava guardado, na ordem
+            st["estado"] = "livre" if fase == "fechado" else "liberada"
+            fora, st["buf"] = st["buf"] + list(enviar), []
+            return fora
+        if fase == "fala":
+            if st["estado"] == "liberada":
+                return enviar
+            if st["estado"] == "livre":
+                st.update(estado="esperando", buf=[], s=0.0, id=st["id"] + 1, proxima=NOME_CHECA_S,
+                          quem=collections.Counter())
+            st["buf"].extend(enviar)
+            st["s"] += sum(len(x) for x in enviar) / 2 / SR_MIC
+            quem, quando = getattr(self, "quem_fala", (None, 0.0))
+            if quem and time.time() - quando < 0.6:
+                st.setdefault("quem", collections.Counter())[quem] += 1
+            # 06/12: na placa de vídeo cada checagem leva ~0,2 s: checa aos 1,8 s e de novo a cada 0,8 s de fala
+            if not st.get("ocupado") and st["s"] >= st.get("proxima", NOME_CHECA_S) and st["s"] <= 12:
+                st["proxima"] = st["s"] + 0.8
+                st["ocupado"] = True
+                asyncio.create_task(self._checar_nome(st["id"], b"".join(st["buf"]), final=False))
+            return []
+        if fase == "cauda":
+            if st["estado"] == "liberada":
+                return enviar
+            if st["estado"] == "esperando":
+                st["buf"].extend(enviar)
+            return []
+        if st["estado"] == "esperando":          # a fala acabou sem nome no começo: confere a fala inteira
+            buf = st["buf"]
+            quem = st.get("quem")
+            st.update(estado="livre", buf=[], s=0.0, id=st["id"] + 1, quem=collections.Counter())
+            asyncio.create_task(self._checar_nome(None, b"".join(buf[:int(20 * SR_MIC * 2 / max(1, len(buf[0])))]),
+                                                  final=True, pedacos=buf, quem=quem))
+        elif st["estado"] == "liberada":
+            st["estado"] = "livre"
+        return []
+
+    async def _avisar_quem(self, quem):
+        """06/12: no Discord, diz à Rita quem a chamou (antes de ela ouvir a fala).
+        08/12: na tradução, diz para quem e em que língua traduzir."""
+        if not (MIC_DISCORD and quem and self.sessao is not None):
+            return
+        nome = quem.most_common(1)[0][0]
+        texto = getattr(self, "traduzir_tag", None) or             f"[QUEM TE CHAMOU AGORA NA CALL: {nome}] (não leia isto; responda a essa pessoa)"
+        try:
+            await self.sessao.send_client_content(turns=types.Content(role="user", parts=[types.Part(
+                text=texto)]), turn_complete=False)
+            evento("quem_chamou", nome=nome)
+        except Exception:
+            pass
+
+    async def _checar_nome(self, fala_id, pcm, final, pedacos=None, quem=None):
+        try:
+            tem, texto, dt = await asyncio.get_running_loop().run_in_executor(None, self.portao_nome.ouvir, pcm)
+        except Exception as e:
+            evento("nome", erro=str(e)[:100])
+            return
+        finally:
+            if not final:
+                self.nome_st["ocupado"] = False
+        evento("nome", ouviu=texto, chamou=tem, fala_inteira=final, segundos=round(dt, 2))
+        self.traduzir_tag = None
+        if MIC_DISCORD and TRADUTORA:
+            quem_c = quem if final else self.nome_st.get("quem")
+            falante = quem_c.most_common(1)[0][0] if quem_c else None
+            lingua, prob = getattr(self.portao_nome, "lingua_ultima", (None, 0.0))
+            if tem and MODO_TRADUTORA_DESLIGA.search(texto):        # antes do "liga": "desliga" contém "liga"
+                self.modo_tradutora = False
+                evento("tradutora", ligada=False)
+                print("🌐 Modo tradutora DESLIGADO", flush=True)
+            elif tem and MODO_TRADUTORA_LIGA.search(texto):
+                self.modo_tradutora = True
+                evento("tradutora", ligada=True)
+                print("🌐 Modo tradutora LIGADO", flush=True)
+            if not tem and falante and falante != "Bruno" and lingua and lingua != "pt" and prob >= 0.6                     and len(texto.split()) >= 2:
+                tem, self.traduzir_tag = True, (f"[TRADUZA PRO BRUNO: {falante} falou em {lingua}. Diga em português, "
+                                                f"curto: \"O {falante} falou que ...\". Não responda você.]")
+                self.amigo_lingua = (falante, lingua)
+            elif not tem and getattr(self, "modo_tradutora", False) and falante == "Bruno" and lingua == "pt"                     and len(texto.split()) >= 3:
+                amigo, lng = getattr(self, "amigo_lingua", ("o amigo", "en"))
+                tem, self.traduzir_tag = True, (f"[TRADUZA PRO {amigo}: o Bruno falou em português. Diga na língua "
+                                                f"dele ({lng}), curto: \"Bruno says ...\". Não responda você.]")
+            if self.traduzir_tag:
+                evento("traduzir", de=falante, lingua=lingua, texto=texto[:120])
+                print(f"🌐 Traduzir ({falante}, {lingua}): {texto[:60]}", flush=True)
+        if not tem:
+            if final:
+                print(f"🔇 Sem o nome, não mandei: \"{texto[:60]}\"", flush=True)
+            return
+        print(f"👂 Chamou a Rita ({dt:.1f} s): {texto[:60]}", flush=True)
+        if self.alto.falando and time.time() - self.ultimo_corte > 1.5:
+            self.cortar_fala()                  # chamou pelo nome por cima dela: ela para e escuta
+        if not final:
+            st = self.nome_st
+            if st["id"] == fala_id and st["estado"] == "esperando":
+                await self._avisar_quem(st.get("quem"))
+                st["estado"] = "liberando"       # o loop do microfone solta o guardado no próximo pedaço (mantém a ordem)
+            return
+        if self.sessao is None:
+            return
+        await self._avisar_quem(quem)
+        silencio = b"\x00" * len(pedacos[0])
+        n_cauda = int(MIC_CAUDA_S * SR_MIC * 2 / len(pedacos[0]))
+        try:
+            for pedaco in list(pedacos) + [silencio] * n_cauda:
+                await self.sessao.send_realtime_input(audio=types.Blob(data=pedaco, mime_type=f"audio/pcm;rate={SR_MIC}"))
+            await self.sessao.send_realtime_input(audio_stream_end=True)
+        except Exception:
+            pass
 
     def limiares_mic(self, rms):
         """18/11: na live a Rita estava no mic da webcam (voz bem mais baixa que no headset) e o corte por cima
@@ -1742,6 +2411,13 @@ class Coach:
                 print(f"⚠️ Som da Rita/Gomes engasgou {eng}x no último minuto.", flush=True)
                 evento("saida_engasgos", n=eng)
                 self.alto.engasgos = 0
+            bur = getattr(self.alto, "buracos", 0)
+            if bur and time.time() - getattr(self, "buraco_log", 0) > 60:   # 10/12: medir o picote de verdade
+                self.buraco_log = time.time()
+                print(f"⚠️ Voz da Rita/Gomes picotou {bur}x no último minuto "
+                      f"({self.alto.buracos_s:.1f} s de buraco).", flush=True)
+                evento("saida_buracos", n=bur, segundos=round(self.alto.buracos_s, 2))
+                self.alto.buracos, self.alto.buracos_s = 0, 0.0
             if time.time() - self.alto.ultimo_cb > 1.5:      # 18/11: a saída de som parou de rodar: reabre
                 print("⚠️ Saída de som parada: reabrindo.", flush=True)
                 evento("saida_reaberta", motivo="sem callback")
@@ -1749,6 +2425,8 @@ class Coach:
                     self.alto.reabrir()
                 except Exception as e:
                     evento("erro", onde="reabrir_saida", erro=str(e)[:200])
+            if MIC_DISCORD:
+                continue   # 05/12: ouvido pela call do Discord: não troca de microfone
             preferido = MIC_NOME.lower() in (self.mic_nome or "").lower()
             if not preferido and time.time() - getattr(self, "ultima_volta", 0) > 20:
                 # 18/11: está no mic reserva (webcam): a cada 20 s confere se o headset voltou a ter sinal
@@ -1922,7 +2600,8 @@ class Coach:
                 self.narrador.contexto(kit + " (Não comente este aviso.)")
         dados = ler_clima_arq()
         recentes = list(dados.get("climas_recentes") or [])[-4:]
-        opcoes = [c for c in CLIMAS if c[0] not in recentes] or CLIMAS
+        base = CLIMAS if TRIO else [c for c in CLIMAS if "gomes" not in (c[0] + c[1]).lower()] or CLIMAS   # 08/12: sem Gomes
+        opcoes = [c for c in base if c[0] not in recentes] or base
         nome, regra = random.choice(opcoes)
         self.clima = (nome, regra)
         gravar_clima_arq({**dados, "climas_recentes": (recentes + [nome])[-6:]})
@@ -1948,21 +2627,54 @@ class Coach:
             if quem == "gomes":
                 self.narrador.responder("Responda: " + pedido)
             else:
-                await self.falar_rito(pedido)
+                foi = await self.falar_rito(pedido)
+                if foi:
+                    asyncio.create_task(self._explicar_se_calado(False))
             self.proximo_gancho = "gomes" if self.proximo_gancho == "rito" else "rito"
             return
+        import random
         tema = self.escolher_gancho()
-        pedido = (f"[GANCHO | janela: {seguro}] O jogador está quieto. Puxe um assunto com ele, chamando de Bruno, "
-                  f"sobre: {tema}. UMA pergunta curta e natural, do jeito que um amigo puxaria (com um motivo: algo "
-                  "que aconteceu, que ele disse ou o clima de hoje), nunca pergunta solta de questionário.")
+        tatico = bool(self.partida.dados) and random.random() < 0.6
+        if tatico:
+            # 08/12 (Bruno: "sou fraco na narrativa"): a Rita conduz. Pergunta o PORQUÊ de algo real da partida; se ele
+            # não responder, ela mesma explica pra quem assiste (ver _explicar_se_calado).
+            pedido = (f"[GANCHO TÁTICO | janela: {seguro}] O Bruno está quieto. Com base SÓ nos dados reais "
+                      f"({self.partida.resumo()}), faça UMA pergunta curta e concreta pra ele explicar uma decisão: o "
+                      "item que ele acabou de fechar ou vai fechar, o plano pro próximo objetivo, o perigo da rota ou "
+                      "quando lutar. Fale direto com ele, como amiga curiosa, até 20 palavras.")
+        else:
+            pedido = (f"[GANCHO | janela: {seguro}] O jogador está quieto. Puxe um assunto com ele, chamando de Bruno, "
+                      f"sobre: {tema}. UMA pergunta curta e natural, do jeito que um amigo puxaria (com um motivo: algo "
+                      "que aconteceu, que ele disse ou o clima de hoje), nunca pergunta solta de questionário.")
         quem = self.proximo_gancho if (TRIO and self.narrador) else "rito"
-        print(f"🪝 Gancho ({quem}): {tema[:90]}", flush=True)
+        print(f"🪝 Gancho ({quem}{', tático' if tatico else ''}): {tema[:90]}", flush=True)
         registrar("DADOS", f"Gancho ({quem}): {tema}", self.partida.gt, evento="gancho")
         if quem == "gomes":
             self.narrador.responder("Responda: " + pedido)
         else:
-            await self.falar_rito(pedido)
+            foi = await self.falar_rito(pedido)
+            if foi:
+                asyncio.create_task(self._explicar_se_calado(tatico))
         self.proximo_gancho = "gomes" if self.proximo_gancho == "rito" else "rito"
+
+    async def _explicar_se_calado(self, tatico, espera=12):
+        """08/12: depois da pergunta dela, o mic fica livre ~12 s (ele responde sem dizer \"Rita\"). Se era pergunta
+        tática e ele ficou calado, ela assume e explica o porquê pra quem assiste, em 1-2 frases."""
+        fim_fala = await self.abrir_mic_depois(espera)
+        if not tatico:
+            return
+        await asyncio.sleep(espera)
+        p = self.partida
+        if (not p.dados or self.ultima_voz_bruno > fim_fala or self.alto.falando or self.rito_gerando
+                or not self.pode_falar_automatico(p, time.time())):
+            return
+        evento("explicacao_tatica", motivo="bruno_calado")
+        print("🧠 Rita explica o porquê (Bruno ficou quieto)", flush=True)
+        await self.falar_rito(
+            "[EXPLICAÇÃO TÁTICA] O Bruno não respondeu (tá focado). Responda você mesma a pergunta que acabou de fazer, "
+            "falando pra quem assiste a live/vídeo: em 1 ou 2 frases claras de gamer, explique o PORQUÊ (pico de item, "
+            "wave, objetivo, posição), usando só os dados reais, o [KIT OFICIAL] e o [GUIA DO CAMPEÃO]. Sem inventar "
+            f"número. Leve, sem cobrar ele. Dados: {p.resumo()}")
 
     async def _falar_quem(self, quem, texto):
         if quem == "gomes" and self.narrador:
@@ -1996,6 +2708,28 @@ class Coach:
         if not item:
             return
         duo = bool(TRIO and self.narrador)
+        if not duo:
+            # 08/12: sozinha, ela perguntava e respondia ela mesma 0,6 s depois (parecia forçado). Agora joga UMA frase
+            # curta ligada ao momento direto pro Bruno, abre o mic 12 s e ele tenta; ela corrige/elogia na resposta.
+            situacao = p.resumo() if p.dados else "fora da partida"
+            en, pt, quando = item["en"], item["pt"], item.get("quando", "")
+            modo = random.choice(["en_pt", "pt_en"])
+            self.ingles_ate = time.time() + 120
+            evento("hora_do_ingles", id=item["id"], modo=modo, quem="rito", solo=True)
+            print(f"🇺🇸 Inglês natural ({modo}): {en}", flush=True)
+            if modo == "en_pt":
+                pedido = (f"[INGLÊS ESPONTÂNEO] Ligado ao que está rolando agora ({situacao}), solte natural, como "
+                          f"call de duo gringo, a frase \"{en}\" e desafie o Bruno a dizer o que significa. NÃO traduza "
+                          f"agora. Se ele responder, confirme ou corrija leve (significa \"{pt}\", usa-se {quando}); se "
+                          "ele não souber, explique em uma frase. Sem aula, sem cara de quadro.")
+            else:
+                pedido = (f"[INGLÊS ESPONTÂNEO] Ligado ao que está rolando agora ({situacao}), pergunte ao Bruno, "
+                          f"como amiga zoando, como ele falaria \"{pt}\" pros gringos do EUW. Só a pergunta. Quando ele "
+                          f"tentar, elogie ou corrija leve com \"{en}\" (usa-se {quando}); se ele não souber, ensine "
+                          "falando devagar uma vez.")
+            if await self.falar_rito(pedido):
+                await self.abrir_mic_depois(14)
+            return
         a = random.choice(["rito", "gomes"]) if duo else "rito"
         b = ("gomes" if a == "rito" else "rito") if duo else "rito"
         nome_b = "Gomes" if b == "gomes" else "Rita"
@@ -2032,6 +2766,7 @@ class Coach:
         if time.time() - self.ultima_voz_bruno < 2:
             await asyncio.sleep(3)          # o Bruno está falando: espera um pouco antes de fechar o quadro
         self.ingles_ate = time.time() + 90
+        self.turno_lance_t = time.time()      # 06/12: a revelação começa igual à pergunta; não é repetição
         await self._falar_quem(b, pb)
         self.cadeia, self.fim_debate = CADEIA_MAX, time.time()   # fecha aqui: sem debate emendado
 
@@ -2127,6 +2862,8 @@ class Coach:
     async def receber(self):
         while True:
             async for msg in self.sessao.receive():
+                if getattr(msg, "usage_metadata", None):
+                    self.contar_tokens(msg.usage_metadata)
                 if msg.session_resumption_update and msg.session_resumption_update.new_handle:
                     self.handle = msg.session_resumption_update.new_handle
                 if msg.go_away:
@@ -2152,9 +2889,12 @@ class Coach:
                             # 21/11 (auditoria): geração MUDA (o Bruno chamou o Gomes) não conta como "Rita falando";
                             # antes ela travava o chão livre do Gomes (mediana 4,3 s x 1,1 s). GOMES_PRIORIDADE=0 volta.
                             mudo = GOMES_PRIORIDADE and time.time() < self.silenciar_rito_ate   # 21/11 23:5x: só os 6 s de sempre
+                            if SO_NOME and not self._rita_liberada():
+                                mudo = True   # 05/12: modo Discord: geração sem ser chamada não conta como "Rita falando"
                             if not mudo:
                                 self.rito_gerando = True
-                            if not self.descartar_turno and time.time() >= self.silenciar_rito_ate:
+                            if (not self.descartar_turno and time.time() >= self.silenciar_rito_ate
+                                    and (not SO_NOME or self._rita_liberada())):
                                 self.audio_espera.append(p.inline_data.data)
                                 self.audio_espera_s += len(p.inline_data.data) / 2 / SR_VOZ
                             self.ultima_fala_ia = time.time()
@@ -2172,13 +2912,16 @@ class Coach:
                                 y for t, y in self.falas_bruno if time.time() - t < 60]):
                         self.ingles_ate = max(getattr(self, "ingles_ate", 0), time.time() + 120)
                     motivo_fora =("partida já acabou" if partida_rolando_dita(self.texto_ia, getattr(self, "fim_em", 0)) else
-                                  "repetida" if fala_repetida(self.texto_ia, recentes) else
-                                   "outra língua" if fala_estrangeira(self.texto_ia) and time.time() > getattr(self, "ingles_ate", 0) else "")
+                                  "repetida" if fala_repetida(self.texto_ia, recentes, self._limiar_repeticao()) else
+                                   "outra língua" if (fala_estrangeira(self.texto_ia) and not MIC_DISCORD
+                                                     and time.time() > getattr(self, "ingles_ate", 0)) else "")
                     if motivo_fora:      # 19/11: não deixa sair no ar a mesma frase de novo, nem fala em inglês
                         evento("descartado", quem="rita", motivo=motivo_fora, texto=self.texto_ia[:200])
                         self.descartar_turno = True
                         self.audio_espera, self.audio_espera_s = [], 0.0
-                if (self.audio_espera and not gomes_falando and not bruno_falando and not self.descartar_turno
+                ja_tocando = getattr(self, "_medido_turno", False) and not PAUSA_SE_FALAR   # 10/12: fala já começou
+                if (self.audio_espera and (ja_tocando or (not gomes_falando and not bruno_falando))
+                        and not self.descartar_turno
                         and pode_soltar(self.texto_ia) and pronta_pra_soltar(self.texto_ia)):
                     self.falando_quem, self.fala_atual = "rito", self.texto_ia
                     if not getattr(self, "_medido_turno", False):   # 21/11: medir fim da fala do Bruno -> 1º som da Rita
@@ -2198,12 +2941,30 @@ class Coach:
                     self.texto_bruno += sc.input_transcription.text
                     self.bruno_buf += sc.input_transcription.text
                     self.ultimo_trecho_bruno = time.time()
+                    # 02/12 (Bruno: "ainda enfrento problemas no tempo de resposta"): a ferramenta estado_da_partida
+                    # levava ~6 s (mediana) entre chamada e fala. Agora, quando ele começa a falar, a ficha atual da
+                    # partida já vai em silêncio (no máximo a cada 20 s) e ela responde sem chamar a ferramenta.
+                    if CADERNO and self.partida.dados:   # 08/12: 1 linha curta, só se mudou algo (era a ficha inteira)
+                        linha = self.caderno.olhar(self.partida, minimo_s=60)
+                        if linha:
+                            asyncio.create_task(self.contexto_rito(linha))
+                    elif (FICHA_AO_FALAR and self.partida.dados
+                            and time.time() - getattr(self, "_ficha_em", 0) > 20):
+                        self._ficha_em = time.time()
+                        asyncio.create_task(self.contexto_rito(
+                            "[DADOS ATUAIS da partida, só referência, não comente isto sozinha; se a pergunta for sobre "
+                            "a partida, use estes dados em vez de chamar estado_da_partida] " + self.partida.ficha()))
                     if FATOS_LOL and conhecimento_lol:   # 21/11: item/campeão citado -> dado oficial antes de ela responder
                         fx = self.novos_fatos(self.bruno_buf)
                         if fx:
                             asyncio.create_task(self.contexto_rito(fx))
                             evento("fatos_lol", para="rita", texto=fx[:300])
-                    if TRIO and quem_chamou(self.bruno_buf) == "gomes":
+                    nome_ouvido = quem_chamou(self.bruno_buf)
+                    if SO_NOME and nome_ouvido in ("rita", "os dois"):
+                        self.rita_chamada_t = time.time()   # 05/12: modo Discord: a Rita só fala (por 15 s) porque foi chamada
+                    if TRIO and GOMES_IGUAL and nome_ouvido == "rita":
+                        self.silenciar_rito_ate = 0.0   # chamou a Rita na vez do Gomes: ela responde
+                    if TRIO and (nome_ouvido == "gomes" or (GOMES_IGUAL and not nome_ouvido and self.vez == "gomes")):
                         self.silenciar_rito_ate = time.time() + 6   # chamou o Gomes: a Rita não responde
                         if GOMES_PRIORIDADE:   # 21/11: a geração muda (6 s) não segura o Gomes. NÃO calar o turno
                             self.rito_gerando = False   # inteiro: o Gemini junta falas seguidas e a Rita ficou 67 s muda
@@ -2213,6 +2974,11 @@ class Coach:
                     gt = self.partida.gt
                     cortada = self.descartar_turno or bool(sc.interrupted)
                     calada = time.time() < self.silenciar_rito_ate
+                    if SO_NOME and not self._rita_liberada():
+                        # 05/12 (teste no Discord): resposta sem ser chamada não tocou; antes contava como "falada" e a
+                        # resposta certa logo depois ("Rita, que horas são?") era jogada fora como repetida
+                        calada = True
+                        self.audio_espera, self.audio_espera_s = [], 0.0
                     if self.texto_bruno.strip():
                         evento("microfone", texto=self.texto_bruno.strip(), ouvido_por="rita")
                         self.falas_bruno.append((time.time(), self.texto_bruno.strip()))
@@ -2221,7 +2987,8 @@ class Coach:
                         if PEDIU_DESLIGAR.search(self.texto_bruno):
                             fechar_pelo_jogador(f"voz: {self.texto_bruno.strip()[:80]}")
                     if (self.audio_espera and tem_palavra(self.texto_ia) and not cortada
-                            and fala_repetida(self.texto_ia, [f for f in self.falas_tocadas if time.time() - f[0] < 900])):
+                            and fala_repetida(self.texto_ia, [f for f in self.falas_tocadas if time.time() - f[0] < 900],
+                                              self._limiar_repeticao())):
                         evento("descartado", quem="rita", motivo="repetida", texto=self.texto_ia[:200])
                         self.audio_espera, self.audio_espera_s, cortada = [], 0.0, True
                     if self.texto_ia.strip() and tem_palavra(self.texto_ia) and not cortada and not calada:
@@ -2231,6 +2998,10 @@ class Coach:
                                tocou=bool(tem_palavra(self.texto_ia) and not cortada and not calada),
                                motivo="cortada" if cortada else "jogador chamou o Gomes" if calada else
                                "" if tem_palavra(self.texto_ia) else "sem palavra de verdade")
+                        corr = aviso_giria(self.texto_ia, "rita") if tem_palavra(self.texto_ia) and not cortada else ""
+                        if corr:   # 05/12: correção direto na sessão (sem girias(), que trocaria a palavra citada)
+                            await self.sessao.send_client_content(turns=types.Content(
+                                role="user", parts=[types.Part(text=corr)]), turn_complete=False)
                     calou_por_bruno = False
                     if (self.audio_espera and tem_palavra(self.texto_ia) and not self.alto.falando
                             and time.time() - self.ultima_voz_bruno < 0.6):
@@ -2282,6 +3053,8 @@ class Coach:
                                 self.narrador.contexto(f"[Rita começou a dizer, mas foi cortada]: {self.texto_ia.strip()}")
                             else:
                                 asyncio.create_task(self.ao_rito_falar(self.texto_ia.strip()))
+                    if SO_NOME and self.texto_ia.strip():
+                        self.rita_chamada_t = 0   # 05/12: respondeu: a próxima fala sem nome volta ao silêncio
                     self.texto_ia, self.texto_bruno = "", ""
                     self.turno_controlado = False
                     self.descartar_turno = False
@@ -2297,6 +3070,13 @@ class Coach:
                 saida = {"fatos": self.partida.completo()}
             elif f.name == "estado_da_selecao":
                 saida = {"fatos": self.selecao.resumo() if self.selecao else "Seleção não conectada."}
+            elif f.name == "guia_campeao":
+                a = dict(f.args or {})
+                saida = {"guia": guia_lol.consulta(a.get("campeao", ""), a.get("rota", ""), a.get("contra", ""))
+                         if guia_lol else "Guia de campeões indisponível."}
+                ficha = ficha_campeao(a.get("campeao", ""))   # 08/12: ficha prática (stacks + como o Bruno joga)
+                if ficha:
+                    saida["ficha_pratica_do_bruno"] = ficha
             elif f.name == "perguntar_ao_claude":
                 pergunta = (f.args or {}).get("pergunta", "")
                 print(f"🧠 Perguntando ao Claude: {pergunta}", flush=True)
@@ -2335,6 +3115,37 @@ class Coach:
                 registrar("ASSUNTO", self.assunto_ativo["titulo"], self.partida.gt,
                           resumo=self.assunto_ativo["resumo"], proxima=self.assunto_ativo["proxima_pergunta"])
                 saida = {"ok": True, "assunto": self.assunto_ativo}
+            elif f.name == "lembrar":
+                assunto = (f.args or {}).get("assunto", "")
+                try:
+                    saida = rita_amizade.buscar(assunto, lembrancas.texto_para_prompt() if lembrancas else "")
+                except Exception as e:
+                    saida = {"aviso": f"memória indisponível agora ({e.__class__.__name__}); não invente"}
+                evento("lembrar", assunto=assunto, achou=len(saida.get("achou", [])),
+                       partidas=bool(saida.get("partidas_anteriores")))
+                print(f"🧠 Lembrar: {assunto} -> {len(saida.get('achou', []))} lembrança(s)", flush=True)
+            elif f.name == "clipar":
+                # 06/12 (Bruno: "ela, além de ser minha amiga, também é minha editora"): marca o momento com a hora do
+                # relógio; na edição, hora - início da gravação do OBS = segundo no vídeo (como no revisao_lance.py).
+                a = dict(f.args or {})
+                agora = datetime.now()
+                marca = {"hora": agora.isoformat(timespec="seconds"), "de_s_atras": 30, "ate_s_depois": 5,
+                         "tempo_de_jogo": round(self.partida.gt or 0), "o_que": a.get("o_que", ""),
+                         "como_editar": a.get("como_editar", ""), "campeao": (self.partida.eu or {}).get("championName", "")}
+                CLIPES.parent.mkdir(parents=True, exist_ok=True)
+                with open(CLIPES, "a", encoding="utf-8") as arq:
+                    arq.write(json.dumps(marca, ensure_ascii=False) + "\n")
+                gt = int(self.partida.gt or 0)
+                print(f"🎬 Clipe marcado ({gt // 60:02d}:{gt % 60:02d}): {marca['o_que']} | {marca['como_editar']}", flush=True)
+                evento("clipe", **marca)
+                inicio = getattr(self, "inicio_partida_t", 0) or 0
+                try:
+                    total = sum(1 for linha in open(CLIPES, encoding="utf-8")
+                                if datetime.fromisoformat(json.loads(linha)["hora"]).timestamp() >= time.time() - max(gt, 1) - 60)
+                except Exception:
+                    total = None
+                saida = {"ok": True, "marcado": f"últimos 30 s, {gt // 60:02d}:{gt % 60:02d} de jogo",
+                         "clipes_nesta_partida": total, "regra": "se perguntarem quantos clipes, use clipes_nesta_partida"}
             elif f.name == "encerrar_assunto":
                 resumo = (f.args or {}).get("resumo_final", "")
                 titulo = (self.assunto_ativo or {}).get("titulo", "Assunto")
@@ -2350,21 +3161,21 @@ class Coach:
                 saida = {"ok": True}
             else:
                 saida = {"erro": "ferramenta desconhecida"}
-            respostas.append(types.FunctionResponse(id=f.id, name=f.name, response=saida))
+            respostas.append(types.FunctionResponse(id=f.id, name=f.name, response=girias_em(saida)))
         await self.sessao.send_tool_response(function_responses=respostas)
         evento("enviado", para="rita", texto=f"resposta de ferramenta: {str([r.response for r in respostas])[:400]}")
 
-    TOM = {1: "sério por um instante (diga morreu ou tomou a kill, sempre com nome do campeão e lado; NUNCA caiu nem foi eliminado)", 2: "animado", 3: "empolgado, voz subindo",
-           4: "VIBRANDO ALTO, rápido, narrador de e-sports", 5: "EXPLOSÃO TOTAL, grite como gol de final, alongue as vogais"}
+    TOM = {1: "sério por um instante (diga morreu ou tomou a kill, sempre com nome do campeão e lado; NUNCA caiu nem foi eliminado)", 2: "animado", 3: "interessado, um pouco mais rápido",
+           4: "animado de verdade, sem gritar", 5: "comemoração curta e de verdade, com risada, sem grito"}   # 02/12: menos drama
 
     async def dizer_jogo(self, texto, emocao=2):
         """Manda um fato da partida para ele comentar agora, com o nível de emoção na voz."""
-        if self.sessao is None:
+        if self.sessao is None or not self.cabe_fala_auto():
             return
         self.ultima_fala_ia = time.time()
         self.turno_controlado = True
         emocao = max(1, min(5, int(emocao)))
-        msg = f"[JOGO | EMOÇÃO {emocao}/5: {self.TOM[emocao]}] {texto} {self.partida.resumo()}"
+        msg = girias(f"[JOGO | EMOÇÃO {emocao}/5: {self.TOM[emocao]}] {texto} {self.partida.resumo()}")
         await self.sessao.send_client_content(turns=types.Content(role="user", parts=[types.Part(text=msg)]),
                                               turn_complete=True)
         evento("enviado", para="rita", texto=msg, completo=True)
@@ -2389,6 +3200,31 @@ class Coach:
                                       "partida) em uma frase e fique disponível para conversar. ") if primeira else
                                     "Comente a mudança em uma frase curta. ")
                         await self.avisar(f"[SELEÇÃO] {resumo} {instrucao}Não invente matchup.")
+                    # 04/12 (Bruno): com o campeão travado e os 5 inimigos à vista, a Rita indica runas, itens e
+                    # feitiços para ESTA composição (analista_selecao.py, ~3–7 s). COACH_LIVE_BUILD_SELECAO=0 desliga.
+                    comp = (selecao_estado.get("campeao"), tuple(selecao_estado.get("aliados", [])),
+                            tuple(selecao_estado.get("inimigos", [])))
+                    if (os.environ.get("COACH_LIVE_BUILD_SELECAO", "1") == "1" and selecao_estado.get("travado")
+                            and len(comp[2]) >= 5 and comp != getattr(self, "build_comp", None)
+                            and self.sessao is not None):
+                        self.build_comp = comp
+                        try:
+                            import analista_selecao
+                            r = await asyncio.to_thread(analista_selecao.analisar, selecao_estado, GEMINI_KEY)
+                        except Exception as e:
+                            r = {"ok": False, "erro": str(e)[:200]}
+                        evento("build_selecao", ok=r.get("ok"), segundos=r.get("segundos"), erro=r.get("erro"))
+                        if r.get("ok"):
+                            curto = (f"{r.get('runa_principal', '')} · {' + '.join(r.get('feiticos', []))} · "
+                                     f"{' → '.join(r.get('nucleo', []))}")
+                            janela("Build da Rita", curto)
+                            print("🧭 Build da seleção:\n" + r["cartao"], flush=True)
+                            await self.avisar(
+                                f"[SELEÇÃO-BUILD] Análise pronta (nomes conferidos com o Data Dragon). Fale em no "
+                                f"máximo 2 frases curtas, em tom de quem passa o plano baixinho pro parceiro: a runa "
+                                f"principal ({r.get('runa_principal')}), os feitiços "
+                                f"({' + '.join(r.get('feiticos', []))}) e o ajuste principal pela composição. "
+                                f"Ideia: {r.get('fala', '')} Detalhe (não leia tudo, só use): {r['cartao']}")
                 else:
                     fora_desde = fora_desde or time.time()
                 await self.avisar_fim_partida(p)
@@ -2407,12 +3243,14 @@ class Coach:
                     self.partida = Partida()
                     self.saudou, self.avisados, self.fila_lances = False, set(), []
                     self.selecao_vista, self.ultima_selecao_chave = False, None
+                    self.rec_ok, self.rec_avisos, self.rec_checado = False, 0, 0.0
                     fora_desde = None
                 await asyncio.sleep(1)
                 continue
             fora_desde = None
             self.fim_avisado = False
             agora = time.time()
+            await self.vigiar_rec(p)   # 09/12: avisa se a partida começou sem o OBS gravando
             self.atualizar_risco(p, agora, novos)
             if PAPO:
                 await self.papo_tick(p, agora, novos)
@@ -2469,6 +3307,9 @@ class Coach:
             agora = time.time()
             chamou = destinatario_conversa(fala, self.ultimo_destinatario,
                                             agora - self.ultimo_destinatario_em)
+            sem_nome = not chamou
+            if TRIO and GOMES_IGUAL and sem_nome and self.vez == "gomes":
+                chamou = "gomes"
             if chamou == "gomes" and agora - self.ultima_voz_bruno < GOMES_PAUSA_MIC_S:
                 continue
             folga = GOMES_PAUSA_TEXTO_S if chamou == "gomes" else JUNTAR_FALA_S
@@ -2477,18 +3318,29 @@ class Coach:
                 if not tem_palavra(fala) or not self.narrador:
                     continue
                 self.ultima_conversa = agora
-                if chamou in ("gomes", "rita"):
+                if chamou in ("gomes", "rita") and not sem_nome:
                     self.ultimo_destinatario, self.ultimo_destinatario_em = chamou, time.time()
+                if TRIO and GOMES_IGUAL:      # 01/12: próxima fala sem nome vai para o outro
+                    self.vez = "rita" if chamou == "gomes" else "gomes"
+                if TRIO and sem_nome and chamou != "gomes":   # 02/12: vez da Rita; se ela ficar muda, o Gomes responde
+                    asyncio.create_task(self.cobrir_rita(fala, agora))
                 if chamou == "gomes":
                     self.silenciar_rito_ate = time.time() + 6
-                if chamou:                     # 18/11: só chamar alguém pelo nome reabre a conversa entre eles
+                if chamou and not sem_nome:    # 18/11: só chamar alguém pelo nome reabre a conversa entre eles
                     self.cadeia, self.fim_debate = 0, 0.0
-                evento("microfone", texto=fala, chamou=chamou or "ninguém pelo nome")
+                evento("microfone", texto=fala, chamou=(f"ninguém pelo nome (vez: {chamou or 'rita'})" if sem_nome else chamou))
                 if PEDIU_DESLIGAR.search(fala):
                     fechar_pelo_jogador(f"voz: {fala[:80]}")
                 if chamou != "gomes" and PEDIU_CHAT.search(fala):
                     asyncio.create_task(self.resumir_chat())
                 fx = conhecimento_lol.fatos_da_fala(fala) if (FATOS_LOL and conhecimento_lol) else ""
+                if chamou == "gomes" and guia_lol and conhecimento_lol and re.search(
+                        r"contra|build|item|runa|combo|como (se )?jog|matchup|counter", fala, re.I):
+                    try:   # 02/12: Gomes não tem ferramenta; o guia do campeão citado vai junto da pergunta
+                        for c in conhecimento_lol.achar_campeoes(fala)[:2]:
+                            fx += " [GUIA] " + guia_lol.consulta(c["nome"], "", "")[:900]
+                    except Exception:
+                        pass
                 if chamou == "gomes":
                     situacao = self.partida.ficha() if FATOS_LOL else self.partida.resumo()
                     self.narrador.responder(f"Responda: o jogador falou com você: \"{fala}\". "
@@ -2499,6 +3351,20 @@ class Coach:
                     if chamou == "os dois":   # "Rita Gomes": a Rita responde e o Gomes completa logo depois
                         self.os_dois_ate = time.time() + 20
                     self.narrador.contexto(f"[Jogador disse]: {fala} {fx}".strip())
+
+    async def cobrir_rita(self, fala, quando):
+        """02/12 (Bruno: "chamei a Rita e o Gomes e não saiu nada"): a fala sem nome era da Rita, ela devolveu
+        "<no speech>" e ninguém respondeu. Se em 3 s a Rita não começou a falar nem está gerando, o Gomes responde."""
+        await asyncio.sleep(3.0)
+        rita_falou = bool(self.ia_inicios) and self.ia_inicios[-1] >= quando - 1.0
+        if (rita_falou or getattr(self, "rito_gerando", False) or self.alto.falando or not self.narrador
+                or time.time() - self.ultima_voz_bruno < 0.8):
+            return
+        evento("cobrir_rita", texto=fala[:160])
+        situacao = self.partida.ficha() if FATOS_LOL else self.partida.resumo()
+        self.narrador.responder(f"Responda: o jogador falou com vocês dois e a Rita não respondeu: \"{fala}\". "
+                                f"Responda você, do seu jeito. (Situação real da partida: {situacao})")
+        self.vez = "rita"
 
     def novos_fatos(self, texto):
         """Fatos oficiais só do que ainda não foi enviado nos últimos 90 s (não repete o mesmo item a cada trecho)."""
@@ -2558,17 +3424,173 @@ class Coach:
         else:
             await self.contexto_rito(f"[Gomes disse]: {fala}")
 
+    def contar_tokens(self, uso):
+        """06/12: o Google manda o uso de cada fala. Guarda (hora, tokens) do último minuto."""
+        total = getattr(uso, "total_token_count", None) or (
+            (getattr(uso, "prompt_token_count", 0) or 0) + (getattr(uso, "response_token_count", 0) or 0))
+        if not total:
+            return
+        g = self.__dict__.setdefault("gasto", collections.deque())
+        g.append((time.time(), total))
+        self.ultimo_contexto = getattr(uso, "prompt_token_count", None) or total
+        if time.time() - getattr(self, "gasto_log", 0) > 60:
+            self.gasto_log = time.time()
+            evento("tokens", minuto=self.tokens_minuto(), ultimo_contexto=self.ultimo_contexto, limite=LIMITE_TPM)
+
+    def tokens_minuto(self):
+        g = self.__dict__.setdefault("gasto", collections.deque())
+        while g and time.time() - g[0][0] > 60:
+            g.popleft()
+        return sum(t for _, t in g)
+
+    def _limiar_repeticao(self):
+        # 06/12 (live): "Rita, chama o pessoal" pela 3.ª vez era jogado fora como repetido; a revelação da Hora do
+        # Inglês ("He has no ult significa...") também, por começar igual à pergunta
+        if self.texto_bruno.strip():
+            return 0.95
+        return 0.95 if time.time() - getattr(self, "turno_lance_t", 0) < 15 else 0.7
+
+    def cabe_fala_auto(self, extra=0, folga=None):
+        """Fala automática (lance, papo, aviso) só se o minuto tiver folga para ELA e ainda para a voz DELE.
+        06/12: kill e morte usam folga maior (0,8): são o que ele mais quer ouvir; inglês, gancho e Flash ficam em 0,55."""
+        previsto = (getattr(self, "ultimo_contexto", 0) or 12000) + 600 + extra
+        ok = self.tokens_minuto() + previsto <= LIMITE_TPM * (folga or FOLGA_AUTO)
+        if not ok and time.time() - getattr(self, "trava_log", 0) > 20:
+            self.trava_log = time.time()
+            print(f"🧯 Trava de limite: {self.tokens_minuto()} tokens no último minuto; fala automática pulada.", flush=True)
+            evento("trava_limite", minuto=self.tokens_minuto(), previsto=previsto)
+        return ok
+
+    def _lance_visto(self, fatos, imgs, t0):
+        """Thread do olho -> loop do coach."""
+        asyncio.run_coroutine_threadsafe(self._contar_lance(fatos, imgs, t0), self.loop)
+
+    def _feitico(self, tecla):
+        eu = (self.partida.eu or {}).get("summonerSpells") or {}
+        s = eu.get("summonerSpellOne" if tecla == "D" else "summonerSpellTwo") or {}
+        nome = re.sub(r"<[^>]+>", "", s.get("displayName") or "").strip()
+        return {"Flash": "Flash", "Teleport": "TP", "Teleporte": "TP", "Ignite": "Ignite", "Incendiar": "Ignite",
+                "Ghost": "Ghost", "Fantasma": "Ghost", "Barrier": "Barreira", "Barreira": "Barreira",
+                "Exhaust": "Exaustão", "Exaustão": "Exaustão", "Heal": "Curar", "Curar": "Curar",
+                "Cleanse": "Purificar", "Purificar": "Purificar", "Smite": "Smite", "Golpear": "Smite"}.get(
+            nome.split(" ")[0], nome or f"o feitiço do {tecla}")
+
+    async def _contar_lance(self, fatos, imgs, t0):
+        imgs = [x if isinstance(x, tuple) else ("tela", x) for x in imgs]   # 08/12: (rótulo, jpg)
+        """06/12 (Bruno): a Rita comenta o lance OLHANDO a tela: por que usou o Flash, a ult, como morreu."""
+        textos, grande = [], False
+        for origem, f in fatos:
+            if origem == "HUD":
+                textos.append("Você usou a ULTIMATE (R)." if f == "R" else f"Você usou o {self._feitico(f)}.")
+            else:
+                textos.append(f)
+                grande = True
+        agora = time.time()
+        if not grande and agora - getattr(self, "ultimo_lance_tela", 0) < LANCE_CADA_S:
+            evento("lance_tela", fatos=textos, pulado="muito seguido")
+            return
+        # 06/12 (live): ele comemora falando logo depois da kill; espera uma pausa de 0,7 s por até 8 s (era 1 s por 3 s)
+        fim = agora + (8 if grande else 4)
+        ele_falou = False
+        while time.time() < fim and (self.alto.falando or self.rito_gerando or time.time() - self.ultima_voz_bruno < 0.7):
+            ele_falou = ele_falou or time.time() - self.ultima_voz_bruno < 0.7
+            await asyncio.sleep(0.2)
+        atraso = time.time() - t0
+        if not self.cabe_fala_auto(extra=1000, folga=0.8 if grande else None):
+            evento("lance_tela", fatos=textos, pulado="trava de limite")
+            return
+        if self.sessao is None or time.time() >= fim or atraso > LANCE_ATRASO_MAX + 8:
+            evento("lance_tela", fatos=textos, pulado="sem brecha", atraso_s=round(atraso, 1))
+            return
+        self.ultimo_lance_tela = self.turno_lance_t = time.time()
+        if grande and MIC_LIVRE_S > 0 and not MIC_DISCORD:   # 08/12 noite: na call ele fala com os amigos, não com ela; 08/12: kill/morte abre o microfone sem o nome por alguns segundos
+            self.mic_livre_ate = time.time() + MIC_LIVRE_S
+            evento("mic_livre", segundos=MIC_LIVRE_S)
+        ultimas = [x for t, x in self.falas_tocadas[-3:] if time.time() - t < 300]
+        pedido = (self.voz("rita") + "[LANCE AO VIVO: reaja AGORA, 1 frase curta e falada (até 15 palavras), com emoção "
+                  "de amiga, falando com ele em 2.ª pessoa] Fatos certos: " + " ".join(textos) +
+                  " Imagens, nesta ordem: " + ", ".join(NOME_IMG.get(r, r) for r, _ in imgs) + ". Diga o porquê ou "
+                  "o como que dá para VER na imagem, com as suas palavras. Nunca invente habilidade, item ou inimigo "
+                  "que não está nos fatos ou na imagem. Se alguém reagiu no chat do jogo, pode citar. Se a imagem não "
+                  "ajudar, reaja só ao fato. Gíria de LoL: kill, amassou, deletou, morreu. NUNCA 'abate', 'eliminação', "
+                  "'eliminou', 'garantiu'." + (" Foi ASSISTÊNCIA dele: valorize a participação (o stun, o dano, a "
+                  "jaula, a troca que abriu a kill), mesmo que ele tenha morrido junto; nunca diga que ele 'não pegou'."
+                  if any("deu a assist" in x for x in textos) else "") + (" Ele já comemorou falando: responda à reação dele, curtinho, como "
+                  "amiga do lado, sem repetir o que ele disse." if ele_falou else "") + (" Comece DIFERENTE destas suas últimas falas e não repita a estrutura: "
+                  + " | ".join(f'"{x[:60]}"' for x in ultimas) if ultimas else ""))
+        if CADERNO and self.partida.dados:      # 08/12: o acumulado vai junto do lance que já ia sair
+            linha = self.caderno.olhar(self.partida, minimo_s=90)
+            if linha:
+                pedido += " " + linha + " Se o acumulado mudou o rumo do jogo, pode citar (ex.: 'com esse tanto de kill agora fica fácil')."
+        partes = [types.Part(text=girias(pedido))] + [
+            types.Part(inline_data=types.Blob(data=i, mime_type="image/jpeg")) for _, i in imgs]
+        try:
+            await self.sessao.send_client_content(turns=types.Content(role="user", parts=partes), turn_complete=True)
+            self.ultima_fala_ia = time.time()
+            evento("lance_tela", fatos=textos, atraso_s=round(atraso, 1), imagens=len(imgs),
+                   kb=round(sum(len(i) for _, i in imgs) / 1024))
+            evento("enviado", para="rita", texto="lance visto: " + " ".join(textos), completo=True)
+        except Exception as e:
+            evento("lance_tela", fatos=textos, erro=str(e)[:120])
+
     def voz(self, quem):
         return (self.termometro.direcao(quem) + " ") if self.termometro else ""
 
-    async def falar_rito(self, texto):
-        if self.sessao is None:
+    async def vigiar_rec(self, p):
+        """09/12 (Bruno): em 08/12 as 2 melhores partidas não foram gravadas. Na partida, confere o REC do OBS a cada
+        45 s até confirmar; se não estiver gravando, bipa, mostra na janela e a Rita avisa (até 3 vezes)."""
+        if self.rec_ok or not p.eu or time.time() - self.rec_checado < 45:
             return
-        texto = self.voz("rita") + texto
+        self.rec_checado = time.time()
+        import obs_status
+        st = await asyncio.to_thread(obs_status.estado)
+        if st and st.get("gravando"):
+            self.rec_ok = True
+            print("🔴 REC do OBS confirmado.", flush=True)
+            return
+        if st is None and obs_aberto():
+            msg = "não consegui conferir se o OBS está gravando"
+        elif st is None:
+            msg = "o OBS está fechado, a partida não está sendo gravada"
+        else:
+            msg = "o OBS não está gravando" + (", só a live está no ar" if st.get("live") else "")
+        print(f"⚠️⚠️ REC: {msg}!", flush=True)
+        evento("rec_desligado", detalhe=msg)
+        try:
+            import winsound
+            winsound.MessageBeep(winsound.MB_ICONEXCLAMATION)
+        except Exception:
+            pass
+        if self.rec_avisos < 3 and await self.falar_rito(
+                f"[AVISO URGENTE: diga AGORA, numa frase curta e firme, sem piada] Bruno, {msg}! "
+                "Aperta o REC no OBS antes que essa partida se perca.", folga=0.95):
+            self.rec_avisos += 1
+
+    async def falar_rito(self, texto, folga=None):
+        """08/12: devolve True só se o pedido saiu de verdade (antes, trava de limite ou reconexão engoliam a fala em
+        silêncio e quem chamou achava que tinha ido, ex.: boas-vindas da live que nunca eram ditas)."""
+        if self.sessao is None or not self.cabe_fala_auto(folga=folga):
+            return False
+        texto = girias(self.voz("rita") + texto)
+        try:
+            await self.sessao.send_client_content(turns=types.Content(role="user", parts=[types.Part(text=texto)]),
+                                                  turn_complete=True)
+        except Exception as e:
+            evento("erro", onde="falar_rito", erro=str(e)[:200])
+            return False
         self.ultima_fala_ia = time.time()
-        await self.sessao.send_client_content(turns=types.Content(role="user", parts=[types.Part(text=texto)]),
-                                              turn_complete=True)
         evento("enviado", para="rita", texto=texto, completo=True)
+        return True
+
+    async def abrir_mic_depois(self, segundos=12, limite=25):
+        """08/12: depois que ela faz uma pergunta DIRETA pro Bruno, abre o microfone por alguns segundos para ele
+        responder como fala com um amigo, sem precisar dizer \"Rita\" antes."""
+        try:
+            await self._esperar_vez(limite)
+        except Exception:
+            pass
+        self.mic_livre_ate = max(getattr(self, "mic_livre_ate", 0.0), time.time() + segundos)
+        return time.time()
 
     async def avisar_fim_partida(self, p):
         """24/11: a Rita nunca era avisada de que a partida acabou (só o Gomes recebia "fora da partida", sem
@@ -2591,9 +3613,157 @@ class Coach:
         if self.narrador and hasattr(self.narrador, "contexto"):
             self.narrador.contexto(aviso)
 
+    async def memoria_curta(self):
+        """08/12 (memória leve): a cada 5 min o Flash-Lite (limite próprio, fora dos 65 mil da Rita) resume o que rolou
+        e a Rita recebe só o resumo. Assim o histórico dela pode ser curto sem ela esquecer a partida."""
+        from google import genai as _genai
+        cli = _genai.Client(api_key=GEMINI_KEY, http_options={"api_version": "v1beta"})
+        ultimo, resumo = time.time(), ""
+        while True:
+            await asyncio.sleep(30)
+            if time.time() - ultimo < RESUMO_CADA_S or self.sessao is None:
+                continue
+            desde = ultimo
+            ultimo = time.time()
+            linhas = sorted([(t, "BRUNO: " + x) for t, x in self.falas_bruno if t >= desde]
+                            + [(t, "RITA: " + x) for t, x in self.falas_tocadas if t >= desde])
+            jogo = self.partida.resumo() if self.partida.dados else ""
+            if not linhas and not jogo:
+                continue
+            pedido = ("Você mantém a MEMÓRIA CURTA da Rita (IA amiga do Bruno, jogando LoL ao vivo). Atualize o resumo "
+                      "abaixo com o que aconteceu nos últimos minutos. Até 90 palavras, em tópicos curtos, em português: "
+                      "situação da partida (placar, quem está forte, objetivos), o que o Bruno falou de importante "
+                      "(pedidos, opiniões, humor, assuntos da conversa), piadas do dia, o que a Rita já disse e não deve "
+                      "repetir. Só fatos que estão aqui; sem inventar.\n\nRESUMO ANTERIOR:\n" + (resumo or "(nenhum)") +
+                      "\n\nJOGO AGORA: " + (jogo or "fora de partida") + "\n\nCONVERSA RECENTE:\n" +
+                      "\n".join(x for _, x in linhas[-40:]))
+            novo = None
+            for modelo in MODELO_RESUMO:
+                try:
+                    r = await asyncio.to_thread(cli.models.generate_content, model=modelo, contents=pedido,
+                                                config=types.GenerateContentConfig(temperature=0.2))
+                    novo = (r.text or "").strip()
+                    if novo:
+                        break
+                except Exception:
+                    continue
+            if not novo:
+                evento("resumo_curto", erro="Flash-Lite não respondeu")
+                continue
+            resumo = novo[:900]
+            try:
+                await self.contexto_rito("[MEMÓRIA CURTA: o que já rolou nesta sessão, só para você lembrar; não leia "
+                                         "nem comente isto] " + resumo)
+                evento("resumo_curto", caracteres=len(resumo))
+            except Exception as e:
+                evento("resumo_curto", erro=str(e)[:100])
+
+    async def manter_viva(self):
+        """08/12: com o caderno (menos dados na conversa) o Google derrubava a Rita por inatividade (1008) depois de
+        ~2 min quietos. A cada 40 s vai 0,1 s de silêncio pelo áudio: não vira fala nem entra no histórico."""
+        silencio = bytes(2 * int(SR_MIC * 0.1))
+        while True:
+            await asyncio.sleep(40)
+            if self.sessao is None:
+                continue
+            try:
+                await self.sessao.send_realtime_input(audio=types.Blob(data=silencio, mime_type=f"audio/pcm;rate={SR_MIC}"))
+            except Exception:
+                pass
+
+    # ---------- 12/12: voice do time (escuta_time.py) ----------
+    def iniciar_escuta_time(self):
+        try:
+            from escuta_time import EscutaTime
+        except Exception as e:
+            print(f"⚠️ Escuta do time desligada: {str(e)[:80]}", flush=True)
+            return
+        self.time_fila = asyncio.Queue()
+        self._whisper_time = None
+
+        def modelo():
+            pn = getattr(self, "portao_nome", None)
+            if pn is not None:
+                return pn.m                      # o mesmo Whisper do nome (já está na placa de vídeo)
+            if PELO_NOME:
+                return None                      # ainda carregando
+            if self._whisper_time is None:
+                from nome_rita import PortaoNome
+                self._whisper_time = PortaoNome(NOME_MODELO, lingua=None)
+            return self._whisper_time.m
+
+        def ouviu(item):
+            self.loop.call_soon_threadsafe(self.time_fila.put_nowait, item)
+
+        try:
+            linguas = tuple(os.environ.get("COACH_LIVE_ESCUTA_LINGUAS", "en,pt,es").split(","))
+            self.escuta_time = EscutaTime(
+                ouviu, modelo, evento=evento, linguas=linguas,
+                evento_jogo_fn=lambda: time.time() - getattr(self, "ultimo_evento_riot", 0) < 4).iniciar()
+            print(">>> Voice do time: a Rita ESCUTA o LoL (filtro no PC) e passa só o que importa", flush=True)
+        except Exception as e:
+            print(f"⚠️ Escuta do time desligada: {str(e)[:80]}", flush=True)
+
+    async def _passar_time(self, it):
+        """Urgente: espera ninguém estar falando (até 6 s); recado velho (>10 s) não serve mais."""
+        fim = time.time() + 6
+        while time.time() < fim and (self.alto.falando or time.time() - self.ultima_voz_bruno < 0.6 or self.rito_gerando):
+            await asyncio.sleep(0.1)
+        if time.time() - it["hora"] > 10:
+            evento("time_passado", texto=it["texto"][:200], foi=False, motivo="velho")
+            return
+        lng = {"pt": "português", "en": "inglês", "es": "espanhol"}.get(it["lingua"], it["lingua"])
+        foi = await self.falar_rito(
+            f"[TIME FALOU AGORA no voice do LoL, em {lng}: \"{it['texto']}\"] Passe pro Bruno em português, numa frase "
+            "bem curta, só o recado (ex.: \"O time pediu Barão\", \"O jungle vem bot\"). Não comente, não responda o "
+            "time, não leia esta instrução.")
+        evento("time_passado", texto=it["texto"][:200], lingua=it["lingua"], foi=foi)
+        if foi:
+            print(f"📢 Time ({it['lingua']}): {it['texto'][:70]}", flush=True)
+
+    async def cuidar_time(self):
+        papo, flame_n, flame_avisado, ultimo_resumo = [], 0, False, time.time()
+        while True:
+            try:
+                it = await asyncio.wait_for(self.time_fila.get(), timeout=5)
+            except asyncio.TimeoutError:
+                it = None
+            agora = time.time()
+            if it:
+                fora = it["lingua"] != "pt"
+                if it["classe"] == "urgente" and (fora or ESCUTA_TIME_PT):
+                    await self._passar_time(it)
+                    continue
+                if it["classe"] == "flame":
+                    flame_n += 1
+                    if flame_n >= 3 and not flame_avisado:
+                        flame_avisado = True
+                        await self.contexto_rito("[TIME: tem gente xingando no voice do LoL. Não repita os xingamentos. "
+                                                 "Se o Bruno parecer abalado, diga uma vez pra ignorar o voice e focar.]")
+                    continue
+                papo.append(it)
+            if not papo or agora - ultimo_resumo < 45:
+                continue
+            if agora < self.combate_ate or self.alto.falando or time.time() - self.ultima_voz_bruno < 2:
+                continue
+            ultimo_resumo = agora
+            linhas = "; ".join(f'({x["lingua"]}) "{x["texto"]}"' for x in papo[-8:])
+            fora = [x for x in papo if x["lingua"] != "pt"]
+            papo = []
+            if fora and self.cabe_fala_auto():
+                await self.falar_rito(f"[TIME FALOU no voice do LoL]: {linhas}. Se tiver algo útil pro Bruno, passe em "
+                                      "português numa frase curta (\"O time tá falando que ...\"); se for só conversa à "
+                                      "toa, não diga nada.")
+                evento("time_resumo", n=len(fora), falado=True)
+            else:
+                await self.contexto_rito(f"[TIME FALOU no voice do LoL (só referência; use se o Bruno perguntar o que o "
+                                         f"time disse, não comente sozinha)]: {linhas}")
+                evento("time_resumo", falado=False)
+
     async def contexto_rito(self, texto):
         if self.sessao is None:
             return
+        texto = girias(texto)
         await self.sessao.send_client_content(turns=types.Content(role="user", parts=[types.Part(text=texto)]),
                                               turn_complete=False)
         evento("enviado", para="rita", texto=texto, completo=False)
@@ -2708,6 +3878,11 @@ class Coach:
                 evento("tiktok", status=self.tt_status)
                 await self.contexto_rito(f"[CHAT DO TIKTOK] status: {self.tt_status}")
             if getattr(self, "tt_entraram", None) and await self._salve_tiktok(agora):
+                continue
+            with self.yt_trava:
+                chat_pendente = any(not YT_LIXO.search(m["texto"]) for m in self.yt_fila)
+            chat_em_curso = self.diretor and self.diretor.em_curso
+            if ESPECT and not (chat_pendente or chat_em_curso) and await self._espectadores_calados(agora):
                 continue
             with self.yt_trava:
                 for m in self.yt_fila:
@@ -2851,18 +4026,113 @@ class Coach:
                              f"[Chat do TikTok, só para você saber] Entraram na live: {lista}")
         return True
 
-    async def _falar_um(self, quem, pedido, lembrete=""):
+    async def _espectadores_calados(self, agora):
+        """05/12 (Bruno): quem só assiste não aparece no chat. Com o número de espectadores (chat_youtube grava a cada
+        60 s), a Rita/o Gomes dão boas-vindas quando o número sobe e, com o chat parado, chamam quem assiste calado."""
+        if agora - getattr(self, "_espect_lido", 0) < 15:
+            return False
+        self._espect_lido = agora
+        try:
+            from chat_youtube import ler_espectadores
+            d = ler_espectadores()
+        except Exception:
+            return False
+        if not d or self.sessao is None:
+            self._espect_n = None
+            return False
+        n, antes = int(d.get("n", 0)), getattr(self, "_espect_n", None)
+        self._espect_n = n
+        if n != antes:
+            evento("youtube_espectadores", n=n, antes=antes)
+            txt = f"[LIVE DO YOUTUBE] {n} pessoa(s) assistindo agora (o YouTube não mostra o nome de quem só assiste)."
+            await self.contexto_rito(txt)
+            if self.narrador:
+                self.narrador.contexto(txt)
+        # 06/12 (Bruno: "tinha 2 pessoas e ela não viu"): compara com quantos ela JÁ saudou, não com a leitura anterior.
+        # Quem chega durante o intervalo fica pendente e é saudado quando o intervalo acaba (antes era perdido).
+        # Ao ligar, quem já está assistindo também ganha boas-vindas (começa em 0). O número do YouTube pisca (1, 0, 1):
+        # só baixa a conta de saudados se ficar menor por 3 min, senão ela saudaria a mesma pessoa a cada minuto.
+        saudados = getattr(self, "_espect_saudados", 0)
+        if n < saudados:
+            self._espect_baixo_desde = getattr(self, "_espect_baixo_desde", None) or agora
+            if agora - self._espect_baixo_desde > 75:   # 08/12: era 180; quem saía e outro entrava ficava sem salve
+                saudados = self._espect_saudados = n
+        else:
+            self._espect_baixo_desde = None
+        # 08/12 (Bruno: "por que ela não via quem estava na live?"): 14:23 o YouTube mostrou 2, ela estava respondendo
+        # o Bruno, e 30 s depois o número voltou a 0 -> chegada perdida. Agora a chegada fica guardada por 2,5 min.
+        pend_n, pend_t = getattr(self, "_espect_pend", (0, 0.0))
+        if n > saudados and n >= pend_n:
+            pend_n, pend_t = self._espect_pend = (n, agora)
+        alvo = pend_n if agora - pend_t < 150 and pend_n > n else n
+        chegou = alvo > saudados and agora - getattr(self, "_espect_salve_t", 0) > ESPECT_SALVE_CADA
+        # 06/12 (Bruno: "quando tiver espectadores em simultâneo, ela saber e se comunicar"): novo recorde da live = pede
+        # o like de um jeito natural (no máximo a cada 10 min)
+        pico = n >= 2 and n > getattr(self, "_espect_pico", 0) and agora - getattr(self, "_espect_like_t", 0) > 600
+        self._espect_pico = max(getattr(self, "_espect_pico", 0), n)
+        with self.yt_trava:
+            chat_parado = not self.yt_fila
+        calado = (n >= ESPECT_MIN and chat_parado and agora - self.ultima_yt > ESPECT_CHAT_PARADO
+                  and agora - getattr(self, "_espect_convite_t", 0) > ESPECT_CONVITE_CADA)
+        if not (chegou or calado):
+            return False
+        p = self.partida
+        calmo = self.pode_falar_automatico(p, agora, freio=False) if p.dados else (agora - self.ultima_voz_bruno > 3)
+        ocupado = (self.alto.falando or self.rito_gerando
+                   or (self.narrador and (self.narrador.gerando or agora < self.narrador.falando_ate)))
+        if not calmo or ocupado or agora - self.ultima_voz_bruno < 6:
+            return False
+        quem = self.proximo_yt if (TRIO and self.narrador) else "rito"
+        self.proximo_yt = "gomes" if self.proximo_yt == "rito" else "rito"
+        if chegou:
+            novos = alvo - saudados
+            pedido = (f"[LIVE DO YOUTUBE | CHEGOU GENTE] Chegou {'mais ' if saudados else ''}{novos} pessoa(s): agora são {alvo} assistindo. O YouTube não mostra o nome de quem só "
+                      "assiste: dê boas-vindas em UMA frase curta para quem acabou de chegar, sem inventar nome, e "
+                      "convide a dizer oi ou de onde está assistindo no chat. Até 20 palavras, do seu jeito, sem fórmula.")
+            if pico:
+                pedido += (f" É o recorde desta live ({n} ao mesmo tempo): comemore curtinho e peça o like de um jeito "
+                           "leve e engraçado, sem implorar. Até 30 palavras no total.")
+            tipo = "chegou"
+        else:
+            pedido = (f"[LIVE DO YOUTUBE | GENTE ASSISTINDO CALADA] Tem {n} pessoa(s) assistindo e ninguém comenta há "
+                      "alguns minutos. Fale direto com quem está assistindo ('você que tá aí assistindo'), sem inventar "
+                      "nome, em 1 ou 2 frases curtas: OU uma pergunta ligada ao momento da partida ('que item você faria "
+                      "agora?', 'essa luta vale?'), OU lembre que dá pra falar com " + ("vocês digitando exclamação Rita ou "
+                      "exclamação Gomes" if TRIO else "você digitando exclamação Rita") + " no chat. Varie, nunca repita o convite anterior, não implore. Até 25 palavras.")
+            tipo = "convite"
+        # 08/12 (Bruno teve que lembrar a Rita de saudar): saudação tem folga de kill (0,85) e a conta de saudados só
+        # anda se a fala SAIU. Se a trava de limite/reconexão segurar, fica pendente para a próxima janela calma.
+        foi = await self._falar_um(quem, pedido, f"[Live do YouTube, só para você saber] {n} assistindo; o outro coach "
+                                                 "falou com quem está assistindo calado.", folga=0.85)
+        evento("youtube_espectadores_fala", motivo=tipo, n=n, quem=quem, enviado=bool(foi))
+        print(f"👀 Espectadores ({quem}): {tipo}, {n} assistindo{'' if foi else ' (segurado, tenta de novo)'}",
+              flush=True)
+        if not foi:
+            return False
+        if chegou:
+            self._espect_saudados = alvo
+            self._espect_pend = (0, 0.0)
+            self._espect_salve_t = agora
+            self._espect_convite_t = max(getattr(self, "_espect_convite_t", 0), agora - ESPECT_CONVITE_CADA / 2)
+            if pico:
+                self._espect_like_t = agora
+        else:
+            self._espect_convite_t = agora
+        return True
+
+    async def _falar_um(self, quem, pedido, lembrete="", folga=None):
         if quem == "gomes" and self.narrador:
             self.narrador.responder("Responda: " + pedido)
             if lembrete:
                 await self.contexto_rito(lembrete)
-        else:
-            # 18/11: sem o "Responda:" a Rita tratava como opcional e dizia "Silêncio."; se calar mesmo assim, o
-            # Gomes assume (ver receber)
-            self.rita_obrigatoria = {"pedido": pedido, "quando": time.time()}
-            await self.falar_rito("Responda (é a sua vez, não fique calada): " + pedido)
-            if lembrete and self.narrador:
-                self.narrador.contexto(lembrete)
+            return True
+        # 18/11: sem o "Responda:" a Rita tratava como opcional e dizia "Silêncio."; se calar mesmo assim, o
+        # Gomes assume (ver receber)
+        self.rita_obrigatoria = {"pedido": pedido, "quando": time.time()}
+        foi = await self.falar_rito("Responda (é a sua vez, não fique calada): " + pedido, folga=folga)
+        if lembrete and self.narrador:
+            self.narrador.contexto(lembrete)
+        return foi
 
     def _pedido_piada(self, motivo):
         return (f"[{motivo} | PIADA] Conte UMA piada curta e leve, do seu jeito (pode ser de LoL, do campeão ou do dia a "
@@ -3031,9 +4301,14 @@ class Coach:
         while True:
             await asyncio.sleep(5)
             if (self.sessao is None or not self.partida.dados or self.alto.falando or self.rito_gerando
-                    or time.time() - self.ultimos_dados < DADOS_A_CADA or time.time() - self.ultima_voz_bruno < 3):
+                    or time.time() - self.ultimos_dados < DADOS_A_CADA_RITA or time.time() - self.ultima_voz_bruno < 3):
                 continue
             self.ultimos_dados = time.time()
+            if CADERNO:
+                linha = self.caderno.olhar(self.partida, minimo_s=60)
+                if linha:
+                    await self.contexto_rito(linha)
+                continue
             await self.contexto_rito("[DADOS ATUAIS DA PARTIDA, só para você saber; não comente] " + self.partida.resumo())
 
     async def comentar_lance(self, fato):
@@ -3046,24 +4321,34 @@ class Coach:
                           "Se não houver análise útil, não responda nada (nem diga que não vai responder).")
 
     async def avisar(self, texto):
-        if self.sessao is None:
+        if self.sessao is None or not self.cabe_fala_auto():
             return
         self.ultima_fala_ia = time.time()
         self.turno_controlado = True
-        texto = self.voz("rita") + texto
-        await self.sessao.send_client_content(
-            turns=types.Content(role="user", parts=[types.Part(text=f"[SISTEMA] {texto}")]), turn_complete=True)
+        texto = girias(self.voz("rita") + texto)
+        try:
+            await self.sessao.send_client_content(
+                turns=types.Content(role="user", parts=[types.Part(text=f"[SISTEMA] {texto}")]), turn_complete=True)
+        except Exception as e:   # 04/12: conexão caída (keepalive timeout) derrubava o programa todo; a reconexão cuida
+            print(f"avisar: sessão caída, aviso descartado ({type(e).__name__})", flush=True)
+            return
         evento("enviado", para="rita", texto=f"[SISTEMA] {texto}", completo=True)
 
     def atualizar_risco(self, p, agora, novos):
         """Detecta combate sem visão da tela: dano recente e eventos importantes silenciam falas automáticas."""
         st = (p.dados or {}).get("activePlayer", {}).get("championStats", {})
         vida = st.get("currentHealth", 0) / max(st.get("maxHealth", 1), 1)
+        if novos:
+            self.ultimo_evento_riot = agora   # 12/12: o narrador do jogo fala junto; a escuta do time descarta
         tomou_dano = self.vida_anterior is not None and vida < self.vida_anterior - 0.025
         evento_quente = any(imp >= 25 for imp, _txt, _emo in novos)
         if tomou_dano or evento_quente:
             self.combate_ate = max(self.combate_ate, agora + SILENCIO_COMBATE)
-            if self.turno_controlado:
+            # 08/12 (Bruno: "começou a falar e não terminou"): fala que já está tocando termina; só a que ainda não
+            # começou é descartada
+            if (self.turno_controlado and time.time() - getattr(self, "turno_lance_t", 0) > 15
+                    and not self.alto.falando):
+                # 08/12: a reação ao lance (kill, morte) acontece justamente no combate; só as outras falas são cortadas
                 self.descartar_turno = True
                 self.alto.calar()
                 print(">>> Fala automática cortada: combate detectado.", flush=True)
@@ -3112,6 +4397,40 @@ class Coach:
             await self.falar_rito(pedido.format(outro="o Gomes"))
         self.proximo_papo = "rito" if self.proximo_papo == "gomes" else "gomes"
 
+    async def guia_tick(self, p):
+        """02/12: guia do campeão (base aberta). No início: Gomes = micro (build, combos, matchup da rota) e Rita =
+        macro (forças, fraquezas, plano do early). Aos 14 min e 25 min a Rita recebe o plano da fase seguinte."""
+        if not (guia_lol and p.eu and p.dados and self.sessao is not None):
+            return
+        camp, pos = p.eu.get("championName", ""), p.eu.get("position", "")
+        feito = getattr(self, "_guia_feito", None)
+        if feito is None or feito[0] != camp:
+            self._guia_feito = feito = [camp, set()]
+        try:
+            if "inicio" not in feito[1]:
+                feito[1].add("inicio")
+                op = guia_lol.oponente_da_rota(p.dados, p.eu)
+                micro, macro = guia_lol.para_gomes(camp, pos, op), guia_lol.para_rita(camp, pos)
+                if self.narrador and TRIO:
+                    if micro:
+                        self.narrador.contexto(micro)
+                    if macro:
+                        await self.contexto_rito(macro)
+                else:   # 08/12: sem o Gomes, só a parte da Rita; build/combos/matchup ficam na ferramenta guia_campeao
+                    if macro:
+                        await self.contexto_rito(macro)
+                evento("guia", campeao=camp, posicao=pos, oponente=op, micro=bool(micro), macro=bool(macro))
+            for fase, minuto in (("mid", 14), ("late", 25)):
+                if fase not in feito[1] and p.gt >= minuto * 60:
+                    feito[1].add(fase)
+                    t = guia_lol.plano_fase(camp, guia_lol.rota(pos), fase)
+                    if t:
+                        await self.contexto_rito(f"[GUIA: começou o {fase} game, em inglês, traduza ao falar] {t} "
+                                                 "Use para ensinar quando fizer sentido; não leia de uma vez.")
+                        evento("guia", campeao=camp, fase=fase)
+        except Exception as e:
+            evento("erro", onde="guia", erro=str(e)[:300])
+
     async def papo_tick(self, p, agora, novos):
         """Modo conversa inteligente: só usa voz automática dentro de janelas seguras."""
         # espera as runas chegarem (vêm da Riot logo no início; no máximo 20 s de jogo)
@@ -3132,11 +4451,14 @@ class Coach:
                 self.narrador.narrar(f"Campeão do jogador: {p.eu.get('championName')}" + (f", rota {rota}" if rota else "")
                                      + (f", runas {p.runas}" if p.runas else "") + ".", 3, abertura=True)
             else:
+              inimigos = [q.get("championName") for q in (p.dados or {}).get("allPlayers", [])
+                          if q.get("team") and q.get("team") != p.meu_time and q.get("championName")]
               await self.avisar(
-                "A partida começou. Faça uma abertura curta e natural, sem voz de locutor: \"Fala, galera. Hoje tem "
-                f"{p.eu.get('championName')}" + (f" no {rota}" if rota else "")
-                + (f", com as runas {p.runas}" if p.runas else "")
-                + ". Bora ver no que dá.\" (varie as palavras, mantenha os dados exatos; sem nome de canal nem do jogador).")
+                f"A partida começou ({p.eu.get('championName')}" + (f" no {rota}" if rota else "")
+                + (f" contra {', '.join(inimigos)}" if inimigos else "")
+                + "). NADA de frase decorada de locutor nem listar runas: lance UMA provocação, aposta curta ou pergunta "
+                "direta pro jogador sobre esse matchup em até 15 palavras, puxando ele a dizer qual é o plano da rota.")
+        await self.guia_tick(p)
         if self.termometro:                      # 24/11: termômetro de emoção
             for imp, txt, emo in novos:
                 self.termometro.evento_jogo(imp, txt, emo, agora)
@@ -3154,6 +4476,15 @@ class Coach:
         for imp, txt, emo in novos:
             if txt.startswith("VOCÊ morreu"):   # 18/11: piada ou curiosidade enquanto ele espera renascer (texto de 21/11)
                 asyncio.create_task(self.ao_morrer())
+            if self.olho and not self.narrador and re.match(r"VOCÊ (morreu|pegou a kill|deu a assist)", txt):
+                # 08/12: em teamfight vêm várias assistências seguidas; só 1 reação por assistência a cada 20 s
+                # (cada lance com imagem custa ~13 mil tokens do limite por minuto)
+                if txt.startswith("VOCÊ deu a assist"):
+                    if agora - getattr(self, "ultima_assist_t", 0) < 20:
+                        continue
+                    self.ultima_assist_t = agora
+                self.olho.marcar(("RIOT", txt))   # 06/12: vai com os quadros do lance, não pela fila de texto
+                continue
             narravel = ("VOCÊ" in txt and imp >= 25) or imp >= 55 or ("derrubou" in txt and imp >= 30)
             if self.narrador and narravel and "está na BASE" not in txt:
                 pede_analise = bool(re.search(r"Dragão|BARÃO|Barão|Arauto|Larvas|Atakhan|ACE|KILL|FIRST BLOOD", txt))
@@ -3192,7 +4523,13 @@ class Coach:
         # 24/11: lance velho, ou que chegou antes de o Bruno falar de outra coisa, perdeu o contexto
         self.fila_lances = [l for l in self.fila_lances if agora - l[2] < 20 and l[2] > self.ultima_voz_bruno]
         seguro = self.pode_falar_automatico(p, agora)
+        # 08/12: o gancho (4 min) sempre chegava antes do inglês (7 min) e dava return: o inglês quase nunca saía.
+        # Se o inglês está vencido, ele tem a vez e o gancho espera.
+        ingles_vencido = (INGLES_CADA > 0 and p.gt > 240 and agora - getattr(self, "ultimo_ingles", 0) > INGLES_CADA)
+        if MIC_DISCORD and not AUTO_DISCORD:     # 08/12: na call a conversa é com a galera; nada de gancho/inglês sozinha
+            ingles_vencido = False
         if (seguro and self.sessao is not None and agora - self.ultimo_gancho > GANCHO_INTERVALO
+                and not ingles_vencido and not (MIC_DISCORD and not AUTO_DISCORD)
                 and agora - self.ultima_voz_bruno > (20 if seguro in ("morto", "base") else 40)
                 and not self.alto.falando and not self.rito_gerando
                 and (not self.narrador or time.time() > self.narrador.falando_ate)):
@@ -3200,12 +4537,14 @@ class Coach:
             return
         # 19/11 (Bruno: "de vez em quando eles falam em inglês e eu peço pra traduzir"): brincadeira da live
         if (INGLES_CADA > 0 and seguro and self.sessao is not None and p.gt > 240
+                and not (MIC_DISCORD and not AUTO_DISCORD)
                 and agora - getattr(self, "ultimo_ingles", 0) > INGLES_CADA
                 and agora - self.ultima_voz_bruno > 20 and agora - self.ultima_fala_ia > 20
                 and not self.alto.falando and not self.rito_gerando
                 and (not self.narrador or (not self.narrador.gerando and time.time() > self.narrador.falando_ate))):
             import random
             self.ultimo_ingles = agora - random.uniform(0, 180)    # intervalo varia: não fica previsível
+            self.ultimo_gancho = max(self.ultimo_gancho, agora - GANCHO_INTERVALO + 90)   # 08/12: sem gancho colado
             self.ingles_ate = time.time() + 90
             asyncio.create_task(self.hora_do_ingles(p, seguro))   # 25/11: um fala, o outro traduz
             return
@@ -3292,18 +4631,27 @@ class Coach:
             self.chat_fila.append((time.time(), fala))
 
     async def cuidar_chat_lol(self):
-        if not (CHAT_LOL and PAPO and ANTHROPIC_KEY):
+        # 04/12 (Bruno): padrão = ler pelo OBS + Gemini visão (chat_obs.py), só mensagem DIGITADA ([Equipe]/[Todos]),
+        # já traduzida e com sugestão de resposta em inglês. COACH_LIVE_CHAT_FONTE=tela volta ao leitor antigo (Claude).
+        pelo_obs = os.environ.get("COACH_LIVE_CHAT_FONTE", "obs") == "obs"
+        if not (CHAT_LOL and PAPO and (GEMINI_KEY if pelo_obs else ANTHROPIC_KEY)):
             return
-        try:
-            import anthropic
-            from chat_lol import LeitorChat, traduzir
-        except Exception as e:
-            print(f"⚠️ Chat do LoL desligado: {e}", flush=True)
-            return
-        cliente = anthropic.Anthropic(api_key=ANTHROPIC_KEY, max_retries=1, timeout=20)
-        self.chat_leitor = LeitorChat(self._chat_recebido, self._campeoes_partida,
-                                      lambda: (self.partida.eu or {}).get("championName", "")).iniciar()
-        print(">>> Chat do LoL: lendo o canto do chat na tela (só leitura).", flush=True)
+        meu_champ = lambda: (self.partida.eu or {}).get("championName", "")  # noqa: E731
+        if pelo_obs:
+            from chat_obs import LeitorOBS
+            self.chat_leitor = LeitorOBS(self._chat_recebido, self._campeoes_partida, meu_champ, GEMINI_KEY).iniciar()
+            print(">>> Chat do LoL: lendo pelo OBS (sem tocar no jogo).", flush=True)
+            traduzir = cliente = None
+        else:
+            try:
+                import anthropic
+                from chat_lol import LeitorChat, traduzir
+            except Exception as e:
+                print(f"⚠️ Chat do LoL desligado: {e}", flush=True)
+                return
+            cliente = anthropic.Anthropic(api_key=ANTHROPIC_KEY, max_retries=1, timeout=20)
+            self.chat_leitor = LeitorChat(self._chat_recebido, self._campeoes_partida, meu_champ).iniciar()
+            print(">>> Chat do LoL: lendo o canto do chat na tela (só leitura).", flush=True)
         while True:
             await asyncio.sleep(0.4)
             with self.chat_trava:
@@ -3318,7 +4666,12 @@ class Coach:
                 elif fala["lado"] == "ALIADO":
                     fala["lado_txt"] = "aliado"
                 try:
-                    r = await asyncio.to_thread(traduzir, cliente, fala, self._contexto_chat())
+                    if "falar" in fala:   # leitor do OBS: já vem traduzido
+                        r = {"falar": fala["falar"], "importancia": fala["importancia"], "custo": 0.0}
+                        if fala.get("lado_txt") and fala["lado_txt"] != "aliado":
+                            r["falar"] = r["falar"].replace("aliado", fala["lado_txt"])
+                    else:
+                        r = await asyncio.to_thread(traduzir, cliente, fala, self._contexto_chat())
                 except Exception as e:
                     print(f"⚠️ Tradução do chat falhou: {str(e)[:120]}", flush=True)
                     evento("erro", onde="traducao_chat", erro=str(e)[:300])
@@ -3343,7 +4696,12 @@ class Coach:
                     luta = agora < self.combate_ate and r["importancia"] < 3
                     if (self.sessao is not None and not self.alto.falando and agora - self.ultima_voz_bruno > 1.2
                             and not luta):
-                        await self.avisar(f"[CHAT DO JOGO] Fale: \"{r['falar']}\"")
+                        resp = (fala.get("resposta_en") or "").strip()
+                        if resp:   # 04/12: sugestão de resposta em inglês aparece na janela e a Rita sugere
+                            janela("Responder no chat", resp)
+                        await self.avisar(f"[CHAT DO JOGO] Fale: \"{r['falar']}\""
+                                          + (f" Depois sugira, em inglês, que ele pode responder: \"{resp}\"" if resp
+                                             else ""))
                         if r["importancia"] >= 3:
                             self.turno_controlado = False   # aviso urgente não é cortado pela detecção de luta
                         break
@@ -3354,7 +4712,7 @@ class Coach:
         return types.LiveConnectConfig(
             response_modalities=["AUDIO"],
             system_instruction=sistema_com_memoria() + REGRAS_CONVERSA + ("" if TRIO else SOLO_RITA) + IDENTIDADE_RITA + CONVERSA_NATURAL
-            + (REGRA_LOL if FATOS_LOL else ""),
+            + (REGRA_LOL if FATOS_LOL else "") if not (ENXUTO and not TRIO) else prompt_enxuto(),
             speech_config=types.SpeechConfig(
                 language_code="pt-BR",
                 voice_config=types.VoiceConfig(prebuilt_voice_config=types.PrebuiltVoiceConfig(voice_name=VOZ))),
@@ -3365,8 +4723,14 @@ class Coach:
             # 17/11: só considera que o jogador terminou depois de uma pausa maior (ele fala com pausas no meio)
             realtime_input_config=types.RealtimeInputConfig(automatic_activity_detection=types.AutomaticActivityDetection(
                 end_of_speech_sensitivity=types.EndSensitivity.END_SENSITIVITY_LOW,
-                prefix_padding_ms=300, silence_duration_ms=PAUSA_FIM_MS)),
-            context_window_compression=types.ContextWindowCompressionConfig(sliding_window=types.SlidingWindow()),
+                prefix_padding_ms=300, silence_duration_ms=PAUSA_FIM_MS),
+                # 08/12 (Bruno: "ela deixou de responder tantas vezes"): 17 respostas cortadas no meio em 2 sessões,
+                # metade com o microfone livre de kill/morte aberto. Agora a fala dele NÃO corta a resposta dela no
+                # Google; ela termina a frase. Chamar "Rita" por cima continua parando ela (cortar_fala no PC).
+                activity_handling=(types.ActivityHandling.NO_INTERRUPTION if SEM_CORTE
+                                   else types.ActivityHandling.START_OF_ACTIVITY_INTERRUPTS)),
+            context_window_compression=types.ContextWindowCompressionConfig(
+                trigger_tokens=JANELA_GATILHO, sliding_window=types.SlidingWindow(target_tokens=JANELA_ALVO)),
             proactivity=types.ProactivityConfig(proactive_audio=True) if self.proativo else None,
             enable_affective_dialog=True if self.afetivo else None,
         )
@@ -3380,6 +4744,7 @@ class Coach:
                 continue
             modelo = MODELOS[i % len(MODELOS)]
             conectou = 0.0
+            erro = ""
             try:
                 async with cliente.aio.live.connect(model=modelo, config=self.config(modelo)) as s:
                     self.sessao, conectou = s, time.time()
@@ -3410,7 +4775,13 @@ class Coach:
                         i, self.falhas_rita, self.handle = i + 1, 0, None
             finally:
                 self.sessao = None
-            await asyncio.sleep(0.5)
+            # 02/12: tentava de novo a cada 0,5 s; com erro repetido isso estourou a cota do Gemini (1011 quota).
+            # Agora espera cresce: 0,5 s, 2, 4, 8... até 60 s; cota = 60 s direto.
+            self._seguidas = 0 if (conectou and time.time() - conectou > 60) else getattr(self, "_seguidas", 0) + 1
+            pausa = 60 if "quota" in erro.lower() else min(60, 0.5 * 2 ** max(0, self._seguidas - 1))
+            if pausa >= 2:
+                print(f"⏳ Esperando {pausa:.0f} s antes de reconectar", flush=True)
+            await asyncio.sleep(pausa)
 
     async def rodar(self):
         self.loop = asyncio.get_running_loop()
@@ -3429,14 +4800,45 @@ class Coach:
             janela_abrir()
         elif os.environ.get("COACH_LIVE_JANELA") == "obs":
             threading.Thread(target=janela_captura_obs, name="Captura OBS", daemon=True).start()
+        try:   # 09/12: troca de cena do OBS pela fase do cliente (Seleção / BrunTosta / Pós-jogo); COACH_CENAS_AUTO=0 desliga
+            import cenas_auto
+            self.cenas = cenas_auto.iniciar_se_ligado()
+        except Exception as e:
+            print(f"⚠️ Troca automática de cena desligada: {str(e)[:80]}", flush=True)
         print(f">>> Assuntos: {'ABERTO (eles escolhem)' if ABERTO else 'guiados (ganchos + ângulos)'}", flush=True)
         print(f">>> Modo: {'CONVERSA + build pelo Claude' if PAPO else 'narrando o jogo'}"
               f" | Claude: {'ok' if ANTHROPIC_KEY else 'SEM CHAVE'}", flush=True)
         print(f">>> Rita Gomes AO VIVO | microfone: {self.mic_nome} | modelos: {', '.join(MODELOS)}", flush=True)
         self.mic_ultimo_som = time.time()
-        self.stream_mic = sd.RawInputStream(samplerate=SR_MIC, channels=1, dtype="int16", blocksize=512,
-                                            device=self.mic_id, callback=self._mic_cb)
-        self.stream_mic.start()
+        if PELO_NOME:
+            def _carregar_nome():
+                try:
+                    from nome_rita import PortaoNome
+                    self.portao_nome = PortaoNome(NOME_MODELO, lingua=None if MIC_DISCORD else "pt")   # 06/12: Discord = qualquer língua
+                    print(f">>> Botão da Rita = o NOME dela (reconhecedor no PC, {self.portao_nome.onde}, "
+                          f"carregou em {self.portao_nome.carga_s:.0f} s)", flush=True)
+                except Exception as e:
+                    print(f"⚠️ Reconhecedor do nome falhou ({str(e)[:60]}): ela ouve tudo como antes.", flush=True)
+            threading.Thread(target=_carregar_nome, daemon=True, name="nome_rita").start()
+        if ESCUTA_TIME and not MIC_DISCORD:
+            self.iniciar_escuta_time()
+        if LANCES_TELA and PAPO and not TRIO:
+            try:
+                from olho_lance import Olho
+                self.olho = Olho(self._lance_visto, morto_fn=lambda: bool((self.partida.eu or {}).get("isDead"))).iniciar()
+                print(">>> Lances: a Rita VÊ pelo OBS (kill, morte, ult, Flash, TP...)", flush=True)
+            except Exception as e:
+                print(f"⚠️ Lances pela tela desligados: {e}", flush=True)
+        if MIC_DISCORD:   # 05/12: o ouvido é a call do Discord (discord_ponte.py), não o microfone do PC
+            self.mic_nome = "Discord (call)"
+            self.stream_mic = _MicNada()
+            threading.Thread(target=self._ouvido_discord, name="Ouvido Discord", daemon=True).start()
+            threading.Thread(target=self._quem_discord, name="Quem fala Discord", daemon=True).start()
+            print(">>> Ouvido: call do Discord (127.0.0.1:47999)", flush=True)
+        else:
+            self.stream_mic = sd.RawInputStream(samplerate=SR_MIC, channels=1, dtype="int16", blocksize=512,
+                                                device=self.mic_id, callback=self._mic_cb)
+            self.stream_mic.start()
         if True:
             extras = [self.narrador.rodar()] if self.narrador else []
             extras.append(self.vigiar_mic())
@@ -3448,6 +4850,11 @@ class Coach:
             extras.append(self.cuidar_youtube())
             if com_janela:
                 extras.append(janela_viva())
+            if MEMORIA_LEVE and not TRIO:
+                extras.append(self.memoria_curta())
+            extras.append(self.manter_viva())
+            if getattr(self, "escuta_time", None):
+                extras.append(self.cuidar_time())
             await asyncio.gather(self.sessoes(), self.enviar_mic(), self.acompanhar(),
                                  self.cuidar_chat_lol(), *extras)
 
@@ -3462,6 +4869,12 @@ if __name__ == "__main__":
         sys.exit("O coach já está aberto (janela \"Rito Gomes\"). Não abri outro.")
     if not GEMINI_KEY:
         sys.exit("ERRO: falta a variável GEMINI_API_KEY.")
+    if rita_amizade and not TRIO:      # 06/12: aprende com a conversa anterior antes de abrir (1 consulta, ~3 s)
+        try:
+            print(">>> Rita relembrando a última conversa de vocês...")
+            rita_amizade.atualizar_da_ultima()
+        except Exception as e:
+            print(f"(amizade: não atualizou agora: {str(e)[:60]})")
     try:
         asyncio.run(Coach().rodar())
     except KeyboardInterrupt:

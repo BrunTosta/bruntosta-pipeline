@@ -2,20 +2,98 @@
   "_info": "Zonas de cada formato de gravação, em píxeis [x, y, largura, altura]. A chave é LARGURAxALTURA.",
   "1920x1080": {
     "nome": "OBS horizontal (jogo em ecrã inteiro, webcam no canto)",
-    "jogo": [0, 0, 1920, 1080],
-    "webcam": [1263, 865, 384, 215],
-    "kda": [1667, 4, 92, 22],
-    "placar": [1553, 4, 68, 22],
+    "jogo": [
+      0,
+      0,
+      1920,
+      1080
+    ],
+    "webcam": [
+      1263,
+      865,
+      384,
+      215
+    ],
+    "kda": [
+      1667,
+      4,
+      92,
+      22
+    ],
+    "placar": [
+      1553,
+      4,
+      68,
+      22
+    ],
     "_kda": "medido a 2026-10-31 nas gravações de Veigar (K/D/A até 17/9/17 cabe)"
   },
   "1080x1920": {
     "nome": "OBS vertical da live (webcam em cima, jogo ao meio, minimapa em baixo)",
-    "webcam": [0, 0, 1080, 607],
-    "rosto": [190, 0, 700, 394],
+    "webcam": [
+      0,
+      0,
+      1080,
+      607
+    ],
+    "rosto": [
+      190,
+      0,
+      700,
+      394
+    ],
     "_rosto": "parte da webcam com a cara, sem o texto da live (canto inferior esquerdo)",
-    "jogo": [0, 607, 1080, 608],
-    "kda": [937, 609, 44, 15],
-    "barra_seguidores": [0, 1215, 1080, 140],
-    "minimapa": [0, 1355, 1080, 565]
+    "jogo": [
+      0,
+      607,
+      1080,
+      608
+    ],
+    "kda": [
+      937,
+      609,
+      44,
+      15
+    ],
+    "barra_seguidores": [
+      0,
+      1215,
+      1080,
+      140
+    ],
+    "minimapa": [
+      0,
+      1355,
+      1080,
+      565
+    ]
+  },
+  "2560x1440": {
+    "nome": "OBS horizontal em 1440p (04/12: o mesmo canvas, sem redução; zonas = 1080p × 4/3)",
+    "jogo": [
+      0,
+      0,
+      2560,
+      1440
+    ],
+    "webcam": [
+      1684,
+      1153,
+      512,
+      287
+    ],
+    "kda": [
+      2223,
+      5,
+      123,
+      29
+    ],
+    "placar": [
+      2071,
+      5,
+      91,
+      29
+    ],
+    "_kda": "derivado do 1920x1080; o ler_kda usa os modelos de 1080p (caracteres normalizados)"
   }
 }

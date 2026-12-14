@@ -1,0 +1,139 @@
+"""Troca automática de cena no OBS pela fase do cliente do LoL (09/12, Bruno: "Sim, liga").
+ChampSelect → "Seleção" | GameStart/InProgress/Reconnect → "BrunTosta" | PreEndOfGame/WaitingForStats/EndOfGame → "Pós-jogo"
+(depois do fim, o painel é preenchido com a partida nova da Riot, tentando por até ~6 min) | Matchmaking/ReadyCheck → "BrunTosta".
+Lobby/None não trocam (o pós-jogo fica no ar enquanto ele comenta). Só troca se a cena atual for uma das três
+(se ele estiver em outra cena, respeita). Liga junto com a Rita (coach_live); COACH_CENAS_AUTO=0 desliga.
+REC automático (09/12, Bruno: "pode fazer tudo"): na seleção, se o OBS não estiver gravando, começa a gravar; depois do
+fim da partida, para sozinho após COACH_REC_POS_S (padrão 180 s) — só para gravação que ELE começou (se o Bruno deu REC à
+mão, não mexe). Nova seleção cancela a parada. COACH_REC_AUTO=0 desliga só o REC.
+Sozinho: python cenas_auto.py  |  teste sem jogo: python cenas_auto.py teste"""
+import os, random, sys, threading, time
+from pathlib import Path
+
+P = Path(__file__).resolve().parent
+NOSSAS = ("Seleção", "BrunTosta", "Pós-jogo")
+FASE_CENA = {"ChampSelect": "Seleção", "GameStart": "BrunTosta", "InProgress": "BrunTosta", "Reconnect": "BrunTosta",
+             "PreEndOfGame": "Pós-jogo", "WaitingForStats": "Pós-jogo", "EndOfGame": "Pós-jogo",
+             "Matchmaking": "BrunTosta", "ReadyCheck": "BrunTosta"}
+PERG_SEL = ["O Veigar funciona nessa composição?", "Qual é o plano pra essa partida?", "Quem você tem medo de enfrentar aqui?",
+            "Essa composição ganha no começo ou no final?", "O que você vai provar nessa partida?"]
+PERG_POS = ["O que decidiu essa partida?", "Qual foi o seu melhor lance?", "Onde você errou?", "O time ajudou ou atrapalhou?",
+            "Jogaria de novo com esse campeão?"]
+
+
+def log(msg):
+    print(f"🎬 {msg}", flush=True)
+
+
+class Cenas:
+    def __init__(self, intervalo=1.0):
+        from selecao import Selecao
+        from obs_cmd import Cmd
+        self.sel, self.obs, self.intervalo = Selecao(), Cmd(), intervalo
+        self.fase_ant = None; self.ultima_partida = None
+        self.rec_auto = os.environ.get("COACH_REC_AUTO", "1") == "1"
+        self.rec_nosso = False; self.parar_em = None
+        self.rec_pos = float(os.environ.get("COACH_REC_POS_S", "180"))
+
+    def gravando(self):
+        return bool(self.obs.req("GetRecordStatus").get("outputActive"))
+
+    def rec_iniciar(self):
+        self.parar_em = None
+        if not self.rec_auto:
+            return
+        try:
+            if not self.gravando():
+                self.obs.req("StartRecord"); self.rec_nosso = True; log("REC ● gravação iniciada na seleção")
+        except Exception as e:
+            log(f"não consegui iniciar o REC ({str(e)[:60]}) — a Rita avisa se a partida começar sem gravar")
+
+    def rec_checar_parada(self):
+        if self.parar_em and time.time() >= self.parar_em:
+            self.parar_em = None
+            try:
+                if self.rec_nosso and self.gravando():
+                    self.obs.req("StopRecord"); log("REC ■ gravação parada depois do pós-jogo")
+            except Exception as e:
+                log(f"não consegui parar o REC ({str(e)[:60]})")
+            self.rec_nosso = False
+
+    def cena_atual(self):
+        return self.obs.req("GetCurrentProgramScene")["currentProgramSceneName"]
+
+    def ir(self, cena):
+        try:
+            atual = self.cena_atual()
+            if atual == cena or atual not in NOSSAS:
+                return
+            self.obs.req("SetCurrentProgramScene", {"sceneName": cena}); log(f"cena → {cena}")
+        except Exception as e:
+            log(f"OBS não respondeu ({str(e)[:60]}); tento na próxima fase"); self.obs.ws = None
+
+    def preencher_pos(self):
+        import molduras_obs
+        sys.path.insert(0, str(P / "scripts")); import riot
+        for _ in range(24):                                # até ~6 min: a Riot demora a liberar a partida
+            try:
+                mid = riot.partidas(riot.puuid(), n=1)[0]
+                if mid != self.ultima_partida:
+                    self.ultima_partida = mid; molduras_obs.pos(); return
+            except Exception as e:
+                log(f"Riot ainda sem a partida ({str(e)[:50]})")
+            time.sleep(15)
+        log("painel do pós-jogo não atualizou (Riot sem a partida nova)")
+
+    def fase_mudou(self, fase):
+        import molduras_obs
+        if fase == "ChampSelect":
+            self.rec_iniciar()
+            molduras_obs.escreve("rita_pergunta.txt", "Rita  ·  " + random.choice(PERG_SEL))
+        if fase == "EndOfGame" or (fase in ("PreEndOfGame", "WaitingForStats") and self.fase_ant == "InProgress"):
+            molduras_obs.escreve("rita_pergunta_pos.txt", "Rita  ·  " + random.choice(PERG_POS))
+            threading.Thread(target=self.preencher_pos, daemon=True, name="pos_jogo").start()
+            if self.rec_nosso and self.parar_em is None:
+                self.parar_em = time.time() + self.rec_pos
+                log(f"REC para em {self.rec_pos:.0f} s (tempo do pós-jogo)")
+        if fase in FASE_CENA:
+            self.ir(FASE_CENA[fase])
+
+    def rodar(self):
+        try:   # partida anterior à sessão não conta como "nova"
+            sys.path.insert(0, str(P / "scripts")); import riot
+            self.ultima_partida = riot.partidas(riot.puuid(), n=1)[0]
+        except Exception:
+            pass
+        log("troca automática de cena ligada (Seleção / BrunTosta / Pós-jogo)")
+        while True:
+            fase = self.sel.fase()
+            if fase and fase != self.fase_ant:
+                try:
+                    self.fase_mudou(fase)
+                except Exception as e:
+                    log(f"erro na troca ({str(e)[:80]})")
+                self.fase_ant = fase
+            self.rec_checar_parada()
+            time.sleep(self.intervalo)
+
+    def iniciar(self):
+        threading.Thread(target=self.rodar, daemon=True, name="Cenas OBS").start(); return self
+
+
+def iniciar_se_ligado():
+    if os.environ.get("COACH_CENAS_AUTO", "1") != "1":
+        return None
+    try:
+        return Cenas().iniciar()
+    except Exception as e:
+        log(f"troca automática desligada ({str(e)[:80]})"); return None
+
+
+if __name__ == "__main__":
+    if len(sys.argv) > 1 and sys.argv[1] == "teste":
+        c = Cenas(); orig = c.cena_atual(); log(f"cena atual: {orig}")
+        for f in ("ChampSelect", "InProgress", "WaitingForStats"):
+            c.ir(FASE_CENA[f]); time.sleep(2); log(f"{f}: agora em {c.cena_atual()}")
+        c.obs.req("SetCurrentProgramScene", {"sceneName": orig}); log(f"voltei para {orig}")
+        log(f"gravando agora? {c.gravando()} (teste não liga o REC)")
+    else:
+        Cenas().rodar()

@@ -51,8 +51,8 @@ def validar_titulo(titulo, short):
         problemas.append("falta #Shorts")
     if len(titulo) > 100:
         problemas.append("mais de 100 caracteres (limite do YouTube)")
-    if not re.search(r"\d", titulo) and "?" not in titulo:
-        problemas.append("sem número nem pergunta")
+    # 08/12 (Bruno): removida a trava "sem número nem pergunta". Ela viciava os títulos em placar ("Matei X 7 vezes")
+    # e barrava títulos de opinião/curiosidade como os das referências ("O NOVO META DO MELHOR URGOT DO MUNDO!").
     return problemas
 
 

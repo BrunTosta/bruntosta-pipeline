@@ -275,6 +275,27 @@ def exigir_para_lote(dados):
         raise RuntimeError("Produção incompleta, publicação bloqueada:\n" + "\n".join(lista))
 
 
+DATA_EQUIPE = "2026-12-08"
+
+
+def faltas_equipe(lote):
+    """08/12 (Bruno: "o ChatGPT e o Gemini trabalhavam juntos... não é isso que está acontecendo"): todo vídeo de lote
+    novo precisa da equipe registrada em trabalho/estudio/<nome do MASTER>/: revisao.json (Gemini viu + Codex criticou)
+    e embalagem.json (Codex propôs títulos/textos + Gemini conferiu a fidelidade). Vale para qualquer IA que monte o lote."""
+    if str(lote.get("data", "")) < DATA_EQUIPE:
+        return []
+    faltas = []
+    for it in lote.get("itens", []):
+        nome = Path(it.get("ficheiro", "")).stem
+        for arq, quem in (("revisao.json", "revisão Gemini+Codex"), ("embalagem.json", "títulos/textos Codex+Gemini")):
+            if not (EST / nome / arq).exists():
+                faltas.append(f"{nome}: falta {quem} (scripts/estudio.py {'revisar' if arq == 'revisao.json' else 'embalar'})")
+        emb = EST / nome / "embalagem.json"
+        if emb.exists() and "indisponivel" in (json.loads(emb.read_text(encoding="utf-8")).get("avaliacao_titulos") or {}):
+            faltas.append(f"{nome}: o Gemini não conferiu os títulos (rodar embalar de novo)")
+    return faltas
+
+
 def listar():
     for f in sorted(PROD.glob("*.json")):
         m = json.loads(f.read_text(encoding="utf-8"))

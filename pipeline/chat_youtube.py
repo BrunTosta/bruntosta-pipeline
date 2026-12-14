@@ -16,6 +16,19 @@ FEED = AQUI / "trabalho" / "youtube_chat" / "feed.jsonl"
 PORTA_DONO = 47996   # 47997 é a trava do teleprompter (não usar a mesma)
 INTERVALO = 10       # segundos entre consultas do chat (cota!)
 PROCURA = 60         # sem live no ar: procura de novo a cada 60 s
+# 05/12 (Bruno: "1, 2 ou 5 pessoas assistindo e a Rita e o Gomes não sabem"): quantos assistem agora, a cada 60 s
+# (videos.list = 1 unidade). O dono grava aqui; a Rita lê o arquivo (vale também para quem só acompanha o feed).
+ESPECTADORES = AQUI / "trabalho" / "youtube_chat" / "espectadores.json"
+ESPECTADORES_CADA = 30   # 08/12: era 60; quem chega é visto 2x mais rápido (~120 unidades/hora)
+
+
+def ler_espectadores():
+    """{"n": int, "t": epoch} ou None se velho (> 3 min) ou sem live."""
+    try:
+        d = json.loads(ESPECTADORES.read_text(encoding="utf-8"))
+        return d if time.time() - float(d.get("t", 0)) < 180 else None
+    except Exception:
+        return None
 
 
 class ChatYouTube:
@@ -116,13 +129,15 @@ class ChatYouTube:
         except Exception:
             pass
         chat_id, pagina, primeira = None, None, True
+        video_id, espect_t = None, 0
         while True:
             try:
                 if not chat_id:
                     r = yt.liveBroadcasts().list(part="snippet", broadcastStatus="active",
                                                  broadcastType="all", maxResults=5).execute()
-                    chat_id = next((i["snippet"]["liveChatId"] for i in r.get("items", [])
-                                    if i.get("snippet", {}).get("liveChatId")), None)
+                    ativa = next((i for i in r.get("items", []) if i.get("snippet", {}).get("liveChatId")), None)
+                    chat_id = ativa["snippet"]["liveChatId"] if ativa else None
+                    video_id, espect_t = (ativa["id"] if ativa else None), 0
                     if not chat_id:
                         self.ao_status("sem live no ar")
                         time.sleep(PROCURA)
@@ -148,6 +163,15 @@ class ChatYouTube:
                                       "membro_novo": tipo == "newSponsorEvent",
                                       "moderador": bool(au.get("isChatModerator"))})
                 primeira = False
+                if video_id and time.time() - espect_t >= ESPECTADORES_CADA:
+                    espect_t = time.time()
+                    try:
+                        d = yt.videos().list(part="liveStreamingDetails", id=video_id).execute()["items"][0]
+                        n = int(d.get("liveStreamingDetails", {}).get("concurrentViewers", 0) or 0)
+                        ESPECTADORES.write_text(json.dumps({"n": n, "t": time.time(), "video": video_id}),
+                                                encoding="utf-8")
+                    except Exception:
+                        pass
                 if novas:
                     self._gravar(novas)
                     self.ao_receber(novas)
