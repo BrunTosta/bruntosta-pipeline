@@ -27,6 +27,7 @@ import numpy as np
 AQUI = Path(__file__).resolve().parent
 CFG = AQUI / "config" / "chat_lol.json"
 REGIAO_PADRAO = {"x": 50, "y": 480, "w": 600, "h": 260}
+EXIGIR_CANAL = True   # 04/12: só mensagem com [Equipe]/[Todos] conta como digitada (ver separar)
 
 # "10:15 [Team] Satisfaction (Nasus): mb" / "12:01 [All] Nick (Darius): ez" / "09:26 Nick (Sylas): texto"
 LINHA = re.compile(
@@ -81,6 +82,10 @@ def separar(linha: str) -> dict | None:
     if SISTEMA.search(antes) or SISTEMA.search(msg[:40]) and ":" not in antes:
         return None
     canal_txt = (m.group("canal") or "").lower()
+    # 04/12 (Bruno: lia "campeão abatido" e ping como se alguém tivesse digitado): mensagem DIGITADA sempre tem o
+    # prefixo [Equipe]/[Todos] ([Team]/[All]); ping, kill, timer e compra nunca têm. Sem prefixo = sistema.
+    if EXIGIR_CANAL and not canal_txt:
+        return None
     canal = "time" if any(k in canal_txt for k in ("te", "tc", "equipe", "time", "party")) else (
         "todos" if canal_txt else "?")
     return {"canal": canal, "nick": m.group("nick").strip(), "champ": m.group("champ").strip(), "msg": msg,

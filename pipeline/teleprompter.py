@@ -811,7 +811,64 @@ PAUTA DINÂMICA:
         self.janela()
 
 
+def janela_leitura():
+    """Exibe os blocos da pauta em ordem para gravar uma narração."""
+    tema, _, blocos = ler_pauta()
+    if not blocos:
+        sys.exit("A pauta não tem blocos para ler.")
+    raiz = tk.Tk()
+    raiz.title("Teleprompter | " + tema)
+    raiz.geometry("760x350")
+    raiz.minsize(440, 250)
+    raiz.attributes("-topmost", True)
+    raiz.configure(bg="#101318")
+
+    titulo = tk.Label(raiz, text=tema, bg="#101318", fg="#a7c7ff",
+                      font=("Segoe UI", 13), anchor="w")
+    titulo.pack(fill="x", padx=20, pady=(14, 0))
+    barra = tk.Frame(raiz, bg="#101318")
+    barra.pack(side="bottom", fill="x", padx=20, pady=14)
+    texto = tk.Message(raiz, bg="#101318", fg="#f5f7fa", justify="left",
+                       font=("Segoe UI", 20), width=710, anchor="nw")
+    texto.pack(fill="both", expand=True, padx=20, pady=14)
+
+    atual = 0
+    contador = tk.Label(barra, bg="#101318", fg="#a7c7ff", font=("Segoe UI", 11))
+    contador.pack(side="left")
+    voltar = tk.Button(barra, text="Anterior", command=lambda: mostrar(-1))
+    seguir = tk.Button(barra, text="Próximo", command=lambda: mostrar(1))
+    seguir.pack(side="right")
+    voltar.pack(side="right", padx=8)
+
+    def mostrar(passo=0):
+        nonlocal atual
+        atual = max(0, min(atual + passo, len(blocos) - 1))
+        texto.configure(text=blocos[atual])
+        contador.configure(text=f"{atual + 1}/{len(blocos)} · Espaço avança · Esc fecha")
+        voltar.configure(state="normal" if atual else "disabled")
+        seguir.configure(state="normal" if atual < len(blocos) - 1 else "disabled")
+
+    def avancar(_evento):
+        mostrar(1)
+        return "break"
+
+    raiz.bind("<Configure>", lambda e: texto.configure(width=max(380, e.width - 45))
+              if e.widget is raiz else None)
+    raiz.bind("<space>", avancar)
+    raiz.bind("<Right>", avancar)
+    raiz.bind("<Left>", lambda _: mostrar(-1))
+    raiz.bind("<Escape>", lambda _: raiz.destroy())
+    mostrar()
+    raiz.mainloop()
+
+
 if __name__ == "__main__":
+    if len(sys.argv) == 3 and sys.argv[1] == "--ler":
+        PAUTA = Path(sys.argv[2])
+        if not PAUTA.is_file():
+            sys.exit("Arquivo de pauta não encontrado.")
+        janela_leitura()
+        sys.exit(0)
     _trava = socket.socket()
     try:
         _trava.bind(("127.0.0.1", 47997))

@@ -27,13 +27,14 @@ FRUSTRADO = re.compile(r"\b(troll|ferrou|me ferrou|que [oó]dio|aff|putz|n[ãa]o
 VOZ = {
     1: "voz baixa e próxima, quase no ouvido, pausada",
     2: "conversa animada, sorriso na voz, entonação que sobe e desce",
-    3: "voz subindo, ritmo mais rápido, interjeições naturais (\"opa!\", \"olha isso!\", \"eita!\")",
-    4: "ALTO e rápido, reagindo com o corpo todo: risada, grito curto, frase atropelada de empolgação",
-    5: "EXPLOSÃO: grita, alonga as vogais, perde o fôlego, como gol em final de campeonato",
+    # 02/12 (Bruno: "não gosto deles muito dramáticos nem histéricos, não combina com LoL"): teto é conversa animada
+    3: "um pouco mais rápido e interessado, interjeição natural se vier (\"opa\", \"boa\")",
+    4: "animado de verdade, risada fácil, sem gritar",
+    5: "comemorando com vontade, frase curta e risada, ainda sem grito nem vogal alongada",
 }
 HUMOR = {
     "eufórico": "comemorando de verdade",
-    "indignado": "indignado com o lance, drama de quem sofre junto",
+    "indignado": "incomodado com o lance, ironia leve, sem drama",
     "tenso": "tensão de jogo apertado, atenção total",
     "zoeira": "rindo da desgraça, leve, sem enterrar o jogo",
     "contagiado": "contagiado pela empolgação do Bruno: suba junto com ele",
@@ -76,7 +77,7 @@ class Termometro:
         # "Time inimigo pegou o Dragão…", "O time inimigo derrubou … do NOSSO time.", "Seu aliado X morreu…"
         contra = bool(re.search(r"VOCÊ morreu|Time inimigo (pegou|derrubou)|O time inimigo derrubou|Levamos ACE|"
                                 r"DERROTA|Seu aliado \S+ morreu", t))
-        nosso = not contra and bool(re.search(r"VOCÊ (pegou|derrubou|fez)|Seu aliado \S+ pegou a kill|"
+        nosso = not contra and bool(re.search(r"VOCÊ (pegou|derrubou|fez|deu a assist)|Seu aliado \S+ pegou a kill|"
                                               r"Nosso time (pegou|derrubou)|ACE do nosso|VIT[ÓO]RIA", t))
         if nosso:
             self._subir(min(5.0, 2.5 + emo * 0.5), "eufórico", agora)

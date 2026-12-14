@@ -30,6 +30,8 @@ Regras que nunca podem ser quebradas:
 Equipe de IAs (desde 21/11): ver `ESTUDIO.md`. O Claude Code coordena; Gemini (vídeo) e Codex (texto/imagem) são
 chamados por `scripts/agentes.py` e `scripts/estudio.py`. Agentes chamados assim respondem só ao coordenador e não
 publicam, não apagam e não abrem `config/`. A opinião de uma IA não é regra: o coordenador decide e registra o motivo.
+11. EQUIPE OBRIGATÓRIA (Bruno, 08/12): título, descrição e capa NOVOS ou ALTERADOS (inclusive metadados de vídeo já publicado) passam pela equipe antes de pedir o "aprovado": `scripts/estudio.py revisar` (Gemini assiste, Codex critica) e `scripts/estudio.py embalar` (Codex propõe, Gemini confere a fidelidade no vídeo). Qualquer IA que mexa no pipeline (Claude, ChatGPT, Antigravity) mostra ao Bruno a pasta `trabalho/estudio/<vídeo>/` junto da proposta. Lote novo sem isso é barrado por `publicar_youtube.py` (producao.faltas_equipe).
+12. NADA SAI DA TELA SEM PERGUNTAR (Bruno, 14/12: "para de tomar decisões por mim, da próxima vez pergunte se quiser tirar algum elemento"): nenhuma IA borra, esconde, cobre ou corta elemento da tela/trecho do vídeo por conta própria (QR/meta do LivePix, webcam, HUD, fala, frase) fora das regras já escritas dele (censura: empresa, linhas de ônibus, insulto racista/xenofóbico; falas com "amor"). Pergunta ANTES do render, uma linha com o motivo; o "sim" vai para `config/elementos_aprovados.json` com a citação e a data. Os motores chamam `scripts/trava_elementos.py` e PARAM se houver item sem aprovação; toda prévia tem o bloco "O que eu tirei" (TIREI.json). Cortes de ritmo seguem a autonomia editorial.
 
 ## Memória compartilhada com Claude Code
 

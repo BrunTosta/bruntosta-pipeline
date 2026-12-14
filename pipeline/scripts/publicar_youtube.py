@@ -160,6 +160,19 @@ def campeao_do_projeto(projeto):
     return json.loads(f.read_text(encoding="utf-8")).get("campeao") if f.exists() else None
 
 
+def campeao_do_item(it):
+    """08/12: as produções de dezembro não têm projeto.json e os longos ficavam fora da playlist em silêncio.
+    Agora tenta projeto.json, depois o campo "campeao", depois as tags e o título do lote."""
+    camp = campeao_do_projeto(it.get("projeto", "")) or it.get("campeao")
+    if camp:
+        return camp
+    texto = " ".join(it.get("tags", [])) + " " + it.get("titulo", "")
+    for nome in ("Veigar", "Miss Fortune"):
+        if nome.lower() in texto.lower():
+            return nome
+    return None
+
+
 def publicar(caminho_lote, simular=False):
     lote = json.loads(caminho_lote.read_text(encoding="utf-8"))
     print(f"Lote: {caminho_lote.name} — {len(lote['itens'])} vídeos")
@@ -167,6 +180,8 @@ def publicar(caminho_lote, simular=False):
     import integridade   # 22/11 (regra 10): sha256 do MASTER tem de bater com o selo do lote; PREVIEW nunca sobe
     lote, probs_int = integridade.invalidar_se_mudou(caminho_lote)
     problemas += probs_int
+    from producao import faltas_equipe   # 08/12: sem Gemini + Codex registrados, lote novo não sobe
+    problemas += faltas_equipe(lote)
     for p in problemas:
         print("  PROBLEMA:", p)
     if not lote.get("aprovado"):
@@ -181,7 +196,7 @@ def publicar(caminho_lote, simular=False):
             quando = b["status"].get("publishAt", b["status"]["privacyStatus"])
             mb = (PASTA / it["ficheiro"]).stat().st_size / 1024 / 1024 if (PASTA / it["ficheiro"]).exists() else 0
             print(f"  [simulação] {it['tipo']:5} {mb:6.1f} MB  {quando}  {it['titulo']}")
-            destinos = (it.get("playlists") or playlists_para(it["tipo"], campeao_do_projeto(it["projeto"])))
+            destinos = (it.get("playlists") or playlists_para(it["tipo"], campeao_do_item(it)))
             print(f"               playlist: {', '.join(destinos) or '(nenhuma)'}")
         print("Simulação concluída: nada foi enviado." if not problemas else "Simulação: corrigir os problemas acima.")
         return
@@ -235,7 +250,7 @@ def publicar(caminho_lote, simular=False):
                   "publicar_lisboa": it.get("publicar", "") if it["modo"] == "agendar" else "",
                   "privacidade_pedida": body["status"]["privacyStatus"], "privacidade_real": real, "estado": estado})
         print(f"    {link}  ({real}, {estado})")
-        for pl in (it.get("playlists") or playlists_para(it["tipo"], campeao_do_projeto(it["projeto"]))):
+        for pl in (it.get("playlists") or playlists_para(it["tipo"], campeao_do_item(it))):
             try:
                 if adicionar(yt, pl, video_id):
                     print(f"    + playlist: {pl}")
