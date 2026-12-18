@@ -219,7 +219,35 @@ def tratamento_esqueleto(pasta):
 
 
 # ------------------------------------------------------------------ embalagem (títulos, textos, miniaturas)
+def _integrar_rosto_real(cenario_png, rosto_img):
+    """Se o Bruno passou --rosto (frame real da CAM_ sem óculos), recorta com rembg e integra no canto direito da capa
+    para que a IA nunca mais entregue capa só de boneco sem o criador."""
+    try:
+        from PIL import Image, ImageFilter
+        from rembg import new_session, remove
+        base = Image.open(cenario_png).convert("RGBA")
+        w, h = base.size
+        src = Image.open(rosto_img).convert("RGB")
+        rec = remove(src, session=new_session("birefnet-portrait")).convert("RGBA")
+        bb = rec.split()[-1].getbbox()
+        if not bb:
+            return
+        rec = rec.crop((bb[0], bb[1], bb[2], bb[1] + int((bb[3] - bb[1]) * 0.68)))
+        alt = int(h * 0.56)
+        rec = rec.resize((int(rec.width * alt / max(rec.height, 1)), alt), Image.LANCZOS)
+        px, py = w - rec.width + int(rec.width * 0.06), h - rec.height + int(rec.height * 0.03)
+        sombra = rec.split()[-1].filter(ImageFilter.GaussianBlur(16))
+        camada_s = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        camada_s.paste((0, 0, 0, 165), (px - 12, py + 8), sombra)
+        out = Image.alpha_composite(base, camada_s)
+        out.paste(rec, (px, py), rec.split()[-1])
+        out.convert("RGB").save(cenario_png)
+    except Exception as e:
+        print(f"  aviso: não deu para sobrepor recorte real da CAM ({e}); mantendo arte gerada")
+
+
 def embalar(video, fatos, tipo="short", rosto=None, n_mini=2):
+    import textos as tx
     pasta = pasta_de(video)
     fj = json.dumps(fatos, ensure_ascii=False, indent=1)
     parecer = (pasta / "parecer_gemini.json").read_text(encoding="utf-8") if (pasta / "parecer_gemini.json").exists() else "{}"
@@ -227,14 +255,24 @@ def embalar(video, fatos, tipo="short", rosto=None, n_mini=2):
     pedido = f"""{REGRAS}
 
 Vídeo: {tipo} de {duracao(video):.0f} s. Fatos em fatos.json; parecer do revisor que assistiu em parecer_gemini.json.
+REGRAS DURAS DE EMBALAGEM (B10/B10b):
+- TÍTULOS DE LONGO: formato obrigatório [minha IA / IA de coach] + [conflito/ação] + [risco], até 70 caracteres.
+  PROIBIDO entregar se ganhou ou perdeu ("terminou em vitória", "perdi"), PROIBIDO KDA/placar entre parênteses ("(17 kills, 11 mortes)"),
+  e PROIBIDO repetir palavras ou números do texto da miniatura.
+- DESCRIÇÃO YOUTUBE: abrir OBRIGATORIAMENTE nas 2 primeiras linhas com UMA pergunta binária ligada à decisão da cena
+  (ex.: "Ia na torre ou recuava?"), SEM estragar o resultado final na 1.ª linha e SEM "ativa o sininho".
+- MINIATURAS: MÁXIMO 3 PALAVRAS de conflito fiel ao diálogo real, que NÃO se repitam no título, e ROSTO HUMANO REAL E EXPRESSIVO
+  do streamer SEM ÓCULOS ESCUROS (olhos visíveis) + 1 elemento claro da cena (nunca só boneco sem o rosto do streamer).
+
 Escreva APENAS um JSON válido (sem markdown) com:
- "titulos": 4 opções diferentes (curiosidade, fiéis aos fatos; {"com #Shorts no fim" if tipo == "short" else "até 70 caracteres"}),
- "descricoes": {{plataforma: texto}} para {plataformas} (YouTube: 2-4 linhas naturais{"" if tipo == "short" else " + capítulos se houver"};
-               TikTok: 1 linha + 4 hashtags; Facebook: 1-2 linhas). CAPÍTULOS: copie EXATAMENTE fatos.capitulos se existir;
+ "pergunta_binaria": "a pergunta curta de 2 opções para fixar nos comentários",
+ "titulos": 4 opções diferentes (curiosidade, fiéis aos fatos; {"com #Shorts no fim" if tipo == "short" else "até 70 caracteres, com 'minha IA' ou 'IA de coach', sem spoiler de vitória/derrota"}),
+ "descricoes": {{plataforma: texto}} para {plataformas} (YouTube: abrir com a pergunta binária + 2 linhas naturais{"" if tipo == "short" else " + capítulos se houver"};
+               TikTok: 1 linha de gancho + pergunta curta + 4 hashtags; Facebook: 1-2 linhas). CAPÍTULOS: copie EXATAMENTE fatos.capitulos se existir;
                se não existir, NÃO escreva capítulos (nunca invente minutos),
- "miniaturas": {n_mini} conceitos diferentes, cada um {{"texto": "máx 4 palavras", "prompt": "prompt de imagem em inglês,
-               ilustração cartoon vibrante, {"vertical 9:16 1080x1920, texto no terço do meio" if tipo == "short" else "16:9 1280x720"},
-               rosto do streamer IGUAL ao das fotos de referência anexadas (cabelo cacheado escuro, barba curta), campeões 'inspired by' sem copiar arte oficial"}}."""
+ "miniaturas": {n_mini} conceitos diferentes, cada um {{"texto": "MÁX 3 PALAVRAS (sem repetir o título)", "prompt": "prompt de imagem em inglês,
+               cena vibrante do conflito da partida, {"vertical 9:16 1080x1920, texto no terço do meio" if tipo == "short" else "16:9 1280x720, deixando espaço limpo à direita para o rosto humano expressivo"},
+               rosto humano real e expressivo do streamer SEM ÓCULOS ESCUROS (cabelo cacheado escuro, barba curta, olhos bem visíveis, headset), IGUAL às fotos de referência anexadas, campeões 'inspired by' sem copiar splash oficial"}}."""
     txt, _ = ag.codex(pedido, anexos_texto={"fatos.json": fj, "parecer_gemini.json": parecer},
                       timeout=600, tarefa=f"embalar:{pasta.name}")
     ini, fim = txt.find("{"), txt.rfind("}")
@@ -246,6 +284,18 @@ Escreva APENAS um JSON válido (sem markdown) com:
         import fatos_riot
         emb["titulos_rejeitados_riot"] = [t for t in emb["titulos"] if fatos_riot.checar_texto(t, fatos["_riot_arquivo"])]
         emb["titulos"] = [t for t in emb["titulos"] if t not in emb["titulos_rejeitados_riot"]]
+    texto_capa_ref = ((emb.get("miniaturas") or [{}])[0]).get("texto", "")
+    rejeitados_b10 = {}
+    aprovados_b10 = []
+    for t in emb["titulos"]:
+        probs = tx.validar_embalagem_b10(t, texto_capa=texto_capa_ref if tipo == "longo" else "", short=(tipo == "short"))
+        if probs:
+            rejeitados_b10[t] = probs
+        else:
+            aprovados_b10.append(t)
+    emb["titulos_rejeitados_b10"] = rejeitados_b10
+    if aprovados_b10:
+        emb["titulos"] = aprovados_b10
 
     # Gemini (que pode ver o vídeo) confere fidelidade e escolhe os 2 melhores títulos
     leve = copia_leve(video, pasta)
@@ -262,24 +312,30 @@ o melhor primeiro]}}""", arquivos=[leve], json_saida=True, timeout=600 if tipo =
     except (ag.AgenteIndisponivel, json.JSONDecodeError) as e:
         emb["avaliacao_titulos"] = {"indisponivel": str(e)[:200]}  # segue sem a conferência; a prévia avisa
 
-    # Miniaturas pelo Codex
+    # Miniaturas pelo Codex (+ recorte real da CAM_ se --rosto foi passado)
     minis = []
     for i, m in enumerate(emb.get("miniaturas", [])[:min(n_mini, 3)], 1):
+        palavras = m.get("texto", "").strip().split()
+        if len(palavras) > 3:
+            m["texto"] = " ".join(palavras[:3])
         try:
-            p = ag.codex_imagem(m["prompt"] + f'\nExact text on image: "{m["texto"]}".', pasta / f"miniatura_{i}.png",
+            p = ag.codex_imagem(m["prompt"] + f'\nExact text on image (MAX 3 WORDS): "{m["texto"]}". Must visibly feature the human streamer face WITHOUT sunglasses.',
+                                pasta / f"miniatura_{i}.png",
                                 referencias=[rosto] if rosto else ROSTOS, tarefa=f"miniatura:{pasta.name}:{i}")
+            if rosto and Path(rosto).exists() and tipo == "longo":
+                _integrar_rosto_real(p, rosto)
             minis.append(str(p))
         except ag.AgenteIndisponivel as e:
             print(f"  miniatura {i} falhou: {e}")
     emb["arquivos_miniatura"] = minis
 
-    # Gemini compara as miniaturas como se fosse no celular
+    # Gemini compara as miniaturas como se fosse no celular (reprovando se faltar rosto humano ou tiver óculos escuros)
     if len(minis) >= 2:
       try:
         txt_m, _ = ag.gemini(f"""Estas são {len(minis)} miniaturas candidatas para um vídeo de LoL ({tipo}).
 Fatos: {fj}
-Avalie como apareceriam pequenas no celular: legibilidade do texto, foco, contraste, fidelidade, clique sem enganar.
-Responda JSON: {{"notas": [{{"miniatura": 1, "nota": 1-10, "motivo": "..."}}], "escolhida": número}}""",
+Avalie a 168x94 px (celular): 1) legibilidade em 1 s (<=3 palavras); 2) presença OBRIGATÓRIA do rosto humano expressivo do streamer SEM óculos escuros (reprove nota <=4 se tiver só boneco/robô ou óculos escuros); 3) conflito claro sem repetir o título.
+Responda JSON: {{"notas": [{{"miniatura": 1, "nota": 1-10, "tem_rosto_sem_oculos": true/false, "motivo": "..."}}], "escolhida": número}}""",
                              arquivos=minis, json_saida=True, timeout=300, tarefa=f"miniaturas:{pasta.name}")
         emb["avaliacao_miniaturas"] = json.loads(txt_m)
       except (ag.AgenteIndisponivel, json.JSONDecodeError) as e:

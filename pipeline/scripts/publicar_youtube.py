@@ -173,6 +173,43 @@ def campeao_do_item(it):
     return None
 
 
+def _travas_qualidade_e_b10(lote):
+    """18/12: fecha a brecha pela qual MiySgvNdDYs subiu com 9 críticas pendentes e o lote 15/12 gerou 30 fps.
+    Todo vídeo de lote novo (>= 2026-12-08) precisa de tecnica.json (aprovado_tecnico=True: 1080p60, eco < 0.10,
+    sem capa preta), 0 itens 'pendente'/'bloqueia' em tratamento.json e embalagem B10 válida."""
+    import textos as tx
+    from producao import DATA_EQUIPE, EST, exigir_para_lote
+    probs = []
+    if str(lote.get("data", "")) >= DATA_EQUIPE and lote.get("producao"):
+        try:
+            exigir_para_lote(lote)
+        except Exception as e:
+            probs.append(str(e))
+    if str(lote.get("data", "")) < DATA_EQUIPE:
+        return probs
+    enviados = ja_enviados()
+    for it in lote.get("itens", []):
+        if it.get("ficheiro") in enviados:
+            continue
+        nome = Path(it.get("ficheiro", "")).stem
+        short = it.get("tipo") == "short"
+        for p in tx.validar_embalagem_b10(it.get("titulo", ""), it.get("texto_capa", ""), it.get("descricao", ""), short=short):
+            probs.append(f"{nome} (B10): {p}")
+        tj = EST / nome / "tecnica.json"
+        if not tj.exists() or not json.loads(tj.read_text(encoding="utf-8")).get("aprovado_tecnico"):
+            probs.append(f"{nome}: sem aprovação técnica 1080p60/áudio/capa (rodar scripts/checagem_tecnica.py medir + visual)")
+        tr = EST / nome / "tratamento.json"
+        if not tr.exists():
+            probs.append(f"{nome}: falta tratamento.json das críticas da equipe")
+        else:
+            for cr in json.loads(tr.read_text(encoding="utf-8")).get("itens", []):
+                if cr.get("decisao") not in ("aplicado", "rejeitado", "adiado") or not (cr.get("motivo") or "").strip():
+                    probs.append(f"{nome}: crítica pendente sem decisão ('{cr.get('critica', '')[:55]}')")
+                elif cr.get("bloqueia") and cr.get("decisao") != "aplicado":
+                    probs.append(f"{nome}: defeito bloqueante não aplicado ('{cr.get('critica', '')[:55]}')")
+    return probs
+
+
 def publicar(caminho_lote, simular=False):
     lote = json.loads(caminho_lote.read_text(encoding="utf-8"))
     print(f"Lote: {caminho_lote.name} — {len(lote['itens'])} vídeos")
@@ -182,6 +219,7 @@ def publicar(caminho_lote, simular=False):
     problemas += probs_int
     from producao import faltas_equipe   # 08/12: sem Gemini + Codex registrados, lote novo não sobe
     problemas += faltas_equipe(lote)
+    problemas += _travas_qualidade_e_b10(lote)
     for p in problemas:
         print("  PROBLEMA:", p)
     if not lote.get("aprovado"):

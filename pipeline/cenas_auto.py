@@ -97,6 +97,14 @@ class Cenas:
         if fase in FASE_CENA:
             self.ir(FASE_CENA[fase])
 
+    def partida_2999(self) -> bool:
+        import socket
+        try:
+            with socket.create_connection(("127.0.0.1", 2999), timeout=0.6):
+                return True
+        except OSError:
+            return False
+
     def rodar(self):
         try:   # partida anterior à sessão não conta como "nova"
             sys.path.insert(0, str(P / "scripts")); import riot
@@ -104,6 +112,7 @@ class Cenas:
         except Exception:
             pass
         log("troca automática de cena ligada (Seleção / BrunTosta / Pós-jogo)")
+        ultimo_retry = 0.0
         while True:
             fase = self.sel.fase()
             if fase and fase != self.fase_ant:
@@ -112,6 +121,17 @@ class Cenas:
                 except Exception as e:
                     log(f"erro na troca ({str(e)[:80]})")
                 self.fase_ant = fase
+            # 18/12 (partida 5 de 12/12 perdida inteira em "Seleção"): se a partida 3D está aberta e o OBS ainda
+            # ficou preso em "Seleção" por falha pontual do WebSocket, refaz a troca a cada 5 s.
+            agora = time.time()
+            if agora - ultimo_retry >= 5.0 and (fase in ("GameStart", "InProgress", "Reconnect") or self.partida_2999()):
+                ultimo_retry = agora
+                try:
+                    if self.cena_atual() == "Seleção":
+                        log("partida ativa mas OBS ainda em 'Seleção' → forçando troca para 'BrunTosta'")
+                        self.ir("BrunTosta")
+                except Exception:
+                    self.obs.ws = None
             self.rec_checar_parada()
             time.sleep(self.intervalo)
 

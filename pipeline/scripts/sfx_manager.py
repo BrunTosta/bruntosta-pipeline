@@ -43,7 +43,7 @@ def salvar_catalogo(c):
 
 
 def _ffmpeg_norm(entrada, destino, extra=""):
-    af = "silenceremove=start_periods=1:start_threshold=-50dB," + (extra + "," if extra else "") + "loudnorm=I=-16:TP=-1"
+    af = "silenceremove=start_periods=1:start_threshold=-50dB," + (extra + "," if extra else "") + "alimiter=limit=0.7943:attack=3:release=40:level=disabled"
     r = subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(entrada), "-af", af,
                         "-ar", str(SR), "-ac", "2", str(destino)], capture_output=True, text=True)
     if r.returncode:
@@ -228,10 +228,18 @@ def s_record_scratch():         # substituto de "record scratch": ruído ressona
     return _estereo(x, 0.1)
 
 
+def s_freeze_click():           # clique seco de obturador (< 0,20 s) para freeze de 0,5 s com círculo no detalhe
+    t = _t(0.18)
+    estalo1 = _bp(_rng.standard_normal(len(t)), 1800, 8500) * np.exp(-t * 420)
+    estalo2 = np.roll(estalo1, int(SR * 0.032)) * 0.65
+    corpo = np.sin(2 * np.pi * 420 * t) * np.exp(-t * 65) * 0.35
+    return _estereo(_sala(estalo1 + estalo2 + corpo, 0.08, 0.08), 0.15)
+
+
 SINTETIZADOS = {
     "ui_pop": s_ui_pop, "whoosh_fast": s_whoosh_fast, "counter_tick": s_counter_tick,
     "lol_ping_danger": s_alerta_perigo, "lol_ping_missing": s_ping_interrogacao, "vine_boom": s_boom_grave,
-    "level_up_ding": s_level_up_ding, "record_scratch": s_record_scratch,
+    "level_up_ding": s_level_up_ding, "record_scratch": s_record_scratch, "freeze_click": s_freeze_click,
 }
 _cache = {}
 
@@ -262,6 +270,7 @@ REGRAS = {
     "ON_FULLCAM_CUT": [("record_scratch", -3.0)],
     "ON_OPTIMISM_FLASH": [("level_up_ding", -2.0)],
     "ON_DRAMATIC_ZOOM": [("vine_boom", -2.0)],
+    "ON_FREEZE_CIRCLE": [("freeze_click", -2.0)],
 }
 
 

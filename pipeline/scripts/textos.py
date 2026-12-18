@@ -26,7 +26,19 @@ HORA_LONGO = "20:00"    # (antes de 21/11) Lisboa = 17:00 Brasília
 # Inverno em Lisboa: longo dia útil 22:00 · longo fim de semana 16:00 · Short 23:30.
 HORARIOS_TESTE = True
 BRT_LONGO_UTIL, BRT_LONGO_FDS, BRT_SHORT = "19:00", "13:00", "20:30"
-KDA_PARENTESES = re.compile(r"\(\s*\d+\s*/\s*\d+\s*/\s*\d+[^)]*\)")
+KDA_PARENTESES = re.compile(r"\(\s*(?:\d+\s*/\s*\d+\s*/\s*\d+|\d+\s*(?:kills?|mortes?|assist)[^)]*)\)", re.I)
+SPOILER_RESULTADO = re.compile(
+    r"\b(terminaram?\s+em\s+(vit[óo]ria|derrota)|acabou\s+em\s+(vit[óo]ria|derrota)|ganhamos\s+mesmo\s+assim|"
+    r"fui\s+promovido|perdi\s+com\s+quase)\b", re.I)
+TEM_IA = re.compile(r"\b(ia\b|i\.a\.|intelig[êe]ncia\s+artificial|coach\s+de\s+ia|minha\s+ia|rita)\b", re.I)
+IMPLORAR_B6 = re.compile(r"\b(ativa\s+o\s+sininho|sininho|por\s+favor\s+se\s+inscrev)\b", re.I)
+STOPWORDS_CAPA = {"que", "com", "sem", "pra", "para", "por", "uma", "uns", "das", "dos", "meu", "minha", "isso", "esse", "essa", "ele", "ela", "mas", "foi", "nao", "não"}
+
+
+def _palavras_chave(t):
+    import unicodedata
+    s = "".join(c for c in unicodedata.normalize("NFD", (t or "").lower()) if unicodedata.category(c) != "Mn")
+    return {w for w in re.findall(r"[a-z0-9]{3,}", s) if w not in STOPWORDS_CAPA}
 
 
 def mmss(seg):
@@ -43,17 +55,42 @@ def frase(texto):
 
 def validar_titulo(titulo, short):
     problemas = []
-    if re.search(r"\babate|\bmil de dano", titulo, re.I):
-        problemas.append("linguagem não-gamer ('abate'/'mil de dano' → kill / 107k de dano)")
+    if re.search(r"\babate|\babates|\babatido|\beliminad[oa]|\bmil de dano", titulo, re.I):
+        problemas.append("linguagem não-gamer ('abate'/'abatido'/'mil de dano' → kill / morreu / 60k de dano)")
     if KDA_PARENTESES.search(titulo):
-        problemas.append("KDA entre parênteses (parece data)")
+        problemas.append("KDA ou placar entre parênteses no título (proibido pela regra B10)")
+    if not short and SPOILER_RESULTADO.search(titulo) and "?" not in titulo:
+        problemas.append("spoiler de resultado/vitória/derrota no título do longo (derruba o clique, ex.: 11 views)")
+    if not short and not TEM_IA.search(titulo):
+        problemas.append("título do longo sem 'minha IA' / 'IA de coach' (eixo central Bruno x Rita, regra B10)")
     if short and "#shorts" not in titulo.lower():
         problemas.append("falta #Shorts")
     if len(titulo) > 100:
         problemas.append("mais de 100 caracteres (limite do YouTube)")
-    # 08/12 (Bruno): removida a trava "sem número nem pergunta". Ela viciava os títulos em placar ("Matei X 7 vezes")
-    # e barrava títulos de opinião/curiosidade como os das referências ("O NOVO META DO MELHOR URGOT DO MUNDO!").
     return problemas
+
+
+def validar_embalagem_b10(titulo, texto_capa="", descricao="", short=False):
+    """Validação completa B10/B10b + B6: título, texto da capa (<=3 palavras, sem repetir título) e descrição."""
+    probs = validar_titulo(titulo, short)
+    if texto_capa:
+        palavras_capa = [p for p in texto_capa.strip().split() if re.search(r"\w", p)]
+        if len(palavras_capa) > 3:
+            probs.append(f"texto da capa '{texto_capa}' tem {len(palavras_capa)} palavras (máximo B10 = 3 palavras)")
+        kc, kt = _palavras_chave(texto_capa), _palavras_chave(titulo)
+        rep = set(kc & kt)
+        for wc in kc:
+            if len(wc) >= 5 and any(wt.startswith(wc[:5]) or wc.startswith(wt[:5]) for wt in kt if len(wt) >= 5):
+                rep.add(wc)
+        if rep:
+            probs.append(f"capa repete palavra(s) do título ({', '.join(sorted(rep))}) — a capa mostra o conflito e o título completa")
+    if descricao:
+        if IMPLORAR_B6.search(descricao):
+            probs.append("descrição viola B6 ('ativa o sininho' / 'por favor')")
+        topo_desc = "\n".join((descricao or "").splitlines()[:2])
+        if not short and "?" not in topo_desc:
+            probs.append("descrição do longo deve abrir com a pergunta binária da cena nas 2 primeiras linhas (B10)")
+    return probs
 
 
 def tags_base(proj):
@@ -84,10 +121,9 @@ def textos_short(v, proj, k):
     titulo = manual.get("titulo") or f"{base} de {proj['campeao']} 😱 #Shorts"
     alt = manual.get("titulo_alt") or f"Você teria feito essa jogada? {proj['campeao']} {proj['funcao']} #Shorts"
     contexto = " · ".join(x for x in [f"{proj['campeao']} {proj['funcao']}", proj.get("elo"), "EUW"] if x)
-    abertura = manual.get("descricao") or base + ("?" if v["texto_topo"].rstrip().endswith("?") else ".")
+    abertura = manual.get("descricao") or (base + "?" if "?" not in base else base)
     descricao = (f"{abertura}\n\n🎮 {contexto}\n"
-                 f"▶️ Os melhores momentos dessa partida: {{LINK_LONGO}}\n\n"
-                 f"🔔 Se inscreve pra acompanhar: {chamada(proj)} toda semana.\n\n{hashtags(proj, True)}")
+                 f"▶️ Partida completa com a Rita: {{LINK_LONGO}}\n\n{hashtags(proj, True)}")
     tags = tags_base(proj) + [re.sub(r"[^\w\s]", "", base.lower()).strip(), "shorts"]
     return titulo, alt, descricao, tags
 
@@ -96,16 +132,14 @@ def textos_longo(v, proj):
     titulo = proj.get("titulo_longo") or f"{frase(proj.get('gancho') or proj['campeao'])} | {proj['campeao']} {proj['funcao']}"
     alt = proj.get("titulo_longo_alt") or ""
     caps = "\n".join(f"{mmss(c['t'])} {c['nome']}" for c in v.get("capitulos", []))
-    contexto = " · ".join(x for x in [f"{proj['campeao']} {proj['funcao']}", proj.get("elo"), "EUW",
-                                      f"KDA final {proj['kda_final']}" if proj.get("kda_final") else "",
-                                      proj.get("resultado")] if x)
+    contexto = " · ".join(x for x in [f"{proj['campeao']} {proj['funcao']}", proj.get("elo"), "EUW"] if x)
     serie = f"📺 Série: {proj['serie']}" + (f" — episódio {proj['episodio']}" if proj.get("episodio") else "") + "\n" \
         if proj.get("serie") else ""
     completa = f"🎥 Partida completa: {proj['partida_completa']}\n" if proj.get("partida_completa") else ""
-    abertura = proj.get("descricao_longo") or frase(proj.get("promessa") or proj.get("gancho") or "")
-    descricao = (f"{abertura}\n\n🎮 {contexto}\n{serie}{completa}\n"
-                 f"⏱️ Capítulos\n{caps}\n\n"
-                 f"🔔 Se inscreve e ativa o sininho: toda semana tem {chamada(proj)} no EUW.\n\n{hashtags(proj, False)}")
+    pergunta = proj.get("pergunta_binaria") or "Rapaziada, nessa hora vocês iam na call da Rita ou jogavam seguro?"
+    abertura = proj.get("descricao_longo") or f"{pergunta}\n{frase(proj.get('promessa') or proj.get('gancho') or '')}".strip()
+    bloco_caps = f"\n⏱️ Capítulos\n{caps}\n" if caps else ""
+    descricao = f"{abertura}\n\n🎮 {contexto}\n{serie}{completa}{bloco_caps}\n{hashtags(proj, False)}"
     return titulo, alt, descricao, tags_base(proj)
 
 

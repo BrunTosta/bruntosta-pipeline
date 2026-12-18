@@ -80,15 +80,16 @@ def abrir_coach():
         # 16/11 (Bruno: "já bota o narrador pra rodar"): dupla narrador (Fenrir) + comentarista Rito (Achird).
         # Para voltar ao Rito sozinho: COACH_LIVE_DUPLA="0".
         COACH_LIVE_ABERTO=os.environ.get("COACH_LIVE_ABERTO", "1"),   # 19/11: teste do modo aberto ("0" volta ao guiado)
-        # 26/11 o Gomes saiu; 01/12 (Bruno) voltou no mesmo nível da Rita: trio por padrão. Só a Rita: setx COACH_LIVE_TRIO 0
-        COACH_LIVE_TRIO=os.environ.get("COACH_LIVE_TRIO", "1"),
+        # 18/12: Rita é a única IA do canal (Gomes desligado por padrão) e vê os lances na tela (olho_lance.py).
+        COACH_LIVE_TRIO=os.environ.get("COACH_LIVE_TRIO", "0"),
+        COACH_LIVE_LANCES_TELA=os.environ.get("COACH_LIVE_LANCES_TELA", "1"),
         COACH_LIVE_DUPLA="0",
         COACH_LIVE_VOZ_NARRADOR="Orus",
         PYTHONIOENCODING="utf-8",
     )
     return subprocess.Popen(
         [str(PYTHON), "-u", str(COACH)], cwd=str(AQUI), stdout=saida, stderr=subprocess.STDOUT, env=env,
-        creationflags=subprocess.CREATE_NO_WINDOW,  # nenhuma janela por cima do jogo
+        creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),  # nenhuma janela por cima do jogo
     )
 
 

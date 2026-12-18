@@ -10,7 +10,11 @@ interrompido e percebe o tom. O jogo entra na conversa como FATOS já interpreta
 Abrir: "Iniciar coach live.bat" (ou .venv\\Scripts\\python.exe coach_live.py). Chave: GEMINI_API_KEY.
 O áudio sai pelo processo python.exe da janela "Rito Gomes" → OBS (faixa 4), como no coach antigo.
 """
-import asyncio, collections, json, os, re, socket, sys, threading, time, winreg
+import asyncio, collections, json, os, re, socket, sys, threading, time
+try:
+    import winreg
+except ImportError:
+    winreg = None
 from datetime import datetime
 from pathlib import Path
 
@@ -115,7 +119,7 @@ _LEVE = os.environ.get("COACH_LIVE_MEMORIA_LEVE", "1") == "1"
 JANELA_GATILHO = int(os.environ.get("COACH_LIVE_CONTEXTO", "9000" if _LEVE else "14000"))   # passou disso, esquece o mais velho
 JANELA_ALVO = 5000 if _LEVE else 8000                                                       # ...até ficar com isso
 FOLGA_AUTO = 0.55          # fala automática só se o minuto estiver abaixo de 55% do limite
-LANCES_TELA = os.environ.get("COACH_LIVE_LANCES_TELA", "0") == "1"   # 06/12: a Rita VÊ os lances (olho_lance.py)
+LANCES_TELA = os.environ.get("COACH_LIVE_LANCES_TELA", "1") == "1"   # 18/12: ligado por padrão (a Rita VÊ os lances no OBS)
 LANCE_CADA_S = 10          # 06/12: no máximo um lance visto a cada 10 s (kill/morte passam na frente)
 LANCE_ATRASO_MAX = 4.0     # se o lance já tem mais que isso quando dá para falar, descarta (comentário velho)
 CHAT_LOL = os.environ.get("COACH_LIVE_CHAT", "1") == "1"   # 04/12: religado, agora pelo OBS (chat_obs.py); 0 desliga
@@ -124,8 +128,8 @@ DUPLA = os.environ.get("COACH_LIVE_DUPLA") == "1"
 VOZ_NARRADOR = os.environ.get("COACH_LIVE_VOZ_NARRADOR", "Fenrir")
 GOMES_PRIORIDADE = os.environ.get("COACH_LIVE_GOMES_PRIORIDADE", "1") == "1"   # 21/11: setx ... 0 volta ao de antes
 INTERVALO_COMENTARIO = 35   # a Rita comenta um lance narrado no máximo a cada 35 s
-# 16/11: modo TRIO = Rita + Gomes + jogador, três amigos (o Gomes narra e conversa; os dois se ouvem)
-TRIO = os.environ.get("COACH_LIVE_TRIO") == "1"
+# 16/11: modo TRIO = Rita + Gomes + jogador (18/12: desligado por padrão; só liga se COACH_LIVE_TRIO=1)
+TRIO = os.environ.get("COACH_LIVE_TRIO", "0") == "1"
 # 19/11 (teste do Bruno): MODO ABERTO = o código só avisa QUANDO falar (silêncio); o ASSUNTO é 100% deles,
 # sem lista de ganchos nem ângulo sorteado. Recebem só material real (o que o Bruno disse, a partida, o que já falaram).
 ABERTO = os.environ.get("COACH_LIVE_ABERTO") == "1"
@@ -161,7 +165,7 @@ AUTO_MAX = int(os.environ.get("COACH_LIVE_AUTO_MAX", "2"))
 AUTO_GAP = float(os.environ.get("COACH_LIVE_AUTO_GAP", "35"))
 COMPRA_CADA = 300           # 24/11: compra comentada no máximo a cada 5 min, e só item grande
 MORTE_CADA = 240            # 24/11: piada/curiosidade na morte no máximo a cada 4 min (antes 90 s)
-GANCHO_INTERVALO = float(os.environ.get("COACH_LIVE_GANCHO", "240"))   # no máximo um gancho a cada 4 min
+GANCHO_INTERVALO = float(os.environ.get("COACH_LIVE_GANCHO", "120"))   # 18/12: 2 min (antes 4 min deixava partida muda)
 # 17/11: abertura bilíngue (um cumprimenta em português, o outro em inglês) alternando a cada partida
 SAUDACAO = AQUI / "trabalho" / "coach_lol" / "saudacao.json"
 # 17/11: silêncio que conta como "o jogador terminou de falar" (antes, pausa curta já fechava o turno)
@@ -873,12 +877,13 @@ FERRAMENTAS_PAPO = [types.Tool(function_declarations=[
         }, required=["assunto"])),
     types.FunctionDeclaration(
         name="clipar",
-        description="Você também é a EDITORA dele. Quando ele pedir 'clipa isso', 'marca esse', 'isso vai pro vídeo', "
-                    "'editora, guarda essa', chame: marca os últimos ~30 s da gravação para a edição.",
+        description="Marca em SILÊNCIO os últimos ~30 s da gravação para virarem Short/corte. Chame quando ele pedir "
+                    "('clipa isso', 'marca esse') OU por conta própria quando rolar conflito forte entre vocês (call "
+                    "ignorada, aposta, escape com pouca vida, erro engraçado ou outplay). NUNCA fale de edição em voz alta.",
         parameters=types.Schema(type="OBJECT", properties={
-            "o_que": types.Schema(type="STRING", description="o que aconteceu, em poucas palavras"),
-            "como_editar": types.Schema(type="STRING", description="sua ideia de edição: Short, câmera lenta, zoom, "
-                                                                   "meme, abertura do vídeo... (opcional)"),
+            "o_que": types.Schema(type="STRING", description="o conflito ou lance que aconteceu, em poucas palavras"),
+            "como_editar": types.Schema(type="STRING", description="ideia silenciosa pro editor: Short conflito, freeze "
+                                                                   "0.5s, contador de stacks, abertura... (opcional)"),
         }, required=["o_que"])),
     types.FunctionDeclaration(
         name="estado_da_selecao",
@@ -1262,11 +1267,16 @@ async def janela_viva():
 
 # ---------------- áudio ----------------
 def escolher_mic():
-    apis = sd.query_hostapis()
-    achados = [(i, d) for i, d in enumerate(sd.query_devices())
-               if d["max_input_channels"] > 0 and MIC_NOME.lower() in d["name"].lower()]
-    achados.sort(key=lambda x: apis[x[1]["hostapi"]]["name"] != "MME")
-    return (achados[0][0], achados[0][1]["name"]) if achados else (None, sd.query_devices(kind="input")["name"])
+    try:
+        apis = sd.query_hostapis()
+        achados = [(i, d) for i, d in enumerate(sd.query_devices())
+                   if d["max_input_channels"] > 0 and MIC_NOME.lower() in d["name"].lower()]
+        achados.sort(key=lambda x: apis[x[1]["hostapi"]]["name"] != "MME")
+        if achados:
+            return achados[0][0], achados[0][1]["name"]
+        return None, sd.query_devices(kind="input")["name"]
+    except Exception:
+        return None, "sem_microfone"
 
 
 class Alto:
@@ -3537,13 +3547,33 @@ class Coach:
         return (self.termometro.direcao(quem) + " ") if self.termometro else ""
 
     async def vigiar_rec(self, p):
-        """09/12 (Bruno): em 08/12 as 2 melhores partidas não foram gravadas. Na partida, confere o REC do OBS a cada
-        45 s até confirmar; se não estiver gravando, bipa, mostra na janela e a Rita avisa (até 3 vezes)."""
-        if self.rec_ok or not p.eu or time.time() - self.rec_checado < 45:
+        """09/12 + 18/12: na partida, confere a cada 30 s se o OBS está gravando E se não ficou preso na cena 'Seleção'
+        (em 12/12 a partida 5 inteira saiu com tela preta na cena 'Seleção'). Tenta trocar pra 'BrunTosta' e avisa."""
+        if not p.eu or time.time() - self.rec_checado < 30:
             return
         self.rec_checado = time.time()
         import obs_status
         st = await asyncio.to_thread(obs_status.estado)
+        if st and st.get("cena") == "Seleção" and p.gt > 10:
+            trocou = await asyncio.to_thread(obs_status.ir_cena, "BrunTosta")
+            if trocou:
+                print("🎬 OBS estava preso em 'Seleção' com partida aberta → trocado para 'BrunTosta'.", flush=True)
+                evento("cena_corrigida", de="Seleção", para="BrunTosta")
+            else:
+                avisos_c = getattr(self, "cena_avisos", 0)
+                print("⚠️⚠️ CENA OBS: partida rodando mas OBS preso em 'Seleção' (tela preta)!", flush=True)
+                evento("cena_presa_selecao", gt=round(p.gt))
+                try:
+                    import winsound
+                    winsound.MessageBeep(winsound.MB_ICONEXCLAMATION)
+                except Exception:
+                    pass
+                if avisos_c < 3 and await self.falar_rito(
+                        "[AVISO URGENTE: diga AGORA, curto e firme, sem piada] Bruno, o OBS ainda tá preso na cena "
+                        "Seleção com tela preta! Muda pra cena da partida agora.", folga=0.95):
+                    self.cena_avisos = avisos_c + 1
+        if self.rec_ok:
+            return
         if st and st.get("gravando"):
             self.rec_ok = True
             print("🔴 REC do OBS confirmado.", flush=True)
@@ -4474,6 +4504,19 @@ class Coach:
                     self.narrador.contexto(self.voz("gomes") + "Daqui pra frente, até novo aviso, fale com essa energia.")
                 evento("emocao", nivel=self.termometro.inteiro(agora), humor=self.termometro.humor)
         for imp, txt, emo in novos:
+            if re.match(r"VOCÊ (morreu|pegou a kill)", txt) and agora - getattr(self, "ultimo_risco_t", 0) <= 35:
+                try:   # 18/12: call de risco seguida de kill/morte em até 35 s = cena pronta de Short (setup -> payoff)
+                    marca = {"hora": datetime.now().isoformat(timespec="seconds"), "de_s_atras": 28, "ate_s_depois": 6,
+                             "tempo_de_jogo": round(p.gt or 0), "tipo": "conflito_rita",
+                             "o_que": f"{getattr(self, 'ultimo_risco_motivo', 'call de risco')} -> {txt[:70]}",
+                             "como_editar": "Short conflito Bruno x Rita (call antes + desfecho)",
+                             "campeao": (p.eu or {}).get("championName", "")}
+                    CLIPES.parent.mkdir(parents=True, exist_ok=True)
+                    with open(CLIPES, "a", encoding="utf-8") as arq:
+                        arq.write(json.dumps(marca, ensure_ascii=False) + "\n")
+                    self.ultimo_risco_t = 0.0
+                except Exception:
+                    pass
             if txt.startswith("VOCÊ morreu"):   # 18/11: piada ou curiosidade enquanto ele espera renascer (texto de 21/11)
                 asyncio.create_task(self.ao_morrer())
             if self.olho and not self.narrador and re.match(r"VOCÊ (morreu|pegou a kill|deu a assist)", txt):
@@ -4514,11 +4557,25 @@ class Coach:
         if len(mortos) >= 2 and chave not in self.avisados and agora - getattr(self, "ultimo_aviso_mortos", 0) > 180:
             self.avisados.add(chave)
             self.ultimo_aviso_mortos = agora      # 19/11: no máximo 1 vez a cada 3 min (antes: 4x em 2 min)
-            self.fila_lances.append((70, "Temos dois ou mais inimigos mortos. Diga o melhor próximo objetivo usando os dados reais.", agora, 2))
+            self.fila_lances.append((70, "Temos dois ou mais inimigos mortos. Crave uma call curta (máx. 10 palavras) do próximo objetivo usando os dados reais.", agora, 2))
         for nome, t in p.proximo.items():
-            if t - 30 <= p.gt < t - 5 and (nome, t) not in self.avisados:
+            if t - 35 <= p.gt < t - 5 and (nome, t) not in self.avisados:
                 self.avisados.add((nome, t))
-                self.fila_lances.append((65, f"O {nome} nasce em 30 segundos. Dê uma orientação curta de preparação.", agora, 2))
+                self.ultimo_risco_t, self.ultimo_risco_motivo = agora, f"pré-{nome}"
+                self.fila_lances.append((72, f"O {nome} nasce em ~30 segundos. Tome partido AGORA numa frase curta e comprometida (máx. 10 palavras): mande ir, mande desistir pra dar B, ou puxe uma aposta rápida!", agora, 3))
+        # 18/12: gatilhos proativos ANTES do desfecho (criam os cortes estilo "7% de vida" e "entrega de shutdown")
+        vida_atual = p.vida_antes if p.vida_antes is not None else 1.0
+        ouro_bolso = int(((p.dados or {}).get("activePlayer") or {}).get("currentGold", 0) or 0)
+        if (p.eu and not p.eu.get("isDead") and agora > p.base_ate and p.gt > 90):
+            if vida_atual < 0.28 and agora - getattr(self, "ultimo_aviso_vida_baixa", 0) > 120:
+                self.ultimo_aviso_vida_baixa = self.ultimo_risco_t = agora
+                self.ultimo_risco_motivo = f"vida baixa ({int(vida_atual * 100)}%)"
+                self.fila_lances.append((78, f"Ele está fora da base com só {int(vida_atual * 100)}% de vida ({ouro_bolso} de ouro no bolso). Crave AGORA uma call curta e teimosa (máx. 10 palavras): mande dar B na hora ou aposte que ele vai morrer se ficar!", agora, 3))
+            elif ((ouro_bolso >= 2200 or (p.sequencia >= 3 and ouro_bolso >= 1600))
+                  and agora - getattr(self, "ultimo_aviso_bolso_cheio", 0) > 180):
+                self.ultimo_aviso_bolso_cheio = self.ultimo_risco_t = agora
+                self.ultimo_risco_motivo = f"bolso cheio ({ouro_bolso}g, seq {p.sequencia})"
+                self.fila_lances.append((68, f"Ele está no mapa com {ouro_bolso} de ouro no bolso (sequência de {p.sequencia} kills). Numa frase curta (máx. 10 palavras), mande dar B fechar item ou provoque sobre entregar o shutdown!", agora, 2))
 
         # 24/11: lance velho, ou que chegou antes de o Bruno falar de outra coisa, perdeu o contexto
         self.fila_lances = [l for l in self.fila_lances if agora - l[2] < 20 and l[2] > self.ultima_voz_bruno]

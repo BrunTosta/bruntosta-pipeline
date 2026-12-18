@@ -339,18 +339,18 @@ complementando o vídeo, evolução geral da edição (21/11). Mantém enquanto 
 - 14/12: B10b (estilo do canal do Muse: Rita x Bruno, kaizen, edição do longo, Rita personagem, Shorts); conflitos D6–D8.
 
 <!-- PARA_AGENTES: resumo que o estudio.py manda ao Gemini e ao Codex em toda revisão/embalagem (manter curto) -->
-REGRAS DO CANAL BRUNTOSTA (League of Legends, o Bruno joga ADC; comentaristas de IA Rita e Gomes; webcam com reação real):
-- Português do Brasil, gíria real de LoL: kill, double/triple/quadra/penta kill, first blood, outplay, farm. NUNCA "abate",
-  "eliminação", "abatido"; nunca KDA entre parênteses.
+REGRAS DO CANAL BRUNTOSTA (League of Legends, o Bruno joga de Veigar ADC/mid; Rita é a ÚNICA IA de coach; webcam com reação real):
+- Português do Brasil, gíria real de LoL: kill, double/triple/quadra/penta kill, first blood, outplay, farm, dar B. NUNCA "abate",
+  "eliminação", "abatido"; nunca KDA ou placar entre parênteses (nem "(15/1/4)" nem "(17 kills, 11 mortes)").
 - Só fatos reais: nada de kill, multikill, first blood, dano, item, resultado ou fala que não esteja nos FATOS/dados da Riot
-  ou no vídeo. Na dúvida, não afirme.
-- LONGOS (CTR, 13/12): a CAPA mostra o conflito (1 rosto grande + 1 elemento do jogo + até 3 palavras); o TÍTULO completa
-  a história = [IA/personagem] + [ação/conflito] + [risco]. Nunca repetir na capa palavras do título. Proibido título de
-  resultado puro (dano, promoção, virada, "perdi") sem personagem nem tensão, e capa genérica ("DANO ABSURDO", "CARREGANDO").
-  Conflito central: Rita (a IA de coach) x Bruno. Diga "minha IA"/"IA de coach" (estranho não conhece "Rita" sozinha). Shorts no YouTube terminam com #Shorts. Convidar,
-  nunca implorar: no máximo uma pergunta natural para a comunidade ("rapaziada", "galera", "chat").
+  ou no vídeo. Na dúvida, não afirme. Rita é a única IA na embalagem (Gomes não existe mais).
+- LONGOS (CTR, B10/B10b): a CAPA mostra o conflito (1 rosto humano REAL e expressivo do Bruno SEM óculos escuros + 1 elemento da cena
+  + até 3 palavras fiéis ao diálogo; nunca capa só de boneco sem o rosto do Bruno); o TÍTULO completa a história =
+  [minha IA / IA de coach] + [ação/conflito] + [risco], SEM entregar se ganhou ou perdeu ("terminou em vitória", "perdi") e SEM
+  repetir palavras da capa. Descrição abre nas 2 primeiras linhas com a pergunta binária da cena ("Ia na torre ou recuava?"), sem
+  "ativa o sininho" nem "por favor". Shorts no YouTube terminam com #Shorts.
 - Edição leve: nada que esconda a jogada, o HUD ou a webcam. A webcam gravada no jogo fica como está (não pedir para borrar
-  o fundo). As vozes da Rita e do Gomes são identidade do canal (não sugerir tirar).
+  o fundo). A voz da Rita é identidade do canal (não sugerir tirar).
 - Nunca mencionar a empresa onde o Bruno trabalha, a companheira dele nem dívidas.
 - Critique com segundos REAIS do vídeo; se não tiver certeza do tempo, não invente.
 <!-- FIM_PARA_AGENTES -->

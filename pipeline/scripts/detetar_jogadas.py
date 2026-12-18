@@ -188,6 +188,37 @@ def zscore(a, mask):
     return (a - np.median(v)) / (v.std() + 1e-9)
 
 
+def clipes_da_rita(video, duracao):
+    """Lê trabalho/coach_lol/clipes.jsonl (marcados pela Rita em silêncio ou por conflito de risco) para esta gravação."""
+    from datetime import datetime
+    arq = PASTA / "trabalho" / "coach_lol" / "clipes.jsonl"
+    m = re.search(r"(\d{4}-\d{2}-\d{2})[ _](\d{2})-(\d{2})-(\d{2})", Path(video).name)
+    if not arq.exists() or not m:
+        return []
+    t0 = datetime.strptime(f"{m[1]} {m[2]}:{m[3]}:{m[4]}", "%Y-%m-%d %H:%M:%S")
+    achados = []
+    for linha in arq.read_text(encoding="utf-8").splitlines():
+        try:
+            c = json.loads(linha)
+            seg = (datetime.fromisoformat(c["hora"]) - t0).total_seconds()
+        except (ValueError, KeyError):
+            continue
+        if 0 <= seg <= duracao + 15:
+            ini = max(0.0, seg - float(c.get("de_s_atras", 25)))
+            fim = min(duracao, seg + float(c.get("ate_s_depois", 5)))
+            achados.append({"ini": round(ini, 1), "fim": round(fim, 1), "seg": round(seg, 1),
+                            "o_que": c.get("o_que", ""), "tipo": c.get("tipo", "clipe_rita")})
+    return achados
+
+
+def bonus_clipes(clipes, n):
+    bonus = np.zeros(n)
+    for c in clipes:
+        a, b = max(0, int(c["ini"] / PASSO)), min(n, int(c["fim"] / PASSO) + 1)
+        bonus[a:b] = np.maximum(bonus[a:b], 4.5)
+    return bonus
+
+
 def bonus_kda(kda, n):
     """Kills lidos no HUD valem muito mais do que barulho: +3 nos 4 s antes de cada kill, +2 extra por kill em multikill."""
     bonus = np.zeros(n)
@@ -203,22 +234,35 @@ def bonus_kda(kda, n):
     return bonus
 
 
-def encontrar_momentos(excesso, onset, movimento, cenas, em_jogo, morto, duracao, kda=None):
+def encontrar_momentos(excesso, onset, movimento, cenas, em_jogo, morto, duracao, kda=None,
+                       saturacao=None, clipes=None, excesso_voz=None):
     vivo = em_jogo & ~morto
     pont = (1.0 * zscore(excesso, vivo) + 0.5 * zscore(onset, vivo)
             + 0.4 * zscore(movimento, vivo) + 0.3 * cenas)
+    if excesso_voz is not None:
+        # Voz (Bruno/Rita) só soma onde há ação real na tela (evita escolher papo em farm parado)
+        tem_acao = movimento > max(1.2, float(np.percentile(movimento[em_jogo], 30)) if em_jogo.any() else 1.2)
+        pont += np.where(tem_acao | morto, 0.85 * np.clip(zscore(excesso_voz, em_jogo), 0, 4), -0.4)
     pont = uniform_filter1d(pont, size=3)  # suaviza 1,5 s
     pont += bonus_kda(kda, len(pont))
-    # morto: o lance já acabou (o anúncio da morte e a transição para cinzento enganam o áudio/imagem)
-    pont[morto] = np.minimum(pont[morto], 0) - 1
-    # 20 s depois de renascer: a sair da fonte (a voz do Bruno a comentar enganava o detetor)
-    for _, fim in segmentos(morto):
-        b = int(fim / PASSO)
-        pont[b:b + int(20 / PASSO)] = -np.inf
-    # primeiros 90 s de cada partida: saída da fonte, nunca há luta
+    b_clipes = bonus_clipes(clipes or [], len(pont))
+    pont += b_clipes
+    # 18/12: preserva os primeiros 6 s da morte (onde sai a bronca/teimosia da Rita: "morri pra torre não conta!");
+    # só derruba a espera cinza de respawn depois dos 6 s e os 15 s saindo a pé da base (salvo clipe explícito da Rita).
+    for ini_m, fim_m in segmentos(morto):
+        a_espera = int((ini_m + 6.0) / PASSO)
+        b_morte = int(fim_m / PASSO)
+        if a_espera < b_morte:
+            sem_clipe = b_clipes[a_espera:b_morte] == 0
+            pont[a_espera:b_morte] = np.where(sem_clipe, np.minimum(pont[a_espera:b_morte], 0) - 1.5, pont[a_espera:b_morte])
+        b_saida = min(len(pont), b_morte + int(15 / PASSO))
+        sem_clipe_s = b_clipes[b_morte:b_saida] == 0
+        pont[b_morte:b_saida] = np.where(sem_clipe_s, -np.inf, pont[b_morte:b_saida])
+    # primeiros 75 s de cada partida: saída da fonte sem ação (salvo clipe explícito da Rita)
     for ini, _ in segmentos(em_jogo):
         a = int(ini / PASSO)
-        pont[a:a + int(90 / PASSO)] = -np.inf
+        b0 = min(len(pont), a + int(75 / PASSO))
+        pont[a:b0] = np.where(b_clipes[a:b0] == 0, -np.inf, pont[a:b0])
     pont[~em_jogo] = -np.inf
     limiar = np.percentile(pont[em_jogo], 92) if em_jogo.any() else np.inf
     picos = np.where(pont >= limiar)[0]
@@ -238,8 +282,8 @@ def encontrar_momentos(excesso, onset, movimento, cenas, em_jogo, morto, duracao
         pico = (g[0] + int(np.argmax(valores))) * PASSO
         # pontuação: intensidade do pico + quanto tempo a ação se manteve acima do limiar
         score = float(valores.max() + 0.25 * np.clip(valores - limiar, 0, None).sum())
-        # morreu no lance ou até 6 s depois? (bom para "piores jogadas", mau para Shorts de destaque)
-        a, b = int(lance_ini / PASSO), int((lance_fim + 6) / PASSO)
+        # morreu no lance ou até 6 s depois?
+        a, b = int(lance_ini / PASSO), min(len(morto), int((lance_fim + 6) / PASSO))
         morreu = bool(morto[a:b].any())
         kills = mortes = 0
         multikill = None
@@ -249,18 +293,34 @@ def encontrar_momentos(excesso, onset, movimento, cenas, em_jogo, morto, duracao
             morreu = mortes > 0
             multi = [m for m in kda["multikills"] if m["inicio_s"] <= lance_fim + 1 and m["fim_s"] >= lance_ini - 4]
             multikill = max(multi, key=lambda m: m["kills"]) if multi else None
+        ini_corte = round(max(0.0, lance_ini - MARGEM_ANTES), 1)
+        fim_corte = round(min(duracao, lance_fim + MARGEM_DEPOIS), 1)
+        ia, ib = max(0, int(ini_corte / PASSO)), min(len(movimento), int(fim_corte / PASSO) + 1)
+        mov_med = float(movimento[ia:ib].mean()) if ib > ia else 0.0
+        sat_med = float(saturacao[ia:ib].mean()) if (saturacao is not None and ib > ia) else 100.0
+        clipe_ref = next((c for c in (clipes or []) if c["ini"] <= fim_corte and c["fim"] >= ini_corte), None)
+        motivos_nao = []
+        if sat_med < 18.0:
+            motivos_nao.append("janela do jogo escura/preta")
+        if mov_med < 1.2:
+            motivos_nao.append("tela parada sem ação suficiente para Short")
         momentos.append({
             "kills": kills, "mortes": mortes, "multikill": multikill,
             "terminou_em_morte": morreu,
+            "clipe_rita": clipe_ref["o_que"] if clipe_ref else None,
+            "apto_short": not motivos_nao,
+            "motivo_nao_short": "; ".join(motivos_nao) if motivos_nao else None,
             "lance_inicio_s": round(lance_ini, 1),
             "lance_fim_s": round(lance_fim, 1),
             "pico_s": round(pico, 1),
-            "inicio_s": round(max(0.0, lance_ini - MARGEM_ANTES), 1),
-            "fim_s": round(min(duracao, lance_fim + MARGEM_DEPOIS), 1),
+            "inicio_s": ini_corte,
+            "fim_s": fim_corte,
             "pontuacao": round(score, 2),
             "sinais_no_pico": {
                 "volume_acima_normal_db": round(float(excesso[int(pico / PASSO)]), 1),
                 "movimento": round(float(movimento[int(pico / PASSO)]), 1),
+                "movimento_medio": round(mov_med, 2),
+                "saturacao_media": round(sat_med, 1),
             },
         })
     momentos.sort(key=lambda m: -m["pontuacao"])
@@ -352,7 +412,18 @@ def processar(video):
             morto &= em_jogo
             partidas = segmentos(em_jogo)
             print("  partida pelo HUD:", ", ".join(f"{mmss(a)}–{mmss(b)}" for a, b in partidas))
-    momentos = encontrar_momentos(excesso, onset, movimento, cenas, em_jogo, morto, duracao, kda)
+    clipes = clipes_da_rita(video, duracao)
+    if clipes:
+        print(f"  clipes marcados pela Rita: {len(clipes)}")
+    excesso_voz = None
+    voz_wav = pasta / "voz_mic.wav"
+    if not voz_wav.exists():
+        subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(video),
+                        "-map", "0:a:1", "-ac", "1", "-ar", "16000", str(voz_wav)], capture_output=True)
+    if voz_wav.exists() and voz_wav.stat().st_size > 1024:
+        excesso_voz, _ = sinais_audio(voz_wav, n)
+    momentos = encontrar_momentos(excesso, onset, movimento, cenas, em_jogo, morto, duracao, kda,
+                                  saturacao=saturacao, clipes=clipes, excesso_voz=excesso_voz)
     previa(video, momentos, pasta, layout)
     np.savez_compressed(pasta / "sinais.npz", excesso=excesso, onset=onset, movimento=movimento,
                         verde=verde, saturacao=saturacao, cenas=cenas, em_jogo=em_jogo, morto=morto)
@@ -360,16 +431,20 @@ def processar(video):
         "gravacao": str(video), "projeto": projeto, "formato": f"{w}x{h}", "layout": layout["nome"],
         "duracao_s": round(duracao, 1), "partidas": [{"inicio_s": a, "fim_s": b} for a, b in partidas],
         "mortes": [{"inicio_s": a, "fim_s": b} for a, b in segmentos(morto)],
+        "clipes_rita": clipes,
         "margens": {"antes_s": MARGEM_ANTES, "depois_s": MARGEM_DEPOIS}, "momentos": momentos,
     }
     (pasta / "momentos.json").write_text(json.dumps(resultado, ensure_ascii=False, indent=1), encoding="utf-8")
 
-    print(f"  {len(momentos)} momentos. Top 5:")
+    aptos = [m for m in momentos if m.get("apto_short", True)]
+    print(f"  {len(momentos)} momentos ({len(aptos)} aptos para Short). Top 5:")
     for m in momentos[:5]:
         print(f"   #{m['n']}  pico {m['minuto']:>7}  corte {mmss(m['inicio_s'])}–{mmss(m['fim_s'])} "
               f"({m['duracao_s']:.0f} s)  pontuação {m['pontuacao']}"
+              + (f"  [RITA: {m['clipe_rita'][:30]}]" if m.get("clipe_rita") else "")
               + (f"  [{m['multikill']['tipo']}]" if m.get("multikill") else f"  [{m['kills']} kill]" if m.get("kills") else "")
-              + ("  [morreu]" if m["terminou_em_morte"] else ""))
+              + ("  [morreu]" if m["terminou_em_morte"] else "")
+              + ("" if m.get("apto_short", True) else f"  [BLOQUEADO SHORT: {m['motivo_nao_short']}]"))
     return resultado
 
 

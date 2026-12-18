@@ -36,9 +36,14 @@ def emojis(relatorio):
             relatorio["falhou"].append(f"emojis/{nome}.png ({e})")
 
 
+CDRAGON_VEIGAR = "https://raw.communitydragon.org/latest/game/assets/characters/veigar/hud/icons2d"
+
+
 def lol(relatorio):
     pasta = ASSETS / "lol"
+    pasta_hd = pasta / "hd"
     pasta.mkdir(parents=True, exist_ok=True)
+    pasta_hd.mkdir(parents=True, exist_ok=True)
     try:
         versao = json_de(f"{DDRAGON}/api/versions.json")[0]
         dados = json_de(f"{DDRAGON}/cdn/{versao}/data/en_US/champion/Veigar.json")["data"]["Veigar"]
@@ -50,6 +55,13 @@ def lol(relatorio):
         relatorio["ok"].append("lol/veigar.png")
     except Exception as e:
         relatorio["falhou"].append(f"lol/veigar.png ({e})")
+    if dados.get("passive", {}).get("image", {}).get("full"):
+        p_img = dados["passive"]["image"]["full"]
+        try:
+            baixar(f"{DDRAGON}/cdn/{versao}/img/passive/{p_img}", pasta / "veigar_passive.png")
+            relatorio["ok"].append("lol/veigar_passive.png")
+        except Exception as e:
+            relatorio["falhou"].append(f"lol/veigar_passive.png ({e})")
     for letra, skill in zip(ESPECIAIS_VEIGAR, dados["spells"]):
         nome = skill["image"]["full"]
         try:
@@ -57,6 +69,25 @@ def lol(relatorio):
             relatorio["ok"].append(f"lol/veigar_{letra.lower()}.png")
         except Exception as e:
             relatorio["falhou"].append(f"lol/veigar_{letra.lower()}.png ({e})")
+    # CommunityDragon HD (nítido ao ampliar contador de stacks e detalhe de capa no celular)
+    for destino, candidatos in {
+        "veigar_passive_hd.png": ("veigar_passive.png", "veigarpassive.png"),
+        "veigar_q_hd.png": ("veigarbalefulstrike.png", "veigar_q.png"),
+        "veigar_w_hd.png": ("veigardarkmatter.png", "veigar_w.png"),
+        "veigar_e_hd.png": ("veigareventhorizon.png", "veigar_e.png"),
+        "veigar_r_hd.png": ("veigarprimordialburst.png", "veigar_r.png"),
+    }.items():
+        baixou = False
+        for c_nome in candidatos:
+            try:
+                baixar(f"{CDRAGON_VEIGAR}/{c_nome}", pasta_hd / destino)
+                relatorio["ok"].append(f"lol/hd/{destino}")
+                baixou = True
+                break
+            except Exception:
+                continue
+        if not baixou:
+            relatorio["falhou"].append(f"lol/hd/{destino} (CommunityDragon indisponível)")
     relatorio["nota"] = "missing_ping.png NÃO baixado: é arte da Riot. Usar assets/overlays/marca_interrogacao.png."
 
 
