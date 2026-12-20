@@ -184,6 +184,7 @@ CHAMA_DUPLA = re.compile(r"\brit[aoô]\s+g[oóô]m[eé][sz]\b", re.I)
 YT_CHAT = os.environ.get("COACH_LIVE_YOUTUBE", "1") == "1"
 YT_INTERVALO = float(os.environ.get("COACH_LIVE_YOUTUBE_INTERVALO", "40"))   # no máximo 1 resposta a cada 40 s
 YT_INTERVALO_PERGUNTA = 5  # pergunta real: próxima brecha, com freio contra rajadas
+CHAT_ESPERA_MAX = float(os.environ.get("COACH_LIVE_CHAT_ESPERA", "20"))  # 20/12: depois disso o chat fura a fila
 DIRETOR = os.environ.get("COACH_LIVE_DIRETOR", "1") == "1"   # 22/11: fila do chat sem perda (setx ... 0 = antes)
 CONVERSA_LIVRE = os.environ.get("COACH_LIVE_CONVERSA_LIVRE", "1") == "1"   # 22/11: assunto/tamanho livres (0 = antes)
 YT_VELHA = 120               # mensagem com mais de 2 min sem resposta é descartada
