@@ -1,0 +1,5313 @@
+{
+ "_versao": "16.22.1",
+ "_aviso": "etiquetas 'auto' vêm do texto de status do Data Dragon; 'curada' vem do Bruno",
+ "itens": {
+  "1001": {
+   "nome": "Botas",
+   "etiqueta": "VEL. MOV",
+   "status": [
+    "Velocidade de Movimento"
+   ],
+   "origem": "auto"
+  },
+  "1006": {
+   "nome": "Pérola do Rejuvenescimento",
+   "etiqueta": "REGEN VIDA",
+   "status": [
+    "Regeneração de Vida base"
+   ],
+   "origem": "auto"
+  },
+  "1011": {
+   "nome": "Cinto do Gigante",
+   "etiqueta": "VIDA",
+   "status": [
+    "Vida"
+   ],
+   "origem": "auto"
+  },
+  "1018": {
+   "nome": "Capa da Agilidade",
+   "etiqueta": "CRIT",
+   "status": [
+    "Chance de Acerto Crítico"
+   ],
+   "origem": "auto"
+  },
+  "1026": {
+   "nome": "Varinha Explosiva",
+   "etiqueta": "AP",
+   "status": [
+    "Poder de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "1027": {
+   "nome": "Cristal de Safira",
+   "etiqueta": "MANA",
+   "status": [
+    "Mana"
+   ],
+   "origem": "auto"
+  },
+  "1028": {
+   "nome": "Cristal de Rubi",
+   "etiqueta": "VIDA",
+   "status": [
+    "Vida"
+   ],
+   "origem": "auto"
+  },
+  "1029": {
+   "nome": "Couraça de Pano",
+   "etiqueta": "ARMADURA",
+   "status": [
+    "Armadura"
+   ],
+   "origem": "auto"
+  },
+  "1031": {
+   "nome": "Cota de Malha",
+   "etiqueta": "ARMADURA",
+   "status": [
+    "Armadura"
+   ],
+   "origem": "auto"
+  },
+  "1033": {
+   "nome": "Manto Anula-Magia",
+   "etiqueta": "RM",
+   "status": [
+    "Resistência Mágica"
+   ],
+   "origem": "auto"
+  },
+  "1036": {
+   "nome": "Espada Longa",
+   "etiqueta": "AD",
+   "status": [
+    "Dano de Ataque"
+   ],
+   "origem": "auto"
+  },
+  "1037": {
+   "nome": "Picareta",
+   "etiqueta": "AD",
+   "status": [
+    "Dano de Ataque"
+   ],
+   "origem": "auto"
+  },
+  "1038": {
+   "nome": "Espada G. p. C.",
+   "etiqueta": "AD",
+   "status": [
+    "Dano de Ataque"
+   ],
+   "origem": "auto"
+  },
+  "1043": {
+   "nome": "Arco Recurvo",
+   "etiqueta": "VEL. ATQ",
+   "status": [
+    "Velocidade de Ataque"
+   ],
+   "origem": "auto"
+  },
+  "1052": {
+   "nome": "Tomo Amplificador",
+   "etiqueta": "AP",
+   "status": [
+    "Poder de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "1053": {
+   "nome": "Cetro Vampírico",
+   "etiqueta": "AD + ROUBO VIDA",
+   "status": [
+    "Dano de Ataque",
+    "Roubo de Vida"
+   ],
+   "origem": "auto"
+  },
+  "1054": {
+   "nome": "Escudo de Doran",
+   "etiqueta": "VIDA",
+   "status": [
+    "Vida"
+   ],
+   "origem": "auto"
+  },
+  "1055": {
+   "nome": "Lâmina de Doran",
+   "etiqueta": "AD + VIDA",
+   "status": [
+    "Dano de Ataque",
+    "Vida",
+    "Vampirismo Universal"
+   ],
+   "origem": "auto"
+  },
+  "1056": {
+   "nome": "Anel de Doran",
+   "etiqueta": "AP + VIDA",
+   "status": [
+    "Poder de Habilidade",
+    "Vida"
+   ],
+   "origem": "auto"
+  },
+  "1057": {
+   "nome": "Capa Negatron",
+   "etiqueta": "RM",
+   "status": [
+    "Resistência Mágica"
+   ],
+   "origem": "auto"
+  },
+  "1058": {
+   "nome": "Bastão Desnecessariamente Grande",
+   "etiqueta": "AP",
+   "status": [
+    "Poder de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "1082": {
+   "nome": "Lacre Sombrio",
+   "etiqueta": "AP + VIDA",
+   "status": [
+    "Poder de Habilidade",
+    "Vida"
+   ],
+   "origem": "auto"
+  },
+  "1083": {
+   "nome": "Abatedora",
+   "etiqueta": "AD",
+   "status": [
+    "Dano de Ataque"
+   ],
+   "origem": "auto"
+  },
+  "1086": {
+   "nome": "Arco de Doran",
+   "etiqueta": "AD + VEL. ATQ",
+   "status": [
+    "Dano de Ataque",
+    "Velocidade de Ataque",
+    "Vampirismo Universal"
+   ],
+   "origem": "auto"
+  },
+  "1120": {
+   "nome": "Elmo de Doran",
+   "etiqueta": "VIDA + ARMADURA",
+   "status": [
+    "Vida",
+    "Armadura",
+    "Resistência Mágica"
+   ],
+   "origem": "auto"
+  },
+  "123430": {
+   "nome": "Ritual da Ruína",
+   "etiqueta": "AP + CDR",
+   "status": [
+    "Poder de Habilidade",
+    "Aceleração de Habilidade",
+    "Chance de Acerto Crítico",
+    "Velocidade de Movimento"
+   ],
+   "origem": "auto"
+  },
+  "124011": {
+   "nome": "Espada da Alvorada Florescente",
+   "etiqueta": "AP + VIDA",
+   "status": [
+    "Poder de Habilidade",
+    "Vida",
+    "Cura e Resistência do Escudo",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "126697": {
+   "nome": "Húbris",
+   "etiqueta": "AD + LETAL.",
+   "status": [
+    "Dano de Ataque",
+    "Letalidade",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "2019": {
+   "nome": "Sigilo de Aço",
+   "etiqueta": "AD + ARMADURA",
+   "status": [
+    "Dano de Ataque",
+    "Armadura"
+   ],
+   "origem": "auto"
+  },
+  "2020": {
+   "nome": "Brutalizador",
+   "etiqueta": "AD + CDR",
+   "status": [
+    "Dano de Ataque",
+    "Aceleração de Habilidade",
+    "Letalidade"
+   ],
+   "origem": "auto"
+  },
+  "2021": {
+   "nome": "Tunelizador",
+   "etiqueta": "AD + VIDA",
+   "status": [
+    "Dano de Ataque",
+    "Vida"
+   ],
+   "origem": "auto"
+  },
+  "2049": {
+   "nome": "Amuleto do Guardião",
+   "etiqueta": "CURA + AP",
+   "status": [
+    "Cura e Resistência do Escudo",
+    "Poder de Habilidade",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "2050": {
+   "nome": "Proteção do Guardião",
+   "etiqueta": "VIDA + AP",
+   "status": [
+    "Vida",
+    "Poder de Habilidade",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "2051": {
+   "nome": "Berrante do Guardião",
+   "etiqueta": "VIDA",
+   "status": [
+    "Vida"
+   ],
+   "origem": "auto"
+  },
+  "2065": {
+   "nome": "Hino Bélico de Shurelya",
+   "etiqueta": "AP + CDR",
+   "status": [
+    "Poder de Habilidade",
+    "Aceleração de Habilidade",
+    "Velocidade de Movimento",
+    "Regeneração de Mana base"
+   ],
+   "origem": "auto"
+  },
+  "221038": {
+   "nome": "Espada G. p. C.",
+   "etiqueta": "AD",
+   "status": [
+    "Dano de Ataque"
+   ],
+   "origem": "auto"
+  },
+  "222051": {
+   "nome": "Berrante do Guardião",
+   "etiqueta": "VIDA",
+   "status": [
+    "Vida"
+   ],
+   "origem": "auto"
+  },
+  "222065": {
+   "nome": "Hino Bélico de Shurelya",
+   "etiqueta": "AP + CDR",
+   "status": [
+    "Poder de Habilidade",
+    "Aceleração de Habilidade",
+    "Velocidade de Movimento",
+    "Regeneração de Mana base"
+   ],
+   "origem": "auto"
+  },
+  "222502": {
+   "nome": "Desespero Eterno",
+   "etiqueta": "VIDA + ARMADURA",
+   "status": [
+    "Vida",
+    "Armadura",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "222503": {
+   "nome": "Tocha de Chamas Negras",
+   "etiqueta": "AP + MANA",
+   "status": [
+    "Poder de Habilidade",
+    "Mana",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "222504": {
+   "nome": "Rookern Lamúrico",
+   "etiqueta": "VIDA + RM",
+   "status": [
+    "Vida",
+    "Resistência Mágica"
+   ],
+   "origem": "auto"
+  },
+  "222510": {
+   "nome": "Aurora e Crepúsculo",
+   "etiqueta": "VIDA + AP",
+   "status": [
+    "Vida",
+    "Poder de Habilidade",
+    "Aceleração de Habilidade",
+    "Velocidade de Ataque"
+   ],
+   "origem": "auto"
+  },
+  "222512": {
+   "nome": "Dardos de Caça-Demônios",
+   "etiqueta": "VEL. ATQ + CRIT",
+   "status": [
+    "Velocidade de Ataque",
+    "Chance de Acerto Crítico",
+    "Velocidade de Movimento"
+   ],
+   "origem": "auto"
+  },
+  "222517": {
+   "nome": "Fome Eterna",
+   "etiqueta": "AD + VAMPIRISMO",
+   "status": [
+    "Dano de Ataque",
+    "Vampirismo Universal",
+    "Tenacidade"
+   ],
+   "origem": "auto"
+  },
+  "222522": {
+   "nome": "Concretizador",
+   "etiqueta": "AP + MANA",
+   "status": [
+    "Poder de Habilidade",
+    "Mana",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "222523": {
+   "nome": "Hexótica C44",
+   "etiqueta": "AD + CRIT",
+   "status": [
+    "Dano de Ataque",
+    "Chance de Acerto Crítico"
+   ],
+   "origem": "auto"
+  },
+  "222524": {
+   "nome": "Bandocanos",
+   "etiqueta": "VIDA + CDR",
+   "status": [
+    "Vida",
+    "Aceleração de Habilidade",
+    "Armadura",
+    "Resistência Mágica"
+   ],
+   "origem": "auto"
+  },
+  "222525": {
+   "nome": "Couraça Protoplasmática",
+   "etiqueta": "VIDA + CDR",
+   "status": [
+    "Vida",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "222526": {
+   "nome": "Tiara Sussurrante",
+   "etiqueta": "VIDA + CURA",
+   "status": [
+    "Vida",
+    "Cura e Resistência do Escudo",
+    "Regeneração de Mana base",
+    "Mana"
+   ],
+   "origem": "auto"
+  },
+  "223002": {
+   "nome": "Desbravador",
+   "etiqueta": "VIDA + ARMADURA",
+   "status": [
+    "Vida",
+    "Armadura",
+    "Velocidade de Movimento"
+   ],
+   "origem": "auto"
+  },
+  "223003": {
+   "nome": "Cajado do Arcanjo",
+   "etiqueta": "AP + MANA",
+   "status": [
+    "Poder de Habilidade",
+    "Mana",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "223004": {
+   "nome": "Manamune",
+   "etiqueta": "AD + MANA",
+   "status": [
+    "Dano de Ataque",
+    "Mana",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "223005": {
+   "nome": "Ghostcrawlers",
+   "etiqueta": "VEL. MOV",
+   "status": [
+    "Velocidade de Movimento"
+   ],
+   "origem": "auto"
+  },
+  "223006": {
+   "nome": "Grevas do Berserker",
+   "etiqueta": "VEL. ATQ + VEL. MOV",
+   "status": [
+    "Velocidade de Ataque",
+    "Velocidade de Movimento"
+   ],
+   "origem": "auto"
+  },
+  "223008": {
+   "nome": "Grevas Vorazes",
+   "etiqueta": "VEL. MOV + VAMPIRISMO",
+   "status": [
+    "Velocidade de Movimento",
+    "Vampirismo Universal"
+   ],
+   "origem": "auto"
+  },
+  "223009": {
+   "nome": "Botas da Rapidez",
+   "etiqueta": "VEL. MOV",
+   "status": [
+    "Velocidade de Movimento"
+   ],
+   "origem": "auto"
+  },
+  "223020": {
+   "nome": "Sapatos do Feiticeiro",
+   "etiqueta": "PEN. MAG + VEL. MOV",
+   "status": [
+    "Penetração Mágica",
+    "Velocidade de Movimento"
+   ],
+   "origem": "auto"
+  },
+  "223026": {
+   "nome": "Anjo Guardião",
+   "etiqueta": "AD + ARMADURA",
+   "status": [
+    "Dano de Ataque",
+    "Armadura"
+   ],
+   "origem": "auto"
+  },
+  "223031": {
+   "nome": "Gume do Infinito",
+   "etiqueta": "AD + CRIT",
+   "status": [
+    "Dano de Ataque",
+    "Chance de Acerto Crítico",
+    "Dano de Acerto Crítico"
+   ],
+   "origem": "auto"
+  },
+  "223032": {
+   "nome": "Flechatroz de Yun Tal",
+   "etiqueta": "AD + VEL. ATQ",
+   "status": [
+    "Dano de Ataque",
+    "Velocidade de Ataque",
+    "Chance de Acerto Crítico"
+   ],
+   "origem": "auto"
+  },
+  "223033": {
+   "nome": "Lembrete Mortal",
+   "etiqueta": "AD + PEN. ARM",
+   "status": [
+    "Dano de Ataque",
+    "Penetração de Armadura",
+    "Chance de Acerto Crítico"
+   ],
+   "origem": "auto"
+  },
+  "223036": {
+   "nome": "Lembranças do Lorde Dominik",
+   "etiqueta": "AD + PEN. ARM",
+   "status": [
+    "Dano de Ataque",
+    "Penetração de Armadura",
+    "Chance de Acerto Crítico"
+   ],
+   "origem": "auto"
+  },
+  "223039": {
+   "nome": "Acerto de Contas de Atma",
+   "etiqueta": "VIDA + CRIT",
+   "status": [
+    "Vida",
+    "Chance de Acerto Crítico"
+   ],
+   "origem": "auto"
+  },
+  "223046": {
+   "nome": "Dançarina Fantasma",
+   "etiqueta": "VEL. ATQ + VEL. MOV",
+   "status": [
+    "Velocidade de Ataque",
+    "Velocidade de Movimento",
+    "Chance de Acerto Crítico"
+   ],
+   "origem": "auto"
+  },
+  "223047": {
+   "nome": "Botas Galvanizadas de Aço",
+   "etiqueta": "ARMADURA + VEL. MOV",
+   "status": [
+    "Armadura",
+    "Velocidade de Movimento"
+   ],
+   "origem": "auto"
+  },
+  "223050": {
+   "nome": "Convergência de Zeke",
+   "etiqueta": "VIDA + ARMADURA",
+   "status": [
+    "Vida",
+    "Armadura",
+    "Aceleração de Habilidade",
+    "Resistência Mágica"
+   ],
+   "origem": "auto"
+  },
+  "223053": {
+   "nome": "Sinal de Sterak",
+   "etiqueta": "VIDA + TENACIDADE",
+   "status": [
+    "Vida",
+    "Tenacidade"
+   ],
+   "origem": "auto"
+  },
+  "223065": {
+   "nome": "Semblante Espiritual",
+   "etiqueta": "VIDA + RM",
+   "status": [
+    "Vida",
+    "Resistência Mágica",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "223068": {
+   "nome": "Égide de Fogo Solar",
+   "etiqueta": "VIDA + ARMADURA",
+   "status": [
+    "Vida",
+    "Armadura",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "223069": {
+   "nome": "Imolação do Vazio",
+   "etiqueta": "VIDA + ARMADURA",
+   "status": [
+    "Vida",
+    "Armadura",
+    "Resistência Mágica",
+    "Aceleração de Habilidade",
+    "Regeneração de Vida base"
+   ],
+   "origem": "auto"
+  },
+  "223071": {
+   "nome": "Cutelo Negro",
+   "etiqueta": "AD + VIDA",
+   "status": [
+    "Dano de Ataque",
+    "Vida",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "223072": {
+   "nome": "Sedenta por Sangue",
+   "etiqueta": "AD + ROUBO VIDA",
+   "status": [
+    "Dano de Ataque",
+    "Roubo de Vida"
+   ],
+   "origem": "auto"
+  },
+  "223073": {
+   "nome": "Hexoplaca Experimental",
+   "etiqueta": "AD + VEL. ATQ",
+   "status": [
+    "Dano de Ataque",
+    "Velocidade de Ataque",
+    "Vida"
+   ],
+   "origem": "auto"
+  },
+  "223074": {
+   "nome": "Hidra Raivosa",
+   "etiqueta": "AD + CDR",
+   "status": [
+    "Dano de Ataque",
+    "Aceleração de Habilidade",
+    "Roubo de Vida"
+   ],
+   "origem": "auto"
+  },
+  "223075": {
+   "nome": "Armadura de Espinhos",
+   "etiqueta": "VIDA + ARMADURA",
+   "status": [
+    "Vida",
+    "Armadura"
+   ],
+   "origem": "auto"
+  },
+  "223078": {
+   "nome": "Força da Trindade",
+   "etiqueta": "AD + VEL. ATQ",
+   "status": [
+    "Dano de Ataque",
+    "Velocidade de Ataque",
+    "Vida",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "223084": {
+   "nome": "Coração de Aço",
+   "etiqueta": "VIDA",
+   "status": [
+    "Vida"
+   ],
+   "origem": "auto"
+  },
+  "223085": {
+   "nome": "Furacão de Runaan",
+   "etiqueta": "VEL. ATQ + CRIT",
+   "status": [
+    "Velocidade de Ataque",
+    "Chance de Acerto Crítico",
+    "Velocidade de Movimento"
+   ],
+   "origem": "auto"
+  },
+  "223087": {
+   "nome": "Faca de Statikk",
+   "etiqueta": "AD + AP",
+   "status": [
+    "Dano de Ataque",
+    "Poder de Habilidade",
+    "Velocidade de Ataque",
+    "Velocidade de Movimento"
+   ],
+   "origem": "auto"
+  },
+  "223089": {
+   "nome": "Capuz da Morte de Rabadon",
+   "etiqueta": "AP",
+   "status": [
+    "Poder de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "223091": {
+   "nome": "Limite da Razão",
+   "etiqueta": "VEL. ATQ + RM",
+   "status": [
+    "Velocidade de Ataque",
+    "Resistência Mágica",
+    "Tenacidade"
+   ],
+   "origem": "auto"
+  },
+  "223094": {
+   "nome": "Canhão Fumegante",
+   "etiqueta": "VEL. ATQ + CRIT",
+   "status": [
+    "Velocidade de Ataque",
+    "Chance de Acerto Crítico",
+    "Velocidade de Movimento"
+   ],
+   "origem": "auto"
+  },
+  "223095": {
+   "nome": "Chuva de Canivete",
+   "etiqueta": "AD + VEL. ATQ",
+   "status": [
+    "Dano de Ataque",
+    "Velocidade de Ataque",
+    "Chance de Acerto Crítico"
+   ],
+   "origem": "auto"
+  },
+  "223100": {
+   "nome": "Perdição de Lich",
+   "etiqueta": "AP + VEL. MOV",
+   "status": [
+    "Poder de Habilidade",
+    "Velocidade de Movimento",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "223102": {
+   "nome": "Véu da Banshee",
+   "etiqueta": "AP + RM",
+   "status": [
+    "Poder de Habilidade",
+    "Resistência Mágica"
+   ],
+   "origem": "auto"
+  },
+  "223107": {
+   "nome": "Redenção",
+   "etiqueta": "AP + CDR",
+   "status": [
+    "Poder de Habilidade",
+    "Aceleração de Habilidade",
+    "Regeneração de Mana base",
+    "Cura e Resistência do Escudo"
+   ],
+   "origem": "auto"
+  },
+  "223109": {
+   "nome": "Juramento do Cavaleiro",
+   "etiqueta": "VIDA + ARMADURA",
+   "status": [
+    "Vida",
+    "Armadura",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "223110": {
+   "nome": "Coração Congelado",
+   "etiqueta": "ARMADURA + MANA",
+   "status": [
+    "Armadura",
+    "Mana",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "223111": {
+   "nome": "Passos de Mercúrio",
+   "etiqueta": "RM + VEL. MOV",
+   "status": [
+    "Resistência Mágica",
+    "Velocidade de Movimento",
+    "Tenacidade"
+   ],
+   "origem": "auto"
+  },
+  "223112": {
+   "nome": "Orbe do Guardião",
+   "etiqueta": "AP + CDR",
+   "status": [
+    "Poder de Habilidade",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "223115": {
+   "nome": "Dente de Na'Shor",
+   "etiqueta": "AP + VEL. ATQ",
+   "status": [
+    "Poder de Habilidade",
+    "Velocidade de Ataque",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "223116": {
+   "nome": "Cetro de Cristal de Rylai",
+   "etiqueta": "AP + VIDA",
+   "status": [
+    "Poder de Habilidade",
+    "Vida"
+   ],
+   "origem": "auto"
+  },
+  "223118": {
+   "nome": "Malevolência",
+   "etiqueta": "AP + MANA",
+   "status": [
+    "Poder de Habilidade",
+    "Mana",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "223119": {
+   "nome": "Aproximação Invernal",
+   "etiqueta": "VIDA + MANA",
+   "status": [
+    "Vida",
+    "Mana",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "223124": {
+   "nome": "Lâmina da Fúria de Guinsoo",
+   "etiqueta": "AD + AP",
+   "status": [
+    "Dano de Ataque",
+    "Poder de Habilidade",
+    "Velocidade de Ataque"
+   ],
+   "origem": "auto"
+  },
+  "223135": {
+   "nome": "Cajado do Vazio",
+   "etiqueta": "AP + PEN. MAG",
+   "status": [
+    "Poder de Habilidade",
+    "Penetração Mágica"
+   ],
+   "origem": "auto"
+  },
+  "223137": {
+   "nome": "Criptoflora",
+   "etiqueta": "AP + PEN. MAG",
+   "status": [
+    "Poder de Habilidade",
+    "Penetração Mágica",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "223139": {
+   "nome": "Cimitarra Mercurial",
+   "etiqueta": "AD + RM",
+   "status": [
+    "Dano de Ataque",
+    "Resistência Mágica",
+    "Roubo de Vida"
+   ],
+   "origem": "auto"
+  },
+  "223142": {
+   "nome": "Lâmina Fantasma de Youmuu",
+   "etiqueta": "AD + LETAL.",
+   "status": [
+    "Dano de Ataque",
+    "Letalidade",
+    "Velocidade de Movimento"
+   ],
+   "origem": "auto"
+  },
+  "223143": {
+   "nome": "Presságio de Randuin",
+   "etiqueta": "VIDA + ARMADURA",
+   "status": [
+    "Vida",
+    "Armadura"
+   ],
+   "origem": "auto"
+  },
+  "223146": {
+   "nome": "Pistola Laminar Hextec",
+   "etiqueta": "AP + AD",
+   "status": [
+    "Poder de Habilidade",
+    "Dano de Ataque",
+    "Vampirismo Universal"
+   ],
+   "origem": "auto"
+  },
+  "223152": {
+   "nome": "Explocinturão Hextec",
+   "etiqueta": "AP + VIDA",
+   "status": [
+    "Poder de Habilidade",
+    "Vida",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "223153": {
+   "nome": "Espada do Rei Destruído",
+   "etiqueta": "AD + VEL. ATQ",
+   "status": [
+    "Dano de Ataque",
+    "Velocidade de Ataque",
+    "Roubo de Vida"
+   ],
+   "origem": "auto"
+  },
+  "223156": {
+   "nome": "Mandíbula de Malmortius",
+   "etiqueta": "AD + CDR",
+   "status": [
+    "Dano de Ataque",
+    "Aceleração de Habilidade",
+    "Resistência Mágica"
+   ],
+   "origem": "auto"
+  },
+  "223157": {
+   "nome": "Ampulheta de Zhonya",
+   "etiqueta": "AP + ARMADURA",
+   "status": [
+    "Poder de Habilidade",
+    "Armadura"
+   ],
+   "origem": "auto"
+  },
+  "223158": {
+   "nome": "Botas Ionianas da Lucidez",
+   "etiqueta": "CDR + VEL. MOV",
+   "status": [
+    "Aceleração de Habilidade",
+    "Velocidade de Movimento"
+   ],
+   "origem": "auto"
+  },
+  "223161": {
+   "nome": "Lança de Shojin",
+   "etiqueta": "AD + VIDA",
+   "status": [
+    "Dano de Ataque",
+    "Vida"
+   ],
+   "origem": "auto"
+  },
+  "223165": {
+   "nome": "Morellonomicon",
+   "etiqueta": "AP + VIDA",
+   "status": [
+    "Poder de Habilidade",
+    "Vida",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "223172": {
+   "nome": "Zéfiro",
+   "etiqueta": "VEL. ATQ + VEL. MOV",
+   "status": [
+    "Velocidade de Ataque",
+    "Velocidade de Movimento",
+    "Aceleração de Habilidade",
+    "Tenacidade"
+   ],
+   "origem": "auto"
+  },
+  "223177": {
+   "nome": "Lâmina do Guardião",
+   "etiqueta": "AD + VIDA",
+   "status": [
+    "Dano de Ataque",
+    "Vida",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "223181": {
+   "nome": "Quebracascos",
+   "etiqueta": "AD + VIDA",
+   "status": [
+    "Dano de Ataque",
+    "Vida",
+    "Velocidade de Movimento"
+   ],
+   "origem": "auto"
+  },
+  "223184": {
+   "nome": "Martelo do Guardião",
+   "etiqueta": "AD + VEL. ATQ",
+   "status": [
+    "Dano de Ataque",
+    "Velocidade de Ataque",
+    "Roubo de Vida"
+   ],
+   "origem": "auto"
+  },
+  "223185": {
+   "nome": "Punhal do Guardião",
+   "etiqueta": "AD + LETAL.",
+   "status": [
+    "Dano de Ataque",
+    "Letalidade",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "223190": {
+   "nome": "Medalhão dos Solari de Ferro",
+   "etiqueta": "VIDA + ARMADURA",
+   "status": [
+    "Vida",
+    "Armadura",
+    "Resistência Mágica",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "223222": {
+   "nome": "Bênção de Mikael",
+   "etiqueta": "VIDA + REGEN MANA",
+   "status": [
+    "Vida",
+    "Regeneração de Mana base",
+    "Cura e Resistência do Escudo"
+   ],
+   "origem": "auto"
+  },
+  "223302": {
+   "nome": "Terminus",
+   "etiqueta": "AD + VEL. ATQ",
+   "status": [
+    "Dano de Ataque",
+    "Velocidade de Ataque"
+   ],
+   "origem": "auto"
+  },
+  "223504": {
+   "nome": "Turíbulo Ardente",
+   "etiqueta": "AP + CURA",
+   "status": [
+    "Poder de Habilidade",
+    "Cura e Resistência do Escudo",
+    "Regeneração de Mana base",
+    "Velocidade de Movimento"
+   ],
+   "origem": "auto"
+  },
+  "223508": {
+   "nome": "Colhedor de Essência",
+   "etiqueta": "AD + CDR",
+   "status": [
+    "Dano de Ataque",
+    "Aceleração de Habilidade",
+    "Chance de Acerto Crítico"
+   ],
+   "origem": "auto"
+  },
+  "223742": {
+   "nome": "Couraça do Defunto",
+   "etiqueta": "VIDA + ARMADURA",
+   "status": [
+    "Vida",
+    "Armadura",
+    "Velocidade de Movimento"
+   ],
+   "origem": "auto"
+  },
+  "223748": {
+   "nome": "Hidra Titânica",
+   "etiqueta": "AD + VIDA",
+   "status": [
+    "Dano de Ataque",
+    "Vida"
+   ],
+   "origem": "auto"
+  },
+  "223814": {
+   "nome": "Limiar da Noite",
+   "etiqueta": "AD + LETAL.",
+   "status": [
+    "Dano de Ataque",
+    "Letalidade",
+    "Vida"
+   ],
+   "origem": "auto"
+  },
+  "224004": {
+   "nome": "Alfanje Espectral",
+   "etiqueta": "AD + LETAL.",
+   "status": [
+    "Dano de Ataque",
+    "Letalidade"
+   ],
+   "origem": "auto"
+  },
+  "224005": {
+   "nome": "Mandato Imperial",
+   "etiqueta": "AP + CDR",
+   "status": [
+    "Poder de Habilidade",
+    "Aceleração de Habilidade",
+    "Regeneração de Mana base"
+   ],
+   "origem": "auto"
+  },
+  "224401": {
+   "nome": "Força da Natureza",
+   "etiqueta": "VIDA + RM",
+   "status": [
+    "Vida",
+    "Resistência Mágica",
+    "Velocidade de Movimento"
+   ],
+   "origem": "auto"
+  },
+  "224403": {
+   "nome": "Espátula Dourada",
+   "etiqueta": "AD + AP",
+   "status": [
+    "Dano de Ataque",
+    "Poder de Habilidade",
+    "Velocidade de Ataque",
+    "Chance de Acerto Crítico",
+    "Vida",
+    "Armadura",
+    "Resistência Mágica",
+    "Mana",
+    "Aceleração de Habilidade",
+    "Velocidade de Movimento",
+    "Vampirismo Universal",
+    "Regeneração de Vida base",
+    "Regeneração de Mana base"
+   ],
+   "origem": "auto"
+  },
+  "224628": {
+   "nome": "Foco do Horizonte",
+   "etiqueta": "AP + CDR",
+   "status": [
+    "Poder de Habilidade",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "224629": {
+   "nome": "Ímpeto Cósmico",
+   "etiqueta": "AP + VIDA",
+   "status": [
+    "Poder de Habilidade",
+    "Vida",
+    "Aceleração de Habilidade",
+    "Velocidade de Movimento"
+   ],
+   "origem": "auto"
+  },
+  "224633": {
+   "nome": "Criafendas",
+   "etiqueta": "AP + VIDA",
+   "status": [
+    "Poder de Habilidade",
+    "Vida",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "224645": {
+   "nome": "Chama Sombria",
+   "etiqueta": "AP + PEN. MAG",
+   "status": [
+    "Poder de Habilidade",
+    "Penetração Mágica"
+   ],
+   "origem": "auto"
+  },
+  "224646": {
+   "nome": "Ápice da Tempestade",
+   "etiqueta": "AP + PEN. MAG",
+   "status": [
+    "Poder de Habilidade",
+    "Penetração Mágica",
+    "Velocidade de Movimento"
+   ],
+   "origem": "auto"
+  },
+  "226333": {
+   "nome": "Dança da Morte",
+   "etiqueta": "AD + CDR",
+   "status": [
+    "Dano de Ataque",
+    "Aceleração de Habilidade",
+    "Armadura"
+   ],
+   "origem": "auto"
+  },
+  "226609": {
+   "nome": "Serrespada Quimiopunk",
+   "etiqueta": "AD + VIDA",
+   "status": [
+    "Dano de Ataque",
+    "Vida",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "226610": {
+   "nome": "Céu Dividido",
+   "etiqueta": "AD + VIDA",
+   "status": [
+    "Dano de Ataque",
+    "Vida",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "226616": {
+   "nome": "Cajado Aquafluxo",
+   "etiqueta": "AP + CURA",
+   "status": [
+    "Poder de Habilidade",
+    "Cura e Resistência do Escudo",
+    "Regeneração de Mana base",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "226617": {
+   "nome": "Regenerador de Pedra Lunar",
+   "etiqueta": "AP + VIDA",
+   "status": [
+    "Poder de Habilidade",
+    "Vida",
+    "Aceleração de Habilidade",
+    "Regeneração de Mana base"
+   ],
+   "origem": "auto"
+  },
+  "226620": {
+   "nome": "Ecos de Helia",
+   "etiqueta": "AP + VIDA",
+   "status": [
+    "Poder de Habilidade",
+    "Vida",
+    "Aceleração de Habilidade",
+    "Regeneração de Mana base"
+   ],
+   "origem": "auto"
+  },
+  "226621": {
+   "nome": "Auronúcleo",
+   "etiqueta": "AP + CURA",
+   "status": [
+    "Poder de Habilidade",
+    "Cura e Resistência do Escudo",
+    "Regeneração de Mana base"
+   ],
+   "origem": "auto"
+  },
+  "226630": {
+   "nome": "Hemodrenário",
+   "etiqueta": "AD + VIDA",
+   "status": [
+    "Dano de Ataque",
+    "Vida",
+    "Aceleração de Habilidade",
+    "Vampirismo Universal"
+   ],
+   "origem": "auto"
+  },
+  "226631": {
+   "nome": "Quebrapassos",
+   "etiqueta": "AD + VEL. ATQ",
+   "status": [
+    "Dano de Ataque",
+    "Velocidade de Ataque",
+    "Vida"
+   ],
+   "origem": "auto"
+  },
+  "226653": {
+   "nome": "Angústia de Liandry",
+   "etiqueta": "AP + VIDA",
+   "status": [
+    "Poder de Habilidade",
+    "Vida"
+   ],
+   "origem": "auto"
+  },
+  "226655": {
+   "nome": "Eco de Luden",
+   "etiqueta": "AP + MANA",
+   "status": [
+    "Poder de Habilidade",
+    "Mana",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "226657": {
+   "nome": "Bastão das Eras",
+   "etiqueta": "AP + VIDA",
+   "status": [
+    "Poder de Habilidade",
+    "Vida",
+    "Mana"
+   ],
+   "origem": "auto"
+  },
+  "226662": {
+   "nome": "Manopla dos Glacinatas",
+   "etiqueta": "VIDA + ARMADURA",
+   "status": [
+    "Vida",
+    "Armadura",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "226664": {
+   "nome": "Resplendor Vazio",
+   "etiqueta": "VIDA + RM",
+   "status": [
+    "Vida",
+    "Resistência Mágica",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "226665": {
+   "nome": "Jak'Sho, o Inconstante",
+   "etiqueta": "VIDA + ARMADURA",
+   "status": [
+    "Vida",
+    "Armadura",
+    "Resistência Mágica"
+   ],
+   "origem": "auto"
+  },
+  "226668": {
+   "nome": "Ultra-Hidra",
+   "etiqueta": "AD + CDR",
+   "status": [
+    "Dano de Ataque",
+    "Aceleração de Habilidade",
+    "Letalidade",
+    "Vida",
+    "Vampirismo Universal"
+   ],
+   "origem": "auto"
+  },
+  "226672": {
+   "nome": "Mata-Cráquens",
+   "etiqueta": "AD + VEL. ATQ",
+   "status": [
+    "Dano de Ataque",
+    "Velocidade de Ataque",
+    "Velocidade de Movimento"
+   ],
+   "origem": "auto"
+  },
+  "226673": {
+   "nome": "Arco-escudo Imortal",
+   "etiqueta": "AD + CRIT",
+   "status": [
+    "Dano de Ataque",
+    "Chance de Acerto Crítico"
+   ],
+   "origem": "auto"
+  },
+  "226675": {
+   "nome": "Adagas Oscilantes Navori",
+   "etiqueta": "VEL. ATQ + CRIT",
+   "status": [
+    "Velocidade de Ataque",
+    "Chance de Acerto Crítico",
+    "Velocidade de Movimento"
+   ],
+   "origem": "auto"
+  },
+  "226676": {
+   "nome": "A Coletora",
+   "etiqueta": "AD + LETAL.",
+   "status": [
+    "Dano de Ataque",
+    "Letalidade",
+    "Chance de Acerto Crítico"
+   ],
+   "origem": "auto"
+  },
+  "226692": {
+   "nome": "Eclipse",
+   "etiqueta": "AD + CDR",
+   "status": [
+    "Dano de Ataque",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "226693": {
+   "nome": "Garra do Espreitador",
+   "etiqueta": "AD + LETAL.",
+   "status": [
+    "Dano de Ataque",
+    "Letalidade",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "226694": {
+   "nome": "Rancor de Serylda",
+   "etiqueta": "AD + PEN. ARM",
+   "status": [
+    "Dano de Ataque",
+    "Penetração de Armadura",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "226695": {
+   "nome": "Presa da Serpente",
+   "etiqueta": "AD + LETAL.",
+   "status": [
+    "Dano de Ataque",
+    "Letalidade"
+   ],
+   "origem": "auto"
+  },
+  "226696": {
+   "nome": "Arco do Axioma",
+   "etiqueta": "AD + LETAL.",
+   "status": [
+    "Dano de Ataque",
+    "Letalidade",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "226697": {
+   "nome": "Húbris",
+   "etiqueta": "AD + LETAL.",
+   "status": [
+    "Dano de Ataque",
+    "Letalidade",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "226698": {
+   "nome": "Hidra Profana",
+   "etiqueta": "AD + LETAL.",
+   "status": [
+    "Dano de Ataque",
+    "Letalidade",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "226699": {
+   "nome": "Cicloespada Voltaica",
+   "etiqueta": "AD + LETAL.",
+   "status": [
+    "Dano de Ataque",
+    "Letalidade",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "226701": {
+   "nome": "Oportunidade",
+   "etiqueta": "AD + LETAL.",
+   "status": [
+    "Dano de Ataque",
+    "Letalidade"
+   ],
+   "origem": "auto"
+  },
+  "228001": {
+   "nome": "Correntes de Anathema",
+   "etiqueta": "VIDA + CDR",
+   "status": [
+    "Vida",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "228002": {
+   "nome": "Chapéu Mágico de Wooglet",
+   "etiqueta": "AP + ARMADURA",
+   "status": [
+    "Poder de Habilidade",
+    "Armadura",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "228020": {
+   "nome": "Máscara Abissal",
+   "etiqueta": "VIDA + RM",
+   "status": [
+    "Vida",
+    "Resistência Mágica",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "2420": {
+   "nome": "Armaguarda da Caçadora",
+   "etiqueta": "AP + ARMADURA",
+   "status": [
+    "Poder de Habilidade",
+    "Armadura"
+   ],
+   "origem": "auto"
+  },
+  "2421": {
+   "nome": "Armaguarda Despedaçada",
+   "etiqueta": "AP + ARMADURA",
+   "status": [
+    "Poder de Habilidade",
+    "Armadura"
+   ],
+   "origem": "auto"
+  },
+  "2501": {
+   "nome": "Armadura Sangrenta do Suserano",
+   "etiqueta": "AD + VIDA",
+   "status": [
+    "Dano de Ataque",
+    "Vida"
+   ],
+   "origem": "auto"
+  },
+  "2502": {
+   "nome": "Desespero Eterno",
+   "etiqueta": "VIDA + ARMADURA",
+   "status": [
+    "Vida",
+    "Armadura",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "2503": {
+   "nome": "Tocha de Chamas Negras",
+   "etiqueta": "AP + MANA",
+   "status": [
+    "Poder de Habilidade",
+    "Mana",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "2504": {
+   "nome": "Rookern Lamúrico",
+   "etiqueta": "VIDA + RM",
+   "status": [
+    "Vida",
+    "Resistência Mágica",
+    "Regeneração de Vida base"
+   ],
+   "origem": "auto"
+  },
+  "2508": {
+   "nome": "Cinzas do Destino",
+   "etiqueta": "AP",
+   "status": [
+    "Poder de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "2510": {
+   "nome": "Aurora e Crepúsculo",
+   "etiqueta": "VIDA + AP",
+   "status": [
+    "Vida",
+    "Poder de Habilidade",
+    "Aceleração de Habilidade",
+    "Velocidade de Ataque"
+   ],
+   "origem": "auto"
+  },
+  "2512": {
+   "nome": "Dardos de Caça-Demônios",
+   "etiqueta": "VEL. ATQ + CRIT",
+   "status": [
+    "Velocidade de Ataque",
+    "Chance de Acerto Crítico",
+    "Velocidade de Movimento"
+   ],
+   "origem": "auto"
+  },
+  "2517": {
+   "nome": "Fome Eterna",
+   "etiqueta": "AD + VAMPIRISMO",
+   "status": [
+    "Dano de Ataque",
+    "Vampirismo Universal",
+    "Tenacidade"
+   ],
+   "origem": "auto"
+  },
+  "2520": {
+   "nome": "Quebra-Bastião",
+   "etiqueta": "AD + LETAL.",
+   "status": [
+    "Dano de Ataque",
+    "Letalidade",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "2522": {
+   "nome": "Concretizador",
+   "etiqueta": "AP + MANA",
+   "status": [
+    "Poder de Habilidade",
+    "Mana",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "2523": {
+   "nome": "Hexótica C44",
+   "etiqueta": "AD + CRIT",
+   "status": [
+    "Dano de Ataque",
+    "Chance de Acerto Crítico"
+   ],
+   "origem": "auto"
+  },
+  "2524": {
+   "nome": "Bandocanos",
+   "etiqueta": "VIDA + CDR",
+   "status": [
+    "Vida",
+    "Aceleração de Habilidade",
+    "Armadura",
+    "Resistência Mágica"
+   ],
+   "origem": "auto"
+  },
+  "2525": {
+   "nome": "Couraça Protoplasmática",
+   "etiqueta": "VIDA + CDR",
+   "status": [
+    "Vida",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "2526": {
+   "nome": "Tiara Sussurrante",
+   "etiqueta": "VIDA + CURA",
+   "status": [
+    "Vida",
+    "Cura e Resistência do Escudo",
+    "Regeneração de Mana base",
+    "Mana"
+   ],
+   "origem": "auto"
+  },
+  "3003": {
+   "nome": "Cajado do Arcanjo",
+   "etiqueta": "AP + MANA",
+   "status": [
+    "Poder de Habilidade",
+    "Mana",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "3004": {
+   "nome": "Manamune",
+   "etiqueta": "AD + MANA",
+   "status": [
+    "Dano de Ataque",
+    "Mana",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "3005": {
+   "nome": "Ghostcrawlers",
+   "etiqueta": "VEL. MOV",
+   "status": [
+    "Velocidade de Movimento"
+   ],
+   "origem": "auto"
+  },
+  "3006": {
+   "nome": "Grevas do Berserker",
+   "etiqueta": "VEL. ATQ + VEL. MOV",
+   "status": [
+    "Velocidade de Ataque",
+    "Velocidade de Movimento"
+   ],
+   "origem": "auto"
+  },
+  "3008": {
+   "nome": "Grevas Vorazes",
+   "etiqueta": "VEL. MOV + VAMPIRISMO",
+   "status": [
+    "Velocidade de Movimento",
+    "Vampirismo Universal"
+   ],
+   "origem": "auto"
+  },
+  "3009": {
+   "nome": "Botas da Rapidez",
+   "etiqueta": "VEL. MOV",
+   "status": [
+    "Velocidade de Movimento"
+   ],
+   "origem": "auto"
+  },
+  "3020": {
+   "nome": "Sapatos do Feiticeiro",
+   "etiqueta": "PEN. MAG + VEL. MOV",
+   "status": [
+    "Penetração Mágica",
+    "Velocidade de Movimento"
+   ],
+   "origem": "auto"
+  },
+  "3024": {
+   "nome": "Broquel Glacial",
+   "etiqueta": "ARMADURA + MANA",
+   "status": [
+    "Armadura",
+    "Mana",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "3026": {
+   "nome": "Anjo Guardião",
+   "etiqueta": "AD + ARMADURA",
+   "status": [
+    "Dano de Ataque",
+    "Armadura"
+   ],
+   "origem": "auto"
+  },
+  "3031": {
+   "nome": "Gume do Infinito",
+   "etiqueta": "AD + CRIT",
+   "status": [
+    "Dano de Ataque",
+    "Chance de Acerto Crítico",
+    "Dano de Acerto Crítico"
+   ],
+   "origem": "auto"
+  },
+  "3032": {
+   "nome": "Flechatroz de Yun Tal",
+   "etiqueta": "AD + VEL. ATQ",
+   "status": [
+    "Dano de Ataque",
+    "Velocidade de Ataque",
+    "Chance de Acerto Crítico"
+   ],
+   "origem": "auto"
+  },
+  "3033": {
+   "nome": "Lembrete Mortal",
+   "etiqueta": "AD + PEN. ARM",
+   "status": [
+    "Dano de Ataque",
+    "Penetração de Armadura",
+    "Chance de Acerto Crítico"
+   ],
+   "origem": "auto"
+  },
+  "3035": {
+   "nome": "Último Sussurro",
+   "etiqueta": "AD + PEN. ARM",
+   "status": [
+    "Dano de Ataque",
+    "Penetração de Armadura"
+   ],
+   "origem": "auto"
+  },
+  "3036": {
+   "nome": "Lembranças do Lorde Dominik",
+   "etiqueta": "AD + PEN. ARM",
+   "status": [
+    "Dano de Ataque",
+    "Penetração de Armadura",
+    "Chance de Acerto Crítico"
+   ],
+   "origem": "auto"
+  },
+  "3039": {
+   "nome": "Acerto de Contas de Atma",
+   "etiqueta": "VIDA + CRIT",
+   "status": [
+    "Vida",
+    "Chance de Acerto Crítico",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "3041": {
+   "nome": "Ladrão de Almas de Mejai",
+   "etiqueta": "AP + VIDA",
+   "status": [
+    "Poder de Habilidade",
+    "Vida"
+   ],
+   "origem": "auto"
+  },
+  "3044": {
+   "nome": "Fago",
+   "etiqueta": "AD + VIDA",
+   "status": [
+    "Dano de Ataque",
+    "Vida"
+   ],
+   "origem": "auto"
+  },
+  "3046": {
+   "nome": "Dançarina Fantasma",
+   "etiqueta": "VEL. ATQ + CRIT",
+   "status": [
+    "Velocidade de Ataque",
+    "Chance de Acerto Crítico",
+    "Velocidade de Movimento"
+   ],
+   "origem": "auto"
+  },
+  "3047": {
+   "nome": "Botas Galvanizadas de Aço",
+   "etiqueta": "ARMADURA + VEL. MOV",
+   "status": [
+    "Armadura",
+    "Velocidade de Movimento"
+   ],
+   "origem": "auto"
+  },
+  "3050": {
+   "nome": "Convergência de Zeke",
+   "etiqueta": "VIDA + ARMADURA",
+   "status": [
+    "Vida",
+    "Armadura",
+    "Resistência Mágica",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "3051": {
+   "nome": "Machado Termestre",
+   "etiqueta": "AD + VEL. ATQ",
+   "status": [
+    "Dano de Ataque",
+    "Velocidade de Ataque"
+   ],
+   "origem": "auto"
+  },
+  "3053": {
+   "nome": "Sinal de Sterak",
+   "etiqueta": "VIDA + TENACIDADE",
+   "status": [
+    "Vida",
+    "Tenacidade"
+   ],
+   "origem": "auto"
+  },
+  "3057": {
+   "nome": "Fulgor",
+   "etiqueta": "CDR",
+   "status": [
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "3065": {
+   "nome": "Semblante Espiritual",
+   "etiqueta": "VIDA + RM",
+   "status": [
+    "Vida",
+    "Resistência Mágica",
+    "Aceleração de Habilidade",
+    "Regeneração de Vida base"
+   ],
+   "origem": "auto"
+  },
+  "3066": {
+   "nome": "Couraça Lunar Alada",
+   "etiqueta": "VIDA + VEL. MOV",
+   "status": [
+    "Vida",
+    "Velocidade de Movimento"
+   ],
+   "origem": "auto"
+  },
+  "3067": {
+   "nome": "Gema Ardente",
+   "etiqueta": "VIDA + CDR",
+   "status": [
+    "Vida",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "3068": {
+   "nome": "Égide de Fogo Solar",
+   "etiqueta": "VIDA + ARMADURA",
+   "status": [
+    "Vida",
+    "Armadura",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "3070": {
+   "nome": "Lágrima da Deusa",
+   "etiqueta": "MANA",
+   "status": [
+    "Mana"
+   ],
+   "origem": "auto"
+  },
+  "3071": {
+   "nome": "Cutelo Negro",
+   "etiqueta": "AD + VIDA",
+   "status": [
+    "Dano de Ataque",
+    "Vida",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "3072": {
+   "nome": "Sedenta por Sangue",
+   "etiqueta": "AD + ROUBO VIDA",
+   "status": [
+    "Dano de Ataque",
+    "Roubo de Vida"
+   ],
+   "origem": "auto"
+  },
+  "3073": {
+   "nome": "Hexoplaca Experimental",
+   "etiqueta": "AD + VEL. ATQ",
+   "status": [
+    "Dano de Ataque",
+    "Velocidade de Ataque",
+    "Vida"
+   ],
+   "origem": "auto"
+  },
+  "3074": {
+   "nome": "Hidra Raivosa",
+   "etiqueta": "AD + CDR",
+   "status": [
+    "Dano de Ataque",
+    "Aceleração de Habilidade",
+    "Roubo de Vida"
+   ],
+   "origem": "auto"
+  },
+  "3075": {
+   "nome": "Armadura de Espinhos",
+   "etiqueta": "VIDA + ARMADURA",
+   "status": [
+    "Vida",
+    "Armadura"
+   ],
+   "origem": "auto"
+  },
+  "3076": {
+   "nome": "Colete Espinhoso",
+   "etiqueta": "ARMADURA",
+   "status": [
+    "Armadura"
+   ],
+   "origem": "auto"
+  },
+  "3077": {
+   "nome": "Tiamat",
+   "etiqueta": "AD",
+   "status": [
+    "Dano de Ataque"
+   ],
+   "origem": "auto"
+  },
+  "3078": {
+   "nome": "Força da Trindade",
+   "etiqueta": "AD + VEL. ATQ",
+   "status": [
+    "Dano de Ataque",
+    "Velocidade de Ataque",
+    "Vida",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "3082": {
+   "nome": "Carapaça do Vigia",
+   "etiqueta": "ARMADURA",
+   "status": [
+    "Armadura"
+   ],
+   "origem": "auto"
+  },
+  "3083": {
+   "nome": "Armadura de Warmog",
+   "etiqueta": "VIDA + REGEN VIDA",
+   "status": [
+    "Vida",
+    "Regeneração de Vida base"
+   ],
+   "origem": "auto"
+  },
+  "3084": {
+   "nome": "Coração de Aço",
+   "etiqueta": "VIDA + REGEN VIDA",
+   "status": [
+    "Vida",
+    "Regeneração de Vida base"
+   ],
+   "origem": "auto"
+  },
+  "3085": {
+   "nome": "Furacão de Runaan",
+   "etiqueta": "VEL. ATQ + CRIT",
+   "status": [
+    "Velocidade de Ataque",
+    "Chance de Acerto Crítico",
+    "Velocidade de Movimento"
+   ],
+   "origem": "auto"
+  },
+  "3086": {
+   "nome": "Zelo",
+   "etiqueta": "VEL. ATQ + CRIT",
+   "status": [
+    "Velocidade de Ataque",
+    "Chance de Acerto Crítico",
+    "Velocidade de Movimento"
+   ],
+   "origem": "auto"
+  },
+  "3087": {
+   "nome": "Faca de Statikk",
+   "etiqueta": "AD + AP",
+   "status": [
+    "Dano de Ataque",
+    "Poder de Habilidade",
+    "Velocidade de Ataque",
+    "Velocidade de Movimento"
+   ],
+   "origem": "auto"
+  },
+  "3089": {
+   "nome": "Capuz da Morte de Rabadon",
+   "etiqueta": "AP",
+   "status": [
+    "Poder de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "3091": {
+   "nome": "Limite da Razão",
+   "etiqueta": "VEL. ATQ + RM",
+   "status": [
+    "Velocidade de Ataque",
+    "Resistência Mágica",
+    "Tenacidade"
+   ],
+   "origem": "auto"
+  },
+  "3094": {
+   "nome": "Canhão Fumegante",
+   "etiqueta": "VEL. ATQ + CRIT",
+   "status": [
+    "Velocidade de Ataque",
+    "Chance de Acerto Crítico",
+    "Velocidade de Movimento"
+   ],
+   "origem": "auto"
+  },
+  "3095": {
+   "nome": "Chuva de Canivete",
+   "etiqueta": "AD + VEL. ATQ",
+   "status": [
+    "Dano de Ataque",
+    "Velocidade de Ataque",
+    "Chance de Acerto Crítico"
+   ],
+   "origem": "auto"
+  },
+  "3100": {
+   "nome": "Perdição de Lich",
+   "etiqueta": "AP + VEL. MOV",
+   "status": [
+    "Poder de Habilidade",
+    "Velocidade de Movimento",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "3102": {
+   "nome": "Véu da Banshee",
+   "etiqueta": "AP + RM",
+   "status": [
+    "Poder de Habilidade",
+    "Resistência Mágica"
+   ],
+   "origem": "auto"
+  },
+  "3105": {
+   "nome": "Égide da Legião",
+   "etiqueta": "ARMADURA + RM",
+   "status": [
+    "Armadura",
+    "Resistência Mágica",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "3107": {
+   "nome": "Redenção",
+   "etiqueta": "AP + CDR",
+   "status": [
+    "Poder de Habilidade",
+    "Aceleração de Habilidade",
+    "Regeneração de Mana base",
+    "Cura e Resistência do Escudo"
+   ],
+   "origem": "auto"
+  },
+  "3108": {
+   "nome": "Códex Demoníaco",
+   "etiqueta": "AP + CDR",
+   "status": [
+    "Poder de Habilidade",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "3109": {
+   "nome": "Juramento do Cavaleiro",
+   "etiqueta": "VIDA + ARMADURA",
+   "status": [
+    "Vida",
+    "Armadura",
+    "Aceleração de Habilidade",
+    "Regeneração de Vida base"
+   ],
+   "origem": "auto"
+  },
+  "3110": {
+   "nome": "Coração Congelado",
+   "etiqueta": "ARMADURA + MANA",
+   "status": [
+    "Armadura",
+    "Mana",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "3111": {
+   "nome": "Passos de Mercúrio",
+   "etiqueta": "RM + VEL. MOV",
+   "status": [
+    "Resistência Mágica",
+    "Velocidade de Movimento",
+    "Tenacidade"
+   ],
+   "origem": "auto"
+  },
+  "3112": {
+   "nome": "Orbe do Guardião",
+   "etiqueta": "AP + VIDA",
+   "status": [
+    "Poder de Habilidade",
+    "Vida"
+   ],
+   "origem": "auto"
+  },
+  "3113": {
+   "nome": "Cintilação Etérea",
+   "etiqueta": "AP + VEL. MOV",
+   "status": [
+    "Poder de Habilidade",
+    "Velocidade de Movimento"
+   ],
+   "origem": "auto"
+  },
+  "3114": {
+   "nome": "Ídolo Proibido",
+   "etiqueta": "REGEN MANA + CURA",
+   "status": [
+    "Regeneração de Mana base",
+    "Cura e Resistência do Escudo"
+   ],
+   "origem": "auto"
+  },
+  "3115": {
+   "nome": "Dente de Na'Shor",
+   "etiqueta": "AP + VEL. ATQ",
+   "status": [
+    "Poder de Habilidade",
+    "Velocidade de Ataque",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "3116": {
+   "nome": "Cetro de Cristal de Rylai",
+   "etiqueta": "AP + VIDA",
+   "status": [
+    "Poder de Habilidade",
+    "Vida"
+   ],
+   "origem": "auto"
+  },
+  "3118": {
+   "nome": "Malevolência",
+   "etiqueta": "AP + MANA",
+   "status": [
+    "Poder de Habilidade",
+    "Mana",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "3119": {
+   "nome": "Aproximação Invernal",
+   "etiqueta": "VIDA + MANA",
+   "status": [
+    "Vida",
+    "Mana",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "3123": {
+   "nome": "Chamado do Carrasco",
+   "etiqueta": "AD",
+   "status": [
+    "Dano de Ataque"
+   ],
+   "origem": "auto"
+  },
+  "3124": {
+   "nome": "Lâmina da Fúria de Guinsoo",
+   "etiqueta": "AD + AP",
+   "status": [
+    "Dano de Ataque",
+    "Poder de Habilidade",
+    "Velocidade de Ataque"
+   ],
+   "origem": "auto"
+  },
+  "3128": {
+   "nome": "Sufocamento Ígneo",
+   "etiqueta": "AP + CDR",
+   "status": [
+    "Poder de Habilidade",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "3131": {
+   "nome": "Espada do Divino",
+   "etiqueta": "AD + VEL. ATQ",
+   "status": [
+    "Dano de Ataque",
+    "Velocidade de Ataque",
+    "Letalidade"
+   ],
+   "origem": "auto"
+  },
+  "3133": {
+   "nome": "Martelo de Guerra de Caulfield",
+   "etiqueta": "AD + CDR",
+   "status": [
+    "Dano de Ataque",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "3134": {
+   "nome": "Punhal Serrilhado",
+   "etiqueta": "AD + LETAL.",
+   "status": [
+    "Dano de Ataque",
+    "Letalidade"
+   ],
+   "origem": "auto"
+  },
+  "3135": {
+   "nome": "Cajado do Vazio",
+   "etiqueta": "AP + PEN. MAG",
+   "status": [
+    "Poder de Habilidade",
+    "Penetração Mágica"
+   ],
+   "origem": "auto"
+  },
+  "3137": {
+   "nome": "Criptoflora",
+   "etiqueta": "AP + PEN. MAG",
+   "status": [
+    "Poder de Habilidade",
+    "Penetração Mágica",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "3139": {
+   "nome": "Cimitarra Mercurial",
+   "etiqueta": "AD + RM",
+   "status": [
+    "Dano de Ataque",
+    "Resistência Mágica",
+    "Roubo de Vida"
+   ],
+   "origem": "auto"
+  },
+  "3140": {
+   "nome": "Bandana de Mercúrio",
+   "etiqueta": "RM",
+   "status": [
+    "Resistência Mágica"
+   ],
+   "origem": "auto"
+  },
+  "3142": {
+   "nome": "Lâmina Fantasma de Youmuu",
+   "etiqueta": "AD + LETAL.",
+   "status": [
+    "Dano de Ataque",
+    "Letalidade",
+    "Velocidade de Movimento"
+   ],
+   "origem": "auto"
+  },
+  "3143": {
+   "nome": "Presságio de Randuin",
+   "etiqueta": "VIDA + ARMADURA",
+   "status": [
+    "Vida",
+    "Armadura"
+   ],
+   "origem": "auto"
+  },
+  "3144": {
+   "nome": "Estilingue do Patrulheiro",
+   "etiqueta": "VEL. ATQ",
+   "status": [
+    "Velocidade de Ataque"
+   ],
+   "origem": "auto"
+  },
+  "3145": {
+   "nome": "Alternador Hextec",
+   "etiqueta": "AP",
+   "status": [
+    "Poder de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "3146": {
+   "nome": "Pistola Laminar Hextec",
+   "etiqueta": "AP + AD",
+   "status": [
+    "Poder de Habilidade",
+    "Dano de Ataque",
+    "Vampirismo Universal"
+   ],
+   "origem": "auto"
+  },
+  "3147": {
+   "nome": "Máscara Assustadora",
+   "etiqueta": "AP + VIDA",
+   "status": [
+    "Poder de Habilidade",
+    "Vida"
+   ],
+   "origem": "auto"
+  },
+  "3152": {
+   "nome": "Explocinturão Hextec",
+   "etiqueta": "AP + VIDA",
+   "status": [
+    "Poder de Habilidade",
+    "Vida",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "3153": {
+   "nome": "Espada do Rei Destruído",
+   "etiqueta": "AD + VEL. ATQ",
+   "status": [
+    "Dano de Ataque",
+    "Velocidade de Ataque",
+    "Roubo de Vida"
+   ],
+   "origem": "auto"
+  },
+  "3155": {
+   "nome": "Hexdrinker",
+   "etiqueta": "AD + RM",
+   "status": [
+    "Dano de Ataque",
+    "Resistência Mágica"
+   ],
+   "origem": "auto"
+  },
+  "3156": {
+   "nome": "Mandíbula de Malmortius",
+   "etiqueta": "AD + CDR",
+   "status": [
+    "Dano de Ataque",
+    "Aceleração de Habilidade",
+    "Resistência Mágica"
+   ],
+   "origem": "auto"
+  },
+  "3157": {
+   "nome": "Ampulheta de Zhonya",
+   "etiqueta": "AP + ARMADURA",
+   "status": [
+    "Poder de Habilidade",
+    "Armadura"
+   ],
+   "origem": "auto"
+  },
+  "3158": {
+   "nome": "Botas Ionianas da Lucidez",
+   "etiqueta": "CDR + VEL. MOV",
+   "status": [
+    "Aceleração de Habilidade",
+    "Velocidade de Movimento"
+   ],
+   "origem": "auto"
+  },
+  "3161": {
+   "nome": "Lança de Shojin",
+   "etiqueta": "AD + VIDA",
+   "status": [
+    "Dano de Ataque",
+    "Vida"
+   ],
+   "origem": "auto"
+  },
+  "3165": {
+   "nome": "Morellonomicon",
+   "etiqueta": "AP + VIDA",
+   "status": [
+    "Poder de Habilidade",
+    "Vida",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "3168": {
+   "nome": "Caminho Imortal",
+   "etiqueta": "VEL. MOV + VAMPIRISMO",
+   "status": [
+    "Velocidade de Movimento",
+    "Vampirismo Universal"
+   ],
+   "origem": "auto"
+  },
+  "3170": {
+   "nome": "Marcha Célere",
+   "etiqueta": "VEL. MOV",
+   "status": [
+    "Velocidade de Movimento"
+   ],
+   "origem": "auto"
+  },
+  "3171": {
+   "nome": "Lucidez Escarlate",
+   "etiqueta": "CDR + VEL. MOV",
+   "status": [
+    "Aceleração de Habilidade",
+    "Velocidade de Movimento"
+   ],
+   "origem": "auto"
+  },
+  "3172": {
+   "nome": "Grevas Bélicas",
+   "etiqueta": "VEL. ATQ + VEL. MOV",
+   "status": [
+    "Velocidade de Ataque",
+    "Velocidade de Movimento",
+    "Roubo de Vida"
+   ],
+   "origem": "auto"
+  },
+  "3173": {
+   "nome": "Esmagadores Acorrentados",
+   "etiqueta": "RM + VEL. MOV",
+   "status": [
+    "Resistência Mágica",
+    "Velocidade de Movimento",
+    "Tenacidade"
+   ],
+   "origem": "auto"
+  },
+  "3174": {
+   "nome": "Mobilização Blindada",
+   "etiqueta": "ARMADURA + VEL. MOV",
+   "status": [
+    "Armadura",
+    "Velocidade de Movimento"
+   ],
+   "origem": "auto"
+  },
+  "3175": {
+   "nome": "Sapatos Enfeitiçados",
+   "etiqueta": "PEN. MAG + VEL. MOV",
+   "status": [
+    "Penetração Mágica",
+    "Penetração Mágica",
+    "Velocidade de Movimento"
+   ],
+   "origem": "auto"
+  },
+  "3177": {
+   "nome": "Lâmina do Guardião",
+   "etiqueta": "AD + VIDA",
+   "status": [
+    "Dano de Ataque",
+    "Vida",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "3179": {
+   "nome": "Glaive Sombria",
+   "etiqueta": "AD + LETAL.",
+   "status": [
+    "Dano de Ataque",
+    "Letalidade",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "3181": {
+   "nome": "Quebracascos",
+   "etiqueta": "AD + VIDA",
+   "status": [
+    "Dano de Ataque",
+    "Vida",
+    "Velocidade de Movimento"
+   ],
+   "origem": "auto"
+  },
+  "3184": {
+   "nome": "Martelo do Guardião",
+   "etiqueta": "AD + VIDA",
+   "status": [
+    "Dano de Ataque",
+    "Vida",
+    "Roubo de Vida"
+   ],
+   "origem": "auto"
+  },
+  "3190": {
+   "nome": "Medalhão dos Solari de Ferro",
+   "etiqueta": "VIDA + ARMADURA",
+   "status": [
+    "Vida",
+    "Armadura",
+    "Resistência Mágica",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "3211": {
+   "nome": "Capuz do Espectro",
+   "etiqueta": "VIDA + RM",
+   "status": [
+    "Vida",
+    "Resistência Mágica",
+    "Regeneração de Vida base"
+   ],
+   "origem": "auto"
+  },
+  "322065": {
+   "nome": "Hino Bélico de Shurelya",
+   "etiqueta": "AP + CDR",
+   "status": [
+    "Poder de Habilidade",
+    "Aceleração de Habilidade",
+    "Velocidade de Movimento",
+    "Regeneração de Mana base"
+   ],
+   "origem": "auto"
+  },
+  "3222": {
+   "nome": "Bênção de Mikael",
+   "etiqueta": "VIDA + REGEN MANA",
+   "status": [
+    "Vida",
+    "Regeneração de Mana base",
+    "Cura e Resistência do Escudo",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "322526": {
+   "nome": "Tiara Sussurrante",
+   "etiqueta": "VIDA + CURA",
+   "status": [
+    "Vida",
+    "Cura e Resistência do Escudo",
+    "Regeneração de Mana base",
+    "Mana"
+   ],
+   "origem": "auto"
+  },
+  "323003": {
+   "nome": "Cajado do Arcanjo",
+   "etiqueta": "AP + MANA",
+   "status": [
+    "Poder de Habilidade",
+    "Mana",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "323004": {
+   "nome": "Manamune",
+   "etiqueta": "AD + MANA",
+   "status": [
+    "Dano de Ataque",
+    "Mana",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "323050": {
+   "nome": "Convergência de Zeke",
+   "etiqueta": "VIDA + ARMADURA",
+   "status": [
+    "Vida",
+    "Armadura",
+    "Resistência Mágica",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "323070": {
+   "nome": "Lágrima da Deusa",
+   "etiqueta": "MANA",
+   "status": [
+    "Mana"
+   ],
+   "origem": "auto"
+  },
+  "323075": {
+   "nome": "Armadura de Espinhos",
+   "etiqueta": "VIDA + ARMADURA",
+   "status": [
+    "Vida",
+    "Armadura"
+   ],
+   "origem": "auto"
+  },
+  "323107": {
+   "nome": "Redenção",
+   "etiqueta": "AP + CDR",
+   "status": [
+    "Poder de Habilidade",
+    "Aceleração de Habilidade",
+    "Regeneração de Mana base",
+    "Cura e Resistência do Escudo"
+   ],
+   "origem": "auto"
+  },
+  "323109": {
+   "nome": "Juramento do Cavaleiro",
+   "etiqueta": "VIDA + ARMADURA",
+   "status": [
+    "Vida",
+    "Armadura",
+    "Aceleração de Habilidade",
+    "Regeneração de Vida base"
+   ],
+   "origem": "auto"
+  },
+  "323110": {
+   "nome": "Coração Congelado",
+   "etiqueta": "ARMADURA + MANA",
+   "status": [
+    "Armadura",
+    "Mana",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "323119": {
+   "nome": "Aproximação Invernal",
+   "etiqueta": "VIDA + MANA",
+   "status": [
+    "Vida",
+    "Mana",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "323190": {
+   "nome": "Medalhão dos Solari de Ferro",
+   "etiqueta": "VIDA + ARMADURA",
+   "status": [
+    "Vida",
+    "Armadura",
+    "Resistência Mágica",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "323222": {
+   "nome": "Bênção de Mikael",
+   "etiqueta": "VIDA + REGEN MANA",
+   "status": [
+    "Vida",
+    "Regeneração de Mana base",
+    "Cura e Resistência do Escudo",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "323504": {
+   "nome": "Turíbulo Ardente",
+   "etiqueta": "AP + CURA",
+   "status": [
+    "Poder de Habilidade",
+    "Cura e Resistência do Escudo",
+    "Regeneração de Mana base",
+    "Velocidade de Movimento"
+   ],
+   "origem": "auto"
+  },
+  "324005": {
+   "nome": "Mandato Imperial",
+   "etiqueta": "AP + CDR",
+   "status": [
+    "Poder de Habilidade",
+    "Aceleração de Habilidade",
+    "Regeneração de Mana base"
+   ],
+   "origem": "auto"
+  },
+  "326616": {
+   "nome": "Cajado Aquafluxo",
+   "etiqueta": "AP + CURA",
+   "status": [
+    "Poder de Habilidade",
+    "Cura e Resistência do Escudo",
+    "Regeneração de Mana base",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "326617": {
+   "nome": "Regenerador de Pedra Lunar",
+   "etiqueta": "AP + VIDA",
+   "status": [
+    "Poder de Habilidade",
+    "Vida",
+    "Aceleração de Habilidade",
+    "Regeneração de Mana base"
+   ],
+   "origem": "auto"
+  },
+  "326620": {
+   "nome": "Ecos de Helia",
+   "etiqueta": "AP + VIDA",
+   "status": [
+    "Poder de Habilidade",
+    "Vida",
+    "Aceleração de Habilidade",
+    "Regeneração de Mana base"
+   ],
+   "origem": "auto"
+  },
+  "326621": {
+   "nome": "Auronúcleo",
+   "etiqueta": "AP + CURA",
+   "status": [
+    "Poder de Habilidade",
+    "Cura e Resistência do Escudo",
+    "Regeneração de Mana base"
+   ],
+   "origem": "auto"
+  },
+  "326657": {
+   "nome": "Bastão das Eras",
+   "etiqueta": "AP + VIDA",
+   "status": [
+    "Poder de Habilidade",
+    "Vida",
+    "Mana"
+   ],
+   "origem": "auto"
+  },
+  "328020": {
+   "nome": "Máscara Abissal",
+   "etiqueta": "VIDA + RM",
+   "status": [
+    "Vida",
+    "Resistência Mágica",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "3302": {
+   "nome": "Terminus",
+   "etiqueta": "AD + VEL. ATQ",
+   "status": [
+    "Dano de Ataque",
+    "Velocidade de Ataque"
+   ],
+   "origem": "auto"
+  },
+  "3430": {
+   "nome": "Ritual da Ruína",
+   "etiqueta": "AP + CDR",
+   "status": [
+    "Poder de Habilidade",
+    "Aceleração de Habilidade",
+    "Chance de Acerto Crítico"
+   ],
+   "origem": "auto"
+  },
+  "3504": {
+   "nome": "Turíbulo Ardente",
+   "etiqueta": "AP + CURA",
+   "status": [
+    "Poder de Habilidade",
+    "Cura e Resistência do Escudo",
+    "Regeneração de Mana base",
+    "Velocidade de Movimento"
+   ],
+   "origem": "auto"
+  },
+  "3508": {
+   "nome": "Colhedor de Essência",
+   "etiqueta": "AD + CDR",
+   "status": [
+    "Dano de Ataque",
+    "Aceleração de Habilidade",
+    "Chance de Acerto Crítico"
+   ],
+   "origem": "auto"
+  },
+  "3742": {
+   "nome": "Couraça do Defunto",
+   "etiqueta": "VIDA + ARMADURA",
+   "status": [
+    "Vida",
+    "Armadura",
+    "Velocidade de Movimento"
+   ],
+   "origem": "auto"
+  },
+  "3748": {
+   "nome": "Hidra Titânica",
+   "etiqueta": "AD + VIDA",
+   "status": [
+    "Dano de Ataque",
+    "Vida"
+   ],
+   "origem": "auto"
+  },
+  "3801": {
+   "nome": "Braçadeira Cristalina",
+   "etiqueta": "VIDA + REGEN VIDA",
+   "status": [
+    "Vida",
+    "Regeneração de Vida base"
+   ],
+   "origem": "auto"
+  },
+  "3802": {
+   "nome": "Capítulo Perdido",
+   "etiqueta": "AP + MANA",
+   "status": [
+    "Poder de Habilidade",
+    "Mana",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "3803": {
+   "nome": "Catalisador das Eras",
+   "etiqueta": "VIDA + MANA",
+   "status": [
+    "Vida",
+    "Mana"
+   ],
+   "origem": "auto"
+  },
+  "3814": {
+   "nome": "Limiar da Noite",
+   "etiqueta": "AD + LETAL.",
+   "status": [
+    "Dano de Ataque",
+    "Letalidade",
+    "Vida"
+   ],
+   "origem": "auto"
+  },
+  "3869": {
+   "nome": "Oposição Celestial",
+   "etiqueta": "VIDA + REGEN VIDA",
+   "status": [
+    "Vida",
+    "Regeneração de Vida base",
+    "Regeneração de Mana base",
+    "ouro a cada 10s"
+   ],
+   "origem": "auto"
+  },
+  "3870": {
+   "nome": "Criassonhos",
+   "etiqueta": "VIDA + REGEN VIDA",
+   "status": [
+    "Vida",
+    "Regeneração de Vida base",
+    "Regeneração de Mana base",
+    "ouro a cada 10s"
+   ],
+   "origem": "auto"
+  },
+  "3871": {
+   "nome": "Invadomínio de Zaz'Zak",
+   "etiqueta": "VIDA + REGEN VIDA",
+   "status": [
+    "Vida",
+    "Regeneração de Vida base",
+    "Regeneração de Mana base",
+    "ouro a cada 10s"
+   ],
+   "origem": "auto"
+  },
+  "3876": {
+   "nome": "Trenó do Solstício",
+   "etiqueta": "VIDA + REGEN VIDA",
+   "status": [
+    "Vida",
+    "Regeneração de Vida base",
+    "Regeneração de Mana base",
+    "ouro a cada 10s"
+   ],
+   "origem": "auto"
+  },
+  "3877": {
+   "nome": "Canção de Sangue",
+   "etiqueta": "VIDA + REGEN VIDA",
+   "status": [
+    "Vida",
+    "Regeneração de Vida base",
+    "Regeneração de Mana base",
+    "ouro a cada 10s"
+   ],
+   "origem": "auto"
+  },
+  "3916": {
+   "nome": "Orbe do Oblívio",
+   "etiqueta": "AP",
+   "status": [
+    "Poder de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "4003": {
+   "nome": "Salva-Vidas",
+   "etiqueta": "AD + LETAL.",
+   "status": [
+    "Dano de Ataque",
+    "Letalidade",
+    "Velocidade de Movimento"
+   ],
+   "origem": "auto"
+  },
+  "4004": {
+   "nome": "Alfanje Espectral",
+   "etiqueta": "AD + LETAL.",
+   "status": [
+    "Dano de Ataque",
+    "Letalidade",
+    "Velocidade de Movimento"
+   ],
+   "origem": "auto"
+  },
+  "4005": {
+   "nome": "Mandato Imperial",
+   "etiqueta": "AP + CDR",
+   "status": [
+    "Poder de Habilidade",
+    "Aceleração de Habilidade",
+    "Regeneração de Mana base"
+   ],
+   "origem": "auto"
+  },
+  "4010": {
+   "nome": "Maldição Sanguessuga",
+   "etiqueta": "AP + VIDA",
+   "status": [
+    "Poder de Habilidade",
+    "Vida",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "4011": {
+   "nome": "Espada da Alvorada Florescente",
+   "etiqueta": "AP + VIDA",
+   "status": [
+    "Poder de Habilidade",
+    "Vida",
+    "Cura e Resistência do Escudo",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "4012": {
+   "nome": "Devorador de Pecados",
+   "etiqueta": "VIDA + ARMADURA",
+   "status": [
+    "Vida",
+    "Armadura",
+    "Resistência Mágica",
+    "Tenacidade"
+   ],
+   "origem": "auto"
+  },
+  "4013": {
+   "nome": "Corrente Eletrizante",
+   "etiqueta": "AP + ARMADURA",
+   "status": [
+    "Poder de Habilidade",
+    "Armadura",
+    "Resistência Mágica",
+    "Tenacidade"
+   ],
+   "origem": "auto"
+  },
+  "4015": {
+   "nome": "Perplexidade",
+   "etiqueta": "AP + VEL. MOV",
+   "status": [
+    "Poder de Habilidade",
+    "Velocidade de Movimento",
+    "Penetração de Armadura",
+    "Penetração Mágica"
+   ],
+   "origem": "auto"
+  },
+  "4016": {
+   "nome": "Promessa Silenciosa",
+   "etiqueta": "AP + CURA",
+   "status": [
+    "Poder de Habilidade",
+    "Cura e Resistência do Escudo",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "4017": {
+   "nome": "Machadinha Infernal",
+   "etiqueta": "AD + LETAL.",
+   "status": [
+    "Dano de Ataque",
+    "Letalidade"
+   ],
+   "origem": "auto"
+  },
+  "4401": {
+   "nome": "Força da Natureza",
+   "etiqueta": "VIDA + RM",
+   "status": [
+    "Vida",
+    "Resistência Mágica",
+    "Velocidade de Movimento"
+   ],
+   "origem": "auto"
+  },
+  "4402": {
+   "nome": "Medalhão Enervante",
+   "etiqueta": "AD + VIDA",
+   "status": [
+    "Dano de Ataque",
+    "Vida",
+    "Mana",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "4403": {
+   "nome": "A Espátula Dourada",
+   "etiqueta": "AD + AP",
+   "status": [
+    "Dano de Ataque",
+    "Poder de Habilidade",
+    "Velocidade de Ataque",
+    "Chance de Acerto Crítico",
+    "Vida",
+    "Armadura",
+    "Resistência Mágica",
+    "Mana",
+    "Aceleração de Habilidade",
+    "Velocidade de Movimento",
+    "Roubo de Vida",
+    "Regeneração de Vida base",
+    "Regeneração de Mana base"
+   ],
+   "origem": "auto"
+  },
+  "443054": {
+   "nome": "Garras de Aço Sombrio",
+   "etiqueta": "VEL. ATQ + ARMADURA",
+   "status": [
+    "Velocidade de Ataque",
+    "Armadura",
+    "Velocidade de Movimento"
+   ],
+   "origem": "auto"
+  },
+  "443055": {
+   "nome": "Fulminação",
+   "etiqueta": "AD + VEL. ATQ",
+   "status": [
+    "Dano de Ataque",
+    "Velocidade de Ataque",
+    "Velocidade de Movimento"
+   ],
+   "origem": "auto"
+  },
+  "443058": {
+   "nome": "Escudo de Rocha Fundida",
+   "etiqueta": "VIDA + ARMADURA",
+   "status": [
+    "Vida",
+    "Armadura"
+   ],
+   "origem": "auto"
+  },
+  "443059": {
+   "nome": "Manto da Noite Estrelada",
+   "etiqueta": "VIDA + RM",
+   "status": [
+    "Vida",
+    "Resistência Mágica"
+   ],
+   "origem": "auto"
+  },
+  "443060": {
+   "nome": "Espada do Divino",
+   "etiqueta": "FORCA + CRIT",
+   "status": [
+    "Força Adaptativa",
+    "Chance de Acerto Crítico"
+   ],
+   "origem": "auto"
+  },
+  "443061": {
+   "nome": "Força da Entropia",
+   "etiqueta": "VIDA + CDR",
+   "status": [
+    "Vida",
+    "Aceleração de Habilidade",
+    "Chance de Acerto Crítico"
+   ],
+   "origem": "auto"
+  },
+  "443062": {
+   "nome": "Presente Sanguinário",
+   "etiqueta": "AP + CDR",
+   "status": [
+    "Poder de Habilidade",
+    "Aceleração de Habilidade",
+    "Cura e Resistência do Escudo"
+   ],
+   "origem": "auto"
+  },
+  "443063": {
+   "nome": "Milagre de Eleisa",
+   "etiqueta": "ARMADURA + RM",
+   "status": [
+    "Armadura",
+    "Resistência Mágica",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "443069": {
+   "nome": "Debilitador",
+   "etiqueta": "AD + VEL. ATQ",
+   "status": [
+    "Dano de Ataque",
+    "Velocidade de Ataque",
+    "Chance de Acerto Crítico"
+   ],
+   "origem": "auto"
+  },
+  "443079": {
+   "nome": "Quimiotanque Turbo",
+   "etiqueta": "VIDA + FORCA",
+   "status": [
+    "Vida",
+    "Força Adaptativa"
+   ],
+   "origem": "auto"
+  },
+  "443081": {
+   "nome": "Companheiro Hexraio",
+   "etiqueta": "AD + VEL. ATQ",
+   "status": [
+    "Dano de Ataque",
+    "Velocidade de Ataque",
+    "Velocidade de Movimento"
+   ],
+   "origem": "auto"
+  },
+  "443083": {
+   "nome": "Armadura de Warmog",
+   "etiqueta": "VIDA + VEL. MOV",
+   "status": [
+    "Vida",
+    "Velocidade de Movimento"
+   ],
+   "origem": "auto"
+  },
+  "443090": {
+   "nome": "Colheita do Ceifador",
+   "etiqueta": "FORCA + VEL. ATQ",
+   "status": [
+    "Força Adaptativa",
+    "Velocidade de Ataque",
+    "Velocidade de Movimento"
+   ],
+   "origem": "auto"
+  },
+  "443193": {
+   "nome": "Placa Gargolítica",
+   "etiqueta": "ARMADURA + RM",
+   "status": [
+    "Armadura",
+    "Resistência Mágica",
+    "Aceleração de Habilidade",
+    "Velocidade de Movimento"
+   ],
+   "origem": "auto"
+  },
+  "444636": {
+   "nome": "Colhedor Noturno",
+   "etiqueta": "AP + VIDA",
+   "status": [
+    "Poder de Habilidade",
+    "Vida",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "444637": {
+   "nome": "Abraço Demoníaco",
+   "etiqueta": "AP + VIDA",
+   "status": [
+    "Poder de Habilidade",
+    "Vida"
+   ],
+   "origem": "auto"
+  },
+  "444644": {
+   "nome": "Coroa da Rainha Despedaçada",
+   "etiqueta": "AP + VIDA",
+   "status": [
+    "Poder de Habilidade",
+    "Vida",
+    "Mana",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "446632": {
+   "nome": "Ruptor Divino",
+   "etiqueta": "AD + VIDA",
+   "status": [
+    "Dano de Ataque",
+    "Vida",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "446656": {
+   "nome": "Glacieterno",
+   "etiqueta": "AP + VIDA",
+   "status": [
+    "Poder de Habilidade",
+    "Vida",
+    "Mana",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "446667": {
+   "nome": "Virtude Radiante",
+   "etiqueta": "VIDA + ARMADURA",
+   "status": [
+    "Vida",
+    "Armadura",
+    "Resistência Mágica",
+    "Cura e Resistência do Escudo"
+   ],
+   "origem": "auto"
+  },
+  "446671": {
+   "nome": "Força do Vendaval",
+   "etiqueta": "AD + VEL. ATQ",
+   "status": [
+    "Dano de Ataque",
+    "Velocidade de Ataque",
+    "Chance de Acerto Crítico",
+    "Velocidade de Movimento"
+   ],
+   "origem": "auto"
+  },
+  "446691": {
+   "nome": "Crepúsculo de Draktharr",
+   "etiqueta": "AD + LETAL.",
+   "status": [
+    "Dano de Ataque",
+    "Letalidade",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "446693": {
+   "nome": "Garra do Espreitador",
+   "etiqueta": "AD + LETAL.",
+   "status": [
+    "Dano de Ataque",
+    "Letalidade",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "447100": {
+   "nome": "Espada da Miragem",
+   "etiqueta": "FORCA + VEL. ATQ",
+   "status": [
+    "Força Adaptativa",
+    "Velocidade de Ataque",
+    "Velocidade de Movimento"
+   ],
+   "origem": "auto"
+  },
+  "447101": {
+   "nome": "Lâmina do Apostador",
+   "etiqueta": "VEL. ATQ + CDR",
+   "status": [
+    "Velocidade de Ataque",
+    "Aceleração de Habilidade",
+    "Velocidade de Movimento"
+   ],
+   "origem": "auto"
+  },
+  "447102": {
+   "nome": "Fenda Dimensional",
+   "etiqueta": "AP + VEL. ATQ",
+   "status": [
+    "Poder de Habilidade",
+    "Velocidade de Ataque",
+    "Vida"
+   ],
+   "origem": "auto"
+  },
+  "447103": {
+   "nome": "Elmo do Hemomante",
+   "etiqueta": "AD + CDR",
+   "status": [
+    "Dano de Ataque",
+    "Aceleração de Habilidade",
+    "Vampirismo Universal"
+   ],
+   "origem": "auto"
+  },
+  "447104": {
+   "nome": "Medalhão Enervante",
+   "etiqueta": "AP + CDR",
+   "status": [
+    "Poder de Habilidade",
+    "Aceleração de Habilidade",
+    "Vida"
+   ],
+   "origem": "auto"
+  },
+  "447105": {
+   "nome": "Promessa Empírea",
+   "etiqueta": "AP + CURA",
+   "status": [
+    "Poder de Habilidade",
+    "Cura e Resistência do Escudo",
+    "Aceleração de Habilidade",
+    "Regeneração de Mana base"
+   ],
+   "origem": "auto"
+  },
+  "447107": {
+   "nome": "Decapitador",
+   "etiqueta": "FORCA + VEL. ATQ",
+   "status": [
+    "Força Adaptativa",
+    "Velocidade de Ataque",
+    "Velocidade de Movimento"
+   ],
+   "origem": "auto"
+  },
+  "447108": {
+   "nome": "Criarrunas",
+   "etiqueta": "AP + CDR",
+   "status": [
+    "Poder de Habilidade",
+    "Aceleração de Habilidade",
+    "Velocidade de Movimento"
+   ],
+   "origem": "auto"
+  },
+  "447109": {
+   "nome": "Crueldade",
+   "etiqueta": "AP + ARMADURA",
+   "status": [
+    "Poder de Habilidade",
+    "Armadura",
+    "Resistência Mágica"
+   ],
+   "origem": "auto"
+  },
+  "447110": {
+   "nome": "Lâmina Enfeitiçada Moonflair",
+   "etiqueta": "AP + VIDA",
+   "status": [
+    "Poder de Habilidade",
+    "Vida",
+    "Tenacidade"
+   ],
+   "origem": "auto"
+  },
+  "447111": {
+   "nome": "Armadura Sangrenta do Suserano",
+   "etiqueta": "AD + VIDA",
+   "status": [
+    "Dano de Ataque",
+    "Vida"
+   ],
+   "origem": "auto"
+  },
+  "447112": {
+   "nome": "Comecarne",
+   "etiqueta": "FORCA + VIDA",
+   "status": [
+    "Força Adaptativa",
+    "Vida",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "447113": {
+   "nome": "Orbe de Detonação",
+   "etiqueta": "AP + PEN. MAG",
+   "status": [
+    "Poder de Habilidade",
+    "Penetração Mágica",
+    "Mana",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "447114": {
+   "nome": "Reverberação",
+   "etiqueta": "ARMADURA + RM",
+   "status": [
+    "Armadura",
+    "Resistência Mágica",
+    "Velocidade de Ataque"
+   ],
+   "origem": "auto"
+  },
+  "447115": {
+   "nome": "Regicídio",
+   "etiqueta": "AD + LETAL.",
+   "status": [
+    "Dano de Ataque",
+    "Letalidade",
+    "Velocidade de Movimento"
+   ],
+   "origem": "auto"
+  },
+  "447116": {
+   "nome": "Jitte Kinkou",
+   "etiqueta": "FORCA + VIDA",
+   "status": [
+    "Força Adaptativa",
+    "Vida",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "447118": {
+   "nome": "Capa do Piromante",
+   "etiqueta": "FORCA + VIDA",
+   "status": [
+    "Força Adaptativa",
+    "Vida",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "447119": {
+   "nome": "Bastão Eletrizante",
+   "etiqueta": "VIDA + ARMADURA",
+   "status": [
+    "Vida",
+    "Armadura",
+    "Resistência Mágica",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "447120": {
+   "nome": "Lança de Diamante",
+   "etiqueta": "FORCA + VEL. ATQ",
+   "status": [
+    "Força Adaptativa",
+    "Velocidade de Ataque"
+   ],
+   "origem": "auto"
+  },
+  "447121": {
+   "nome": "Limite do Crepúsculo",
+   "etiqueta": "AD + AP",
+   "status": [
+    "Dano de Ataque",
+    "Poder de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "447122": {
+   "nome": "Manopla do Buraco Negro",
+   "etiqueta": "VIDA + CDR",
+   "status": [
+    "Vida",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "447123": {
+   "nome": "Titereiro",
+   "etiqueta": "VEL. ATQ + CURA",
+   "status": [
+    "Velocidade de Ataque",
+    "Cura e Resistência do Escudo",
+    "Aceleração de Habilidade",
+    "Regeneração de Mana base"
+   ],
+   "origem": "auto"
+  },
+  "4628": {
+   "nome": "Foco do Horizonte",
+   "etiqueta": "AP + CDR",
+   "status": [
+    "Poder de Habilidade",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "4629": {
+   "nome": "Ímpeto Cósmico",
+   "etiqueta": "AP + VIDA",
+   "status": [
+    "Poder de Habilidade",
+    "Vida",
+    "Aceleração de Habilidade",
+    "Velocidade de Movimento"
+   ],
+   "origem": "auto"
+  },
+  "4630": {
+   "nome": "Joia da Ruína",
+   "etiqueta": "AP + PEN. MAG",
+   "status": [
+    "Poder de Habilidade",
+    "Penetração Mágica"
+   ],
+   "origem": "auto"
+  },
+  "4632": {
+   "nome": "Barreira Verdejante",
+   "etiqueta": "AP + RM",
+   "status": [
+    "Poder de Habilidade",
+    "Resistência Mágica"
+   ],
+   "origem": "auto"
+  },
+  "4633": {
+   "nome": "Criafendas",
+   "etiqueta": "AP + VIDA",
+   "status": [
+    "Poder de Habilidade",
+    "Vida",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "4638": {
+   "nome": "Pedra-vigia Observadora",
+   "etiqueta": "VIDA + CDR",
+   "status": [
+    "Vida",
+    "Aceleração de Habilidade",
+    "Armadura",
+    "Resistência Mágica"
+   ],
+   "origem": "auto"
+  },
+  "4642": {
+   "nome": "Espelho de Bandópolis",
+   "etiqueta": "AP + REGEN MANA",
+   "status": [
+    "Poder de Habilidade",
+    "Regeneração de Mana base",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "4643": {
+   "nome": "Pedra-vigia Vigilante",
+   "etiqueta": "VIDA + CDR",
+   "status": [
+    "Vida",
+    "Aceleração de Habilidade",
+    "Armadura",
+    "Resistência Mágica"
+   ],
+   "origem": "auto"
+  },
+  "4645": {
+   "nome": "Chama Sombria",
+   "etiqueta": "AP + PEN. MAG",
+   "status": [
+    "Poder de Habilidade",
+    "Penetração Mágica"
+   ],
+   "origem": "auto"
+  },
+  "4646": {
+   "nome": "Ápice da Tempestade",
+   "etiqueta": "AP + PEN. MAG",
+   "status": [
+    "Poder de Habilidade",
+    "Penetração Mágica",
+    "Velocidade de Movimento"
+   ],
+   "origem": "auto"
+  },
+  "6333": {
+   "nome": "Dança da Morte",
+   "etiqueta": "AD + ARMADURA",
+   "status": [
+    "Dano de Ataque",
+    "Armadura",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "6609": {
+   "nome": "Serrespada Quimiopunk",
+   "etiqueta": "AD + VIDA",
+   "status": [
+    "Dano de Ataque",
+    "Vida",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "6610": {
+   "nome": "Céu Dividido",
+   "etiqueta": "AD + VIDA",
+   "status": [
+    "Dano de Ataque",
+    "Vida",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "6616": {
+   "nome": "Cajado Aquafluxo",
+   "etiqueta": "AP + CURA",
+   "status": [
+    "Poder de Habilidade",
+    "Cura e Resistência do Escudo",
+    "Regeneração de Mana base",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "6617": {
+   "nome": "Regenerador de Pedra Lunar",
+   "etiqueta": "AP + VIDA",
+   "status": [
+    "Poder de Habilidade",
+    "Vida",
+    "Aceleração de Habilidade",
+    "Regeneração de Mana base"
+   ],
+   "origem": "auto"
+  },
+  "6620": {
+   "nome": "Ecos de Helia",
+   "etiqueta": "AP + VIDA",
+   "status": [
+    "Poder de Habilidade",
+    "Vida",
+    "Aceleração de Habilidade",
+    "Regeneração de Mana base"
+   ],
+   "origem": "auto"
+  },
+  "6621": {
+   "nome": "Auronúcleo",
+   "etiqueta": "AP + CURA",
+   "status": [
+    "Poder de Habilidade",
+    "Cura e Resistência do Escudo",
+    "Regeneração de Mana base"
+   ],
+   "origem": "auto"
+  },
+  "663039": {
+   "nome": "Acerto de Contas de Atma",
+   "etiqueta": "VIDA + CRIT",
+   "status": [
+    "Vida",
+    "Chance de Acerto Crítico"
+   ],
+   "origem": "auto"
+  },
+  "663058": {
+   "nome": "Escudo de Rocha Fundida",
+   "etiqueta": "VIDA + ARMADURA",
+   "status": [
+    "Vida",
+    "Armadura"
+   ],
+   "origem": "auto"
+  },
+  "663059": {
+   "nome": "Manto da Noite Estrelada",
+   "etiqueta": "VIDA + RM",
+   "status": [
+    "Vida",
+    "Resistência Mágica"
+   ],
+   "origem": "auto"
+  },
+  "663060": {
+   "nome": "Espada do Divino",
+   "etiqueta": "FORCA + CRIT",
+   "status": [
+    "Força Adaptativa",
+    "Chance de Acerto Crítico"
+   ],
+   "origem": "auto"
+  },
+  "6631": {
+   "nome": "Quebrapassos",
+   "etiqueta": "AD + VEL. ATQ",
+   "status": [
+    "Dano de Ataque",
+    "Velocidade de Ataque",
+    "Vida"
+   ],
+   "origem": "auto"
+  },
+  "663146": {
+   "nome": "Pistola Laminar Hextec",
+   "etiqueta": "AP + AD",
+   "status": [
+    "Poder de Habilidade",
+    "Dano de Ataque",
+    "Vampirismo Universal"
+   ],
+   "origem": "auto"
+  },
+  "663172": {
+   "nome": "Zéfiro",
+   "etiqueta": "VEL. ATQ + VEL. MOV",
+   "status": [
+    "Velocidade de Ataque",
+    "Velocidade de Movimento",
+    "Aceleração de Habilidade",
+    "Tenacidade"
+   ],
+   "origem": "auto"
+  },
+  "663193": {
+   "nome": "Placa Gargolítica",
+   "etiqueta": "ARMADURA + RM",
+   "status": [
+    "Armadura",
+    "Resistência Mágica",
+    "Aceleração de Habilidade",
+    "Velocidade de Movimento"
+   ],
+   "origem": "auto"
+  },
+  "664011": {
+   "nome": "Espada da Alvorada Florescente",
+   "etiqueta": "AP + VIDA",
+   "status": [
+    "Poder de Habilidade",
+    "Vida",
+    "Cura e Resistência do Escudo",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "664644": {
+   "nome": "Coroa da Rainha Despedaçada",
+   "etiqueta": "AP + VIDA",
+   "status": [
+    "Poder de Habilidade",
+    "Vida",
+    "Mana",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "6653": {
+   "nome": "Tormento de Liandry",
+   "etiqueta": "AP + VIDA",
+   "status": [
+    "Poder de Habilidade",
+    "Vida"
+   ],
+   "origem": "auto"
+  },
+  "6655": {
+   "nome": "Eco de Luden",
+   "etiqueta": "AP + MANA",
+   "status": [
+    "Poder de Habilidade",
+    "Mana",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "6657": {
+   "nome": "Bastão das Eras",
+   "etiqueta": "AP + VIDA",
+   "status": [
+    "Poder de Habilidade",
+    "Vida",
+    "Mana"
+   ],
+   "origem": "auto"
+  },
+  "6660": {
+   "nome": "Brasa de Bami",
+   "etiqueta": "VIDA + CDR",
+   "status": [
+    "Vida",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "6662": {
+   "nome": "Manopla dos Glacinatas",
+   "etiqueta": "VIDA + ARMADURA",
+   "status": [
+    "Vida",
+    "Armadura",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "6664": {
+   "nome": "Resplendor Vazio",
+   "etiqueta": "VIDA + RM",
+   "status": [
+    "Vida",
+    "Resistência Mágica",
+    "Aceleração de Habilidade",
+    "Regeneração de Vida base"
+   ],
+   "origem": "auto"
+  },
+  "6665": {
+   "nome": "Jak'Sho, o Inconstante",
+   "etiqueta": "VIDA + ARMADURA",
+   "status": [
+    "Vida",
+    "Armadura",
+    "Resistência Mágica"
+   ],
+   "origem": "auto"
+  },
+  "6670": {
+   "nome": "Aljava Vespertina",
+   "etiqueta": "AD + CRIT",
+   "status": [
+    "Dano de Ataque",
+    "Chance de Acerto Crítico"
+   ],
+   "origem": "auto"
+  },
+  "667101": {
+   "nome": "Lâmina do Apostador",
+   "etiqueta": "FORCA + CDR",
+   "status": [
+    "Força Adaptativa",
+    "Aceleração de Habilidade",
+    "Letalidade",
+    "Penetração Mágica",
+    "Velocidade de Movimento"
+   ],
+   "origem": "auto"
+  },
+  "667109": {
+   "nome": "Crueldade",
+   "etiqueta": "AP + ARMADURA",
+   "status": [
+    "Poder de Habilidade",
+    "Armadura",
+    "Resistência Mágica"
+   ],
+   "origem": "auto"
+  },
+  "667112": {
+   "nome": "Comecarne",
+   "etiqueta": "FORCA + VIDA",
+   "status": [
+    "Força Adaptativa",
+    "Vida"
+   ],
+   "origem": "auto"
+  },
+  "6672": {
+   "nome": "Mata-Cráquens",
+   "etiqueta": "AD + VEL. ATQ",
+   "status": [
+    "Dano de Ataque",
+    "Velocidade de Ataque",
+    "Velocidade de Movimento"
+   ],
+   "origem": "auto"
+  },
+  "6673": {
+   "nome": "Arco-escudo Imortal",
+   "etiqueta": "AD + CRIT",
+   "status": [
+    "Dano de Ataque",
+    "Chance de Acerto Crítico"
+   ],
+   "origem": "auto"
+  },
+  "6675": {
+   "nome": "Adaga Oscilante Navori",
+   "etiqueta": "VEL. ATQ + CRIT",
+   "status": [
+    "Velocidade de Ataque",
+    "Chance de Acerto Crítico",
+    "Velocidade de Movimento"
+   ],
+   "origem": "auto"
+  },
+  "6676": {
+   "nome": "A Coletora",
+   "etiqueta": "AD + LETAL.",
+   "status": [
+    "Dano de Ataque",
+    "Letalidade",
+    "Chance de Acerto Crítico"
+   ],
+   "origem": "auto"
+  },
+  "667666": {
+   "nome": "A Coletora",
+   "etiqueta": "AD + LETAL.",
+   "status": [
+    "Dano de Ataque",
+    "Letalidade",
+    "Chance de Acerto Crítico"
+   ],
+   "origem": "auto"
+  },
+  "6690": {
+   "nome": "Retriz",
+   "etiqueta": "AD + VEL. MOV",
+   "status": [
+    "Dano de Ataque",
+    "Velocidade de Movimento"
+   ],
+   "origem": "auto"
+  },
+  "6692": {
+   "nome": "Eclipse",
+   "etiqueta": "AD + CDR",
+   "status": [
+    "Dano de Ataque",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "6694": {
+   "nome": "Rancor de Serylda",
+   "etiqueta": "AD + PEN. ARM",
+   "status": [
+    "Dano de Ataque",
+    "Penetração de Armadura",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "6695": {
+   "nome": "Presa da Serpente",
+   "etiqueta": "AD + LETAL.",
+   "status": [
+    "Dano de Ataque",
+    "Letalidade"
+   ],
+   "origem": "auto"
+  },
+  "6696": {
+   "nome": "Arco do Axioma",
+   "etiqueta": "AD + LETAL.",
+   "status": [
+    "Dano de Ataque",
+    "Letalidade",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "6697": {
+   "nome": "Húbris",
+   "etiqueta": "AD + LETAL.",
+   "status": [
+    "Dano de Ataque",
+    "Letalidade",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "6698": {
+   "nome": "Hidra Profana",
+   "etiqueta": "AD + LETAL.",
+   "status": [
+    "Dano de Ataque",
+    "Letalidade",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "6699": {
+   "nome": "Cicloespada Voltaica",
+   "etiqueta": "AD + LETAL.",
+   "status": [
+    "Dano de Ataque",
+    "Letalidade",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "771011": {
+   "nome": "Cinto do Gigante",
+   "etiqueta": "VIDA",
+   "status": [
+    "Vida"
+   ],
+   "origem": "auto"
+  },
+  "771018": {
+   "nome": "Capa da Agilidade",
+   "etiqueta": "CRIT",
+   "status": [
+    "Chance de Acerto Crítico"
+   ],
+   "origem": "auto"
+  },
+  "771026": {
+   "nome": "Varinha Explosiva",
+   "etiqueta": "AP",
+   "status": [
+    "Poder de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "771027": {
+   "nome": "Cristal de Safira",
+   "etiqueta": "MANA",
+   "status": [
+    "Mana"
+   ],
+   "origem": "auto"
+  },
+  "771028": {
+   "nome": "Cristal de Rubi",
+   "etiqueta": "VIDA",
+   "status": [
+    "Vida"
+   ],
+   "origem": "auto"
+  },
+  "771029": {
+   "nome": "Couraça de Pano",
+   "etiqueta": "ARMADURA",
+   "status": [
+    "Armadura"
+   ],
+   "origem": "auto"
+  },
+  "771031": {
+   "nome": "Cota de Malha",
+   "etiqueta": "ARMADURA",
+   "status": [
+    "Armadura"
+   ],
+   "origem": "auto"
+  },
+  "771033": {
+   "nome": "Manto Anula-Magia",
+   "etiqueta": "RM",
+   "status": [
+    "Resistência Mágica"
+   ],
+   "origem": "auto"
+  },
+  "771036": {
+   "nome": "Espada Longa",
+   "etiqueta": "AD",
+   "status": [
+    "Dano de Ataque"
+   ],
+   "origem": "auto"
+  },
+  "771037": {
+   "nome": "Picareta",
+   "etiqueta": "AD",
+   "status": [
+    "Dano de Ataque"
+   ],
+   "origem": "auto"
+  },
+  "771038": {
+   "nome": "Espada G. p. C.",
+   "etiqueta": "AD",
+   "status": [
+    "Dano de Ataque"
+   ],
+   "origem": "auto"
+  },
+  "771042": {
+   "nome": "Adaga",
+   "etiqueta": "VEL. ATQ",
+   "status": [
+    "Velocidade de Ataque"
+   ],
+   "origem": "auto"
+  },
+  "771043": {
+   "nome": "Arco Recurvo",
+   "etiqueta": "VEL. ATQ",
+   "status": [
+    "Velocidade de Ataque"
+   ],
+   "origem": "auto"
+  },
+  "771051": {
+   "nome": "Luvas da Pancadaria",
+   "etiqueta": "CRIT",
+   "status": [
+    "Chance de Acerto Crítico"
+   ],
+   "origem": "auto"
+  },
+  "771052": {
+   "nome": "Tomo Amplificador",
+   "etiqueta": "AP",
+   "status": [
+    "Poder de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "771053": {
+   "nome": "Cetro Vampírico",
+   "etiqueta": "AD + ROUBO VIDA",
+   "status": [
+    "Dano de Ataque",
+    "Roubo de Vida"
+   ],
+   "origem": "auto"
+  },
+  "771054": {
+   "nome": "Escudo de Doran",
+   "etiqueta": "VIDA + REGENERACA",
+   "status": [
+    "Vida",
+    "Regeneração de Vida a cada 5s"
+   ],
+   "origem": "auto"
+  },
+  "771055": {
+   "nome": "Lâmina de Doran",
+   "etiqueta": "VIDA + AD",
+   "status": [
+    "Vida",
+    "Dano de Ataque"
+   ],
+   "origem": "auto"
+  },
+  "771056": {
+   "nome": "Anel de Doran",
+   "etiqueta": "VIDA + AP",
+   "status": [
+    "Vida",
+    "Poder de Habilidade",
+    "Regeneração de Mana a cada 5s"
+   ],
+   "origem": "auto"
+  },
+  "771057": {
+   "nome": "Capa Negatron",
+   "etiqueta": "RM",
+   "status": [
+    "Resistência Mágica"
+   ],
+   "origem": "auto"
+  },
+  "771058": {
+   "nome": "Bastão Desnecessariamente Grande",
+   "etiqueta": "AP",
+   "status": [
+    "Poder de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "771080": {
+   "nome": "Pedra Espiritual",
+   "etiqueta": "REGENERACA",
+   "status": [
+    "Regeneração de Vida a cada 5s",
+    "Regeneração de Mana a cada 5s"
+   ],
+   "origem": "auto"
+  },
+  "773001": {
+   "nome": "Cetro Abissal",
+   "etiqueta": "AP + RM",
+   "status": [
+    "Poder de Habilidade",
+    "Resistência Mágica"
+   ],
+   "origem": "auto"
+  },
+  "773003": {
+   "nome": "Cajado do Arcanjo",
+   "etiqueta": "MANA + AP",
+   "status": [
+    "Mana",
+    "Poder de Habilidade",
+    "Regeneração de Mana a cada 5s"
+   ],
+   "origem": "auto"
+  },
+  "773004": {
+   "nome": "Manamune",
+   "etiqueta": "MANA + AD",
+   "status": [
+    "Mana",
+    "Dano de Ataque",
+    "Regeneração de Mana a cada 5s"
+   ],
+   "origem": "auto"
+  },
+  "773005": {
+   "nome": "Empalador de Atma",
+   "etiqueta": "ARMADURA + CRIT",
+   "status": [
+    "Armadura",
+    "Chance de Acerto Crítico"
+   ],
+   "origem": "auto"
+  },
+  "773006": {
+   "nome": "Grevas do Berserker",
+   "etiqueta": "VEL. ATQ",
+   "status": [
+    "Velocidade de Ataque"
+   ],
+   "origem": "auto"
+  },
+  "773010": {
+   "nome": "Catalisador da Proteção",
+   "etiqueta": "VIDA + MANA",
+   "status": [
+    "Vida",
+    "Mana"
+   ],
+   "origem": "auto"
+  },
+  "773020": {
+   "nome": "Sapatos do Feiticeiro",
+   "etiqueta": "PEN. MAG",
+   "status": [
+    "Penetração Mágica"
+   ],
+   "origem": "auto"
+  },
+  "773022": {
+   "nome": "Malho Congelado",
+   "etiqueta": "VIDA + AD",
+   "status": [
+    "Vida",
+    "Dano de Ataque"
+   ],
+   "origem": "auto"
+  },
+  "773023": {
+   "nome": "Sombras Gêmeas",
+   "etiqueta": "AP + RM",
+   "status": [
+    "Poder de Habilidade",
+    "Resistência Mágica",
+    "Velocidade de Movimento"
+   ],
+   "origem": "auto"
+  },
+  "773024": {
+   "nome": "Proteção Glacial",
+   "etiqueta": "ARMADURA + MANA",
+   "status": [
+    "Armadura",
+    "Mana"
+   ],
+   "origem": "auto"
+  },
+  "773025": {
+   "nome": "Manopla dos Glacinatas",
+   "etiqueta": "AP + MANA",
+   "status": [
+    "Poder de Habilidade",
+    "Mana",
+    "Armadura",
+    "Redução do Tempo de Recarga"
+   ],
+   "origem": "auto"
+  },
+  "773026": {
+   "nome": "Anjo Guardião",
+   "etiqueta": "ARMADURA + RM",
+   "status": [
+    "Armadura",
+    "Resistência Mágica"
+   ],
+   "origem": "auto"
+  },
+  "773027": {
+   "nome": "Bastão das Eras",
+   "etiqueta": "VIDA + MANA",
+   "status": [
+    "Vida",
+    "Mana",
+    "Poder de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "773028": {
+   "nome": "Cálice da Harmonia",
+   "etiqueta": "RM + REGENERACA",
+   "status": [
+    "Resistência Mágica",
+    "Regeneração de Mana a cada 5s"
+   ],
+   "origem": "auto"
+  },
+  "773031": {
+   "nome": "Gume do Infinito",
+   "etiqueta": "AD + CRIT",
+   "status": [
+    "Dano de Ataque",
+    "Chance de Acerto Crítico"
+   ],
+   "origem": "auto"
+  },
+  "773035": {
+   "nome": "Último Sussurro",
+   "etiqueta": "AD",
+   "status": [
+    "Dano de Ataque"
+   ],
+   "origem": "auto"
+  },
+  "773041": {
+   "nome": "Ladrão de Almas de Mejai",
+   "etiqueta": "AP",
+   "status": [
+    "Poder de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "773044": {
+   "nome": "Fago",
+   "etiqueta": "VIDA + AD",
+   "status": [
+    "Vida",
+    "Dano de Ataque"
+   ],
+   "origem": "auto"
+  },
+  "773046": {
+   "nome": "Dançarina Fantasma",
+   "etiqueta": "VEL. ATQ + CRIT",
+   "status": [
+    "Velocidade de Ataque",
+    "Chance de Acerto Crítico",
+    "Velocidade de Movimento"
+   ],
+   "origem": "auto"
+  },
+  "773047": {
+   "nome": "Tabi Ninja",
+   "etiqueta": "ARMADURA",
+   "status": [
+    "Armadura"
+   ],
+   "origem": "auto"
+  },
+  "773050": {
+   "nome": "Fervor de Stark",
+   "etiqueta": "VIDA + REDUCAO",
+   "status": [
+    "Vida",
+    "Redução do Tempo de Recarga"
+   ],
+   "origem": "auto"
+  },
+  "773052": {
+   "nome": "Emblema de Bravura",
+   "etiqueta": "ARMADURA",
+   "status": [
+    "Armadura"
+   ],
+   "origem": "auto"
+  },
+  "773056": {
+   "nome": "Mergulhadora",
+   "etiqueta": "VIDA + AP",
+   "status": [
+    "Vida",
+    "Poder de Habilidade",
+    "Regeneração de Vida a cada 5s",
+    "Regeneração de Mana a cada 5s"
+   ],
+   "origem": "auto"
+  },
+  "773057": {
+   "nome": "Fulgor",
+   "etiqueta": "MANA + AP",
+   "status": [
+    "Mana",
+    "Poder de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "773060": {
+   "nome": "Flâmula de Comando",
+   "etiqueta": "AP + ARMADURA",
+   "status": [
+    "Poder de Habilidade",
+    "Armadura",
+    "Redução do Tempo de Recarga"
+   ],
+   "origem": "auto"
+  },
+  "773063": {
+   "nome": "Proteção da Alma",
+   "etiqueta": "VIDA",
+   "status": [
+    "Vida"
+   ],
+   "origem": "auto"
+  },
+  "773064": {
+   "nome": "Força da Natureza",
+   "etiqueta": "RM + VEL. MOV",
+   "status": [
+    "Resistência Mágica",
+    "Velocidade de Movimento",
+    "Regeneração de Vida a cada 5s"
+   ],
+   "origem": "auto"
+  },
+  "773065": {
+   "nome": "Semblante Espiritual",
+   "etiqueta": "VIDA + RM",
+   "status": [
+    "Vida",
+    "Resistência Mágica",
+    "Regeneração de Vida a cada 5s",
+    "Redução do Tempo de Recarga"
+   ],
+   "origem": "auto"
+  },
+  "773067": {
+   "nome": "Gema Ardente",
+   "etiqueta": "VIDA",
+   "status": [
+    "Vida"
+   ],
+   "origem": "auto"
+  },
+  "773068": {
+   "nome": "Capa de Fogo Solar",
+   "etiqueta": "VIDA + ARMADURA",
+   "status": [
+    "Vida",
+    "Armadura"
+   ],
+   "origem": "auto"
+  },
+  "773069": {
+   "nome": "Devaneio de Shurelya",
+   "etiqueta": "VIDA + REGENERACA",
+   "status": [
+    "Vida",
+    "Regeneração de Vida a cada 5s",
+    "Regeneração de Mana a cada 5s",
+    "Redução do Tempo de Recarga"
+   ],
+   "origem": "auto"
+  },
+  "773070": {
+   "nome": "Lágrima da Deusa",
+   "etiqueta": "MANA + REGENERACA",
+   "status": [
+    "Mana",
+    "Regeneração de Mana a cada 5s"
+   ],
+   "origem": "auto"
+  },
+  "773071": {
+   "nome": "O Cutelo Negro",
+   "etiqueta": "VIDA + AD",
+   "status": [
+    "Vida",
+    "Dano de Ataque",
+    "Redução do Tempo de Recarga"
+   ],
+   "origem": "auto"
+  },
+  "773072": {
+   "nome": "A Sedenta por Sangue",
+   "etiqueta": "AD + ROUBO VIDA",
+   "status": [
+    "Dano de Ataque",
+    "Roubo de Vida"
+   ],
+   "origem": "auto"
+  },
+  "773073": {
+   "nome": "Acúmulo de Capa de Fogo Solar",
+   "etiqueta": "VIDA + ARMADURA",
+   "status": [
+    "Vida",
+    "Armadura"
+   ],
+   "origem": "auto"
+  },
+  "773074": {
+   "nome": "Hidra Raivosa",
+   "etiqueta": "AD + ROUBO VIDA",
+   "status": [
+    "Dano de Ataque",
+    "Roubo de Vida",
+    "Regeneração de Vida a cada 5s"
+   ],
+   "origem": "auto"
+  },
+  "773075": {
+   "nome": "Armadura de Espinhos",
+   "etiqueta": "ARMADURA",
+   "status": [
+    "Armadura"
+   ],
+   "origem": "auto"
+  },
+  "773077": {
+   "nome": "Tiamat",
+   "etiqueta": "AD + REGENERACA",
+   "status": [
+    "Dano de Ataque",
+    "Regeneração de Vida a cada 5s"
+   ],
+   "origem": "auto"
+  },
+  "773078": {
+   "nome": "Força da Trindade",
+   "etiqueta": "AD + AP",
+   "status": [
+    "Dano de Ataque",
+    "Poder de Habilidade",
+    "Velocidade de Ataque",
+    "Chance de Acerto Crítico",
+    "Velocidade de Movimento",
+    "Vida",
+    "Mana"
+   ],
+   "origem": "auto"
+  },
+  "773082": {
+   "nome": "Carapaça do Vigia",
+   "etiqueta": "ARMADURA",
+   "status": [
+    "Armadura"
+   ],
+   "origem": "auto"
+  },
+  "773083": {
+   "nome": "Armadura de Warmog",
+   "etiqueta": "VIDA + REGENERACA",
+   "status": [
+    "Vida",
+    "Regeneração de Vida a cada 5s"
+   ],
+   "origem": "auto"
+  },
+  "773084": {
+   "nome": "Medalhão Enervante",
+   "etiqueta": "VIDA + MANA",
+   "status": [
+    "Vida",
+    "Mana",
+    "Redução do Tempo de Recarga"
+   ],
+   "origem": "auto"
+  },
+  "773085": {
+   "nome": "Furacão de Runaan",
+   "etiqueta": "VEL. ATQ",
+   "status": [
+    "Velocidade de Ataque"
+   ],
+   "origem": "auto"
+  },
+  "773086": {
+   "nome": "Zelo",
+   "etiqueta": "VEL. ATQ + CRIT",
+   "status": [
+    "Velocidade de Ataque",
+    "Chance de Acerto Crítico",
+    "Velocidade de Movimento"
+   ],
+   "origem": "auto"
+  },
+  "773087": {
+   "nome": "Faca de Statikk",
+   "etiqueta": "VEL. ATQ + CRIT",
+   "status": [
+    "Velocidade de Ataque",
+    "Chance de Acerto Crítico",
+    "Velocidade de Movimento"
+   ],
+   "origem": "auto"
+  },
+  "773089": {
+   "nome": "Capuz da Morte de Rabadon",
+   "etiqueta": "AP",
+   "status": [
+    "Poder de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "773091": {
+   "nome": "Limite da Razão",
+   "etiqueta": "VEL. ATQ + RM",
+   "status": [
+    "Velocidade de Ataque",
+    "Resistência Mágica"
+   ],
+   "origem": "auto"
+  },
+  "773092": {
+   "nome": "Estilhaço de Gelo Verdadeiro",
+   "etiqueta": "AP",
+   "status": [
+    "Poder de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "773093": {
+   "nome": "Espada Avarenta",
+   "etiqueta": "CRIT",
+   "status": [
+    "Chance de Acerto Crítico"
+   ],
+   "origem": "auto"
+  },
+  "773096": {
+   "nome": "Pedra Filosofal",
+   "etiqueta": "REGENERACA",
+   "status": [
+    "Regeneração de Vida a cada 5s",
+    "Regeneração de Mana a cada 5s"
+   ],
+   "origem": "auto"
+  },
+  "773098": {
+   "nome": "Adaga da Sorte",
+   "etiqueta": "AP",
+   "status": [
+    "Poder de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "773100": {
+   "nome": "Perdição de Lich",
+   "etiqueta": "AP + MANA",
+   "status": [
+    "Poder de Habilidade",
+    "Mana",
+    "Velocidade de Movimento"
+   ],
+   "origem": "auto"
+  },
+  "773101": {
+   "nome": "Ferrão",
+   "etiqueta": "VEL. ATQ",
+   "status": [
+    "Velocidade de Ataque"
+   ],
+   "origem": "auto"
+  },
+  "773102": {
+   "nome": "Véu da Banshee",
+   "etiqueta": "VIDA + RM",
+   "status": [
+    "Vida",
+    "Resistência Mágica"
+   ],
+   "origem": "auto"
+  },
+  "773105": {
+   "nome": "Égide da Legião",
+   "etiqueta": "VIDA + ARMADURA",
+   "status": [
+    "Vida",
+    "Armadura",
+    "Resistência Mágica"
+   ],
+   "origem": "auto"
+  },
+  "773106": {
+   "nome": "Navalhas de Madred",
+   "etiqueta": "ARMADURA",
+   "status": [
+    "Armadura"
+   ],
+   "origem": "auto"
+  },
+  "773107": {
+   "nome": "Baluarte Rúnico",
+   "etiqueta": "VIDA + ARMADURA",
+   "status": [
+    "Vida",
+    "Armadura",
+    "Resistência Mágica"
+   ],
+   "origem": "auto"
+  },
+  "773108": {
+   "nome": "Códex Demoníaco",
+   "etiqueta": "AP",
+   "status": [
+    "Poder de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "773109": {
+   "nome": "Navalha Sangrenta de Madred",
+   "etiqueta": "AD + VEL. ATQ",
+   "status": [
+    "Dano de Ataque",
+    "Velocidade de Ataque",
+    "Armadura"
+   ],
+   "origem": "auto"
+  },
+  "773110": {
+   "nome": "Coração Congelado",
+   "etiqueta": "ARMADURA + MANA",
+   "status": [
+    "Armadura",
+    "Mana",
+    "Redução do Tempo de Recarga"
+   ],
+   "origem": "auto"
+  },
+  "773111": {
+   "nome": "Passos de Mercúrio",
+   "etiqueta": "RM",
+   "status": [
+    "Resistência Mágica"
+   ],
+   "origem": "auto"
+  },
+  "773114": {
+   "nome": "Doença",
+   "etiqueta": "AP + VEL. ATQ",
+   "status": [
+    "Poder de Habilidade",
+    "Velocidade de Ataque"
+   ],
+   "origem": "auto"
+  },
+  "773115": {
+   "nome": "Dente de Na'Shor",
+   "etiqueta": "AP + VEL. ATQ",
+   "status": [
+    "Poder de Habilidade",
+    "Velocidade de Ataque",
+    "Redução do Tempo de Recarga"
+   ],
+   "origem": "auto"
+  },
+  "773116": {
+   "nome": "Cetro de Cristal de Rylai",
+   "etiqueta": "VIDA + AP",
+   "status": [
+    "Vida",
+    "Poder de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "773123": {
+   "nome": "Chamado do Carrasco",
+   "etiqueta": "AD + CRIT",
+   "status": [
+    "Dano de Ataque",
+    "Chance de Acerto Crítico"
+   ],
+   "origem": "auto"
+  },
+  "773124": {
+   "nome": "Lâmina da Fúria de Guinsoo",
+   "etiqueta": "AD + AP",
+   "status": [
+    "Dano de Ataque",
+    "Poder de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "773128": {
+   "nome": "Sufocamento Ígneo",
+   "etiqueta": "AP + REDUCAO",
+   "status": [
+    "Poder de Habilidade",
+    "Redução do Tempo de Recarga"
+   ],
+   "origem": "auto"
+  },
+  "773132": {
+   "nome": "Coração de Ouro",
+   "etiqueta": "VIDA",
+   "status": [
+    "Vida"
+   ],
+   "origem": "auto"
+  },
+  "773134": {
+   "nome": "Brutalizador",
+   "etiqueta": "AD",
+   "status": [
+    "Dano de Ataque"
+   ],
+   "origem": "auto"
+  },
+  "773135": {
+   "nome": "Cajado do Vazio",
+   "etiqueta": "AP",
+   "status": [
+    "Poder de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "773136": {
+   "nome": "Máscara Assustadora",
+   "etiqueta": "AP + VIDA",
+   "status": [
+    "Poder de Habilidade",
+    "Vida"
+   ],
+   "origem": "auto"
+  },
+  "773138": {
+   "nome": "Leviatã",
+   "etiqueta": "VIDA",
+   "status": [
+    "Vida"
+   ],
+   "origem": "auto"
+  },
+  "773139": {
+   "nome": "Cimitarra Mercurial",
+   "etiqueta": "AD + RM",
+   "status": [
+    "Dano de Ataque",
+    "Resistência Mágica"
+   ],
+   "origem": "auto"
+  },
+  "773140": {
+   "nome": "Bandana de Mercúrio",
+   "etiqueta": "RM",
+   "status": [
+    "Resistência Mágica"
+   ],
+   "origem": "auto"
+  },
+  "773141": {
+   "nome": "Espada do Oculto",
+   "etiqueta": "AD",
+   "status": [
+    "Dano de Ataque"
+   ],
+   "origem": "auto"
+  },
+  "773142": {
+   "nome": "Lâmina Fantasma de Youmuu",
+   "etiqueta": "AD + CRIT",
+   "status": [
+    "Dano de Ataque",
+    "Chance de Acerto Crítico",
+    "Redução do Tempo de Recarga"
+   ],
+   "origem": "auto"
+  },
+  "773143": {
+   "nome": "Presságio de Randuin",
+   "etiqueta": "VIDA + ARMADURA",
+   "status": [
+    "Vida",
+    "Armadura"
+   ],
+   "origem": "auto"
+  },
+  "773144": {
+   "nome": "Alfanje das Águas de Sentina",
+   "etiqueta": "AD + ROUBO VIDA",
+   "status": [
+    "Dano de Ataque",
+    "Roubo de Vida"
+   ],
+   "origem": "auto"
+  },
+  "773145": {
+   "nome": "Revólver Hextec",
+   "etiqueta": "AP",
+   "status": [
+    "Poder de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "773146": {
+   "nome": "Pistola Laminar Hextec",
+   "etiqueta": "AP + AD",
+   "status": [
+    "Poder de Habilidade",
+    "Dano de Ataque",
+    "Roubo de Vida"
+   ],
+   "origem": "auto"
+  },
+  "773151": {
+   "nome": "Tormento de Liandry",
+   "etiqueta": "AP + VIDA",
+   "status": [
+    "Poder de Habilidade",
+    "Vida"
+   ],
+   "origem": "auto"
+  },
+  "773152": {
+   "nome": "Vontade dos Anciões",
+   "etiqueta": "AP",
+   "status": [
+    "Poder de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "773153": {
+   "nome": "Espada do Rei Destruído",
+   "etiqueta": "AD + VEL. ATQ",
+   "status": [
+    "Dano de Ataque",
+    "Velocidade de Ataque",
+    "Roubo de Vida"
+   ],
+   "origem": "auto"
+  },
+  "773154": {
+   "nome": "Lanterna de Wriggle",
+   "etiqueta": "VEL. ATQ + ARMADURA",
+   "status": [
+    "Velocidade de Ataque",
+    "Armadura",
+    "Roubo de Vida"
+   ],
+   "origem": "auto"
+  },
+  "773155": {
+   "nome": "Hexdrinker",
+   "etiqueta": "AD + RM",
+   "status": [
+    "Dano de Ataque",
+    "Resistência Mágica"
+   ],
+   "origem": "auto"
+  },
+  "773156": {
+   "nome": "Mandíbula de Malmortius",
+   "etiqueta": "AD + RM",
+   "status": [
+    "Dano de Ataque",
+    "Resistência Mágica"
+   ],
+   "origem": "auto"
+  },
+  "773157": {
+   "nome": "Ampulheta de Zhonya",
+   "etiqueta": "AP + ARMADURA",
+   "status": [
+    "Poder de Habilidade",
+    "Armadura"
+   ],
+   "origem": "auto"
+  },
+  "773161": {
+   "nome": "Lâmina Enfeitiçada Moonflair",
+   "etiqueta": "AP + ARMADURA",
+   "status": [
+    "Poder de Habilidade",
+    "Armadura",
+    "Resistência Mágica"
+   ],
+   "origem": "auto"
+  },
+  "773162": {
+   "nome": "Manto e Adaga",
+   "etiqueta": "VEL. ATQ + CRIT",
+   "status": [
+    "Velocidade de Ataque",
+    "Chance de Acerto Crítico"
+   ],
+   "origem": "auto"
+  },
+  "773165": {
+   "nome": "Morellonomicon",
+   "etiqueta": "AP + REGENERACA",
+   "status": [
+    "Poder de Habilidade",
+    "Regeneração de Mana a cada 5s",
+    "Redução do Tempo de Recarga"
+   ],
+   "origem": "auto"
+  },
+  "773172": {
+   "nome": "Zéfiro",
+   "etiqueta": "AD + VEL. ATQ",
+   "status": [
+    "Dano de Ataque",
+    "Velocidade de Ataque",
+    "Velocidade de Movimento",
+    "Redução do Tempo de Recarga"
+   ],
+   "origem": "auto"
+  },
+  "773173": {
+   "nome": "Milagre de Eleisa",
+   "etiqueta": "REGENERACA",
+   "status": [
+    "Regeneração de Vida a cada 5s",
+    "Regeneração de Mana a cada 5s"
+   ],
+   "origem": "auto"
+  },
+  "773174": {
+   "nome": "Jarro de Mana de Shushei",
+   "etiqueta": "AP + RM",
+   "status": [
+    "Poder de Habilidade",
+    "Resistência Mágica",
+    "Redução do Tempo de Recarga",
+    "Regeneração de Mana a cada 5s"
+   ],
+   "origem": "auto"
+  },
+  "773178": {
+   "nome": "Centelha Iônica",
+   "etiqueta": "VEL. ATQ + VIDA",
+   "status": [
+    "Velocidade de Ataque",
+    "Vida"
+   ],
+   "origem": "auto"
+  },
+  "773190": {
+   "nome": "Medalhão dos Solari de Ferro",
+   "etiqueta": "VIDA + ARMADURA",
+   "status": [
+    "Vida",
+    "Armadura"
+   ],
+   "origem": "auto"
+  },
+  "773191": {
+   "nome": "Armaguarda da Caçadora",
+   "etiqueta": "ARMADURA + AP",
+   "status": [
+    "Armadura",
+    "Poder de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "773206": {
+   "nome": "Espírito da Aparição Espectral",
+   "etiqueta": "AP + REGENERACA",
+   "status": [
+    "Poder de Habilidade",
+    "Regeneração de Mana a cada 5s",
+    "Redução do Tempo de Recarga"
+   ],
+   "origem": "auto"
+  },
+  "773207": {
+   "nome": "Espírito do Golem Ancião",
+   "etiqueta": "VIDA + REGENERACA",
+   "status": [
+    "Vida",
+    "Regeneração de Vida a cada 5s",
+    "Regeneração de Mana a cada 5s",
+    "Redução do Tempo de Recarga"
+   ],
+   "origem": "auto"
+  },
+  "773209": {
+   "nome": "Espírito do Lagarto Ancião",
+   "etiqueta": "AD + REGENERACA",
+   "status": [
+    "Dano de Ataque",
+    "Regeneração de Vida a cada 5s",
+    "Regeneração de Mana a cada 5s",
+    "Redução do Tempo de Recarga"
+   ],
+   "origem": "auto"
+  },
+  "773211": {
+   "nome": "Capuz do Espectro",
+   "etiqueta": "VIDA + RM",
+   "status": [
+    "Vida",
+    "Resistência Mágica"
+   ],
+   "origem": "auto"
+  },
+  "773222": {
+   "nome": "Cadinho de Mikael",
+   "etiqueta": "RM + REGENERACA",
+   "status": [
+    "Resistência Mágica",
+    "Regeneração de Vida a cada 5s",
+    "Regeneração de Mana a cada 5s"
+   ],
+   "origem": "auto"
+  },
+  "773504": {
+   "nome": "Turíbulo Ardente",
+   "etiqueta": "AP + REDUCAO",
+   "status": [
+    "Poder de Habilidade",
+    "Redução do Tempo de Recarga",
+    "Regeneração de Mana a cada 5s"
+   ],
+   "origem": "auto"
+  },
+  "773512": {
+   "nome": "Portal de Zz'Rot",
+   "etiqueta": "ARMADURA + RM",
+   "status": [
+    "Armadura",
+    "Resistência Mágica",
+    "Regeneração de Vida a cada 5s"
+   ],
+   "origem": "auto"
+  },
+  "8010": {
+   "nome": "Maldição Sanguinária",
+   "etiqueta": "AP + VIDA",
+   "status": [
+    "Poder de Habilidade",
+    "Vida",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "8020": {
+   "nome": "Máscara Abissal",
+   "etiqueta": "VIDA + RM",
+   "status": [
+    "Vida",
+    "Resistência Mágica",
+    "Aceleração de Habilidade"
+   ],
+   "origem": "auto"
+  },
+  "994403": {
+   "nome": "Espátula Dourada",
+   "etiqueta": "AD + AP",
+   "status": [
+    "Dano de Ataque",
+    "Poder de Habilidade",
+    "Velocidade de Ataque",
+    "Chance de Acerto Crítico",
+    "Vida",
+    "Armadura",
+    "Resistência Mágica",
+    "Mana",
+    "Aceleração de Habilidade",
+    "Velocidade de Movimento",
+    "Roubo de Vida",
+    "Regeneração de Vida base",
+    "Regeneração de Mana base"
+   ],
+   "origem": "auto"
+  }
+ }
+}

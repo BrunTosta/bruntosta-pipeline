@@ -1,0 +1,51 @@
+{
+ "quando": "2026-11-30T02:58:59",
+ "feito_por": "checagem técnica local (ffmpeg/ffprobe), não IA",
+ "master": {
+  "caminho": "saida/producao_2026-11-30/short_veigar_double_dragao.mp4",
+  "classe": "VERTICAL",
+  "bytes": 53168742,
+  "modificado": "2026-11-30T02:58:39",
+  "largura": 1080,
+  "altura": 1920,
+  "fps": 60.0,
+  "codec": "h264 High",
+  "bitrate_video_kbps": 18914,
+  "duracao_s": 22.1,
+  "sha256": "cc8185c474ae5cdf0ecd5d576a5add39e1059b1b1626e00964f1715b3e214abb"
+ },
+ "medidas": {
+  "lufs_integrado": -14.4,
+  "true_peak_dbtp": -1.8,
+  "inicio_av_s": 0.0,
+  "dif_duracao_av_s": 0.0,
+  "telas_pretas": [],
+  "imagem_congelada_2s": []
+ },
+ "criterios": {
+  "classe final (MASTER/VERTICAL)": true,
+  "resolução >= 1920x1080 / 1080x1920": true,
+  "fps >= 59": true,
+  "bitrate de vídeo >= 8 Mbps": true,
+  "loudness -14 ± 1 LUFS": true,
+  "true peak <= -1 dBTP": true,
+  "início áudio/vídeo alinhado (< 50 ms)": true,
+  "duração áudio x vídeo (< 100 ms)": true,
+  "sem tela preta no meio (> 0,5 s)": true
+ },
+ "automatico_ok": true,
+ "quadros_resolucao_original": [
+  "trabalho/estudio/short_veigar_double_dragao/quadros_master/q_0001.00.png",
+  "trabalho/estudio/short_veigar_double_dragao/quadros_master/q_0007.00.png",
+  "trabalho/estudio/short_veigar_double_dragao/quadros_master/q_0013.00.png",
+  "trabalho/estudio/short_veigar_double_dragao/quadros_master/q_0019.00.png"
+ ],
+ "inspecao_visual": {
+  "quando": "2026-11-30T03:00:19",
+  "ok": true,
+  "nota": "Claude 30/11: quadros conferidos: gancho no topo, recorte acompanha a luta, webcam crua do jogo desfocada, rosto só no círculo, chips KILL NA SYNDRA / DOUBLE KILL / DRAGÃO DA MONTANHA, falas do Bruno, pergunta final na faixa de cima.",
+  "feito_por": "Claude (coordenador), quadros PNG em resolução original"
+ },
+ "aprovado_tecnico": true,
+ "limites": "Sincronia labial não é medida automaticamente; congelamento pode ser legítimo (tela de loading/morte)."
+}

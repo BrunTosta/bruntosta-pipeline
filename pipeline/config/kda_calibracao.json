@@ -1,0 +1,33 @@
+{
+ "_info": "KDAs lidos à mão (zoom no HUD) para ensinar o leitor automático. t = segundos da gravação.",
+ "1080x1920": [
+  {"video": "entrada\\arquivo\\Record_2026-09-30-18-14-04.mp4", "t": 434, "kda": "0/0/0"},
+  {"video": "entrada\\arquivo\\Record_2026-09-30-18-14-04.mp4", "t": 696, "kda": "1/1/0"},
+  {"video": "entrada\\arquivo\\Record_2026-09-30-18-14-04.mp4", "t": 706, "kda": "2/1/0"},
+  {"video": "entrada\\arquivo\\Record_2026-09-30-18-14-04.mp4", "t": 900, "kda": "2/2/0"},
+  {"video": "entrada\\arquivo\\Record_2026-09-30-18-14-04.mp4", "t": 1200, "kda": "3/3/0"},
+  {"video": "entrada\\arquivo\\Record_2026-09-30-18-14-04.mp4", "t": 1249, "kda": "4/3/0"},
+  {"video": "entrada\\arquivo\\Record_2026-09-30-18-14-04.mp4", "t": 1255, "kda": "5/3/0"},
+  {"video": "entrada\\arquivo\\Record_2026-09-30-18-14-04.mp4", "t": 1265, "kda": "5/3/1"},
+  {"video": "entrada\\arquivo\\Record_2026-09-30-18-14-04.mp4", "t": 1290, "kda": "6/3/1"},
+  {"video": "entrada\\arquivo\\Record_2026-09-30-18-14-04.mp4", "t": 1500, "kda": "6/4/3"},
+  {"video": "entrada\\arquivo\\Record_2026-09-30-18-14-04.mp4", "t": 1800, "kda": "8/6/5"},
+  {"video": "entrada\\arquivo\\Record_2026-09-30-18-14-04.mp4", "t": 1980, "kda": "8/7/6"},
+  {"video": "entrada\\arquivo\\Record_2026-09-30-18-14-04.mp4", "t": 2028, "kda": "8/7/7"},
+  {"video": "entrada\\arquivo\\Record_2026-09-30-18-14-04.mp4", "t": 2031, "kda": "9/7/7"},
+  {"video": "entrada\\arquivo\\Record_2026-09-30-18-14-04.mp4", "t": 2036, "kda": "10/7/7"},
+  {"video": "entrada\\arquivo\\Record_2026-09-30-18-14-04.mp4", "t": 2100, "kda": "11/7/7"},
+  {"video": "entrada\\arquivo\\Record_2026-09-30-18-14-04.mp4", "t": 2185, "kda": "11/8/7"}
+ ],
+ "1920x1080": [
+  {"video": "..\\intro\\2026-10-21 15-11-01.mp4", "t": 1380, "kda": "4/4/2"},
+  {"video": "..\\intro\\2026-10-21 15-38-34.mp4", "t": 1500, "kda": "11/4/6"},
+  {"video": "..\\intro\\2026-10-21 15-38-34.mp4", "t": 1680, "kda": "12/4/6"},
+  {"video": "..\\intro\\2026-10-26 23-07-41.mp4", "t": 1650, "kda": "7/5/7"},
+  {"video": "..\\intro\\2026-10-26 23-38-30.mp4", "t": 2280, "kda": "9/5/7"},
+  {"video": "..\\intro\\2026-10-26 23-38-30.mp4", "t": 2460, "kda": "10/6/7"},
+  {"video": "..\\intro\\2026-10-27 00-35-40.mp4", "t": 1950, "kda": "10/8/15"},
+  {"video": "..\\intro\\2026-10-27 23-12-52.mp4", "t": 1830, "kda": "3/8/5"},
+  {"video": "..\\intro\\2026-10-27 23-50-14.mp4", "t": 2670, "kda": "17/9/17"}
+ ]
+}

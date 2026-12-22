@@ -1,0 +1,116 @@
+{
+ "data": "2026-11-30",
+ "aprovado": true,
+ "producao": "veigar_2026-11-30",
+ "aprovacao": {
+  "texto_do_bruno": "aprovado",
+  "quando": "2026-11-30T14:31:21",
+  "contexto": "aprovou depois de confirmar a capa A2 (\"Fica a A2\"); horários do lote como propostos"
+ },
+ "observacoes": [
+  "Vídeo relacionado dos 2 Shorts = este longo (só no YouTube Studio, depois que o longo estiver público).",
+  "Sem selo de IA (Bruno 27/11). Sem música: a trilha licenciada precisa ser baixada de novo da Biblioteca de Áudio do YouTube."
+ ],
+ "itens": [
+  {
+   "projeto": "2026-11-30_01-49-46",
+   "tipo": "longo",
+   "ficheiro": "saida/producao_2026-11-30/longo_veigar_mid_double_dragao.mp4",
+   "titulo": "Eles se RENDERAM aos 15 minutos (22 x 10 pra nós) | Veigar mid",
+   "titulo_alternativo": "Double kill de Veigar no dragão… e o time deles desistiu aos 15",
+   "descricao": "Veigar mid na ranqueada solo: vitória aos 15:50, com o time inimigo se rendendo e 22 x 10 no placar.\n\nOs lances da partida: a troca com o Pyke na rota, o double kill na luta do Dragão da Montanha (Syndra e Nasus) e a luta final até o nexus.\n\nNúmeros oficiais da partida: KDA 6/4/3 · 9.158 de dano em campeões · 120 de farm · dois dragões pro time · placar final 22 x 10.\n\nE você: Veigar é mais forte no mid ou no bot? Comenta aí.\n\nCapítulos:\n0:00 Abertura: double kill no dragão\n0:21 Runas\n0:27 O começo\n0:39 A rota contra a Syndra\n2:54 A luta do dragão\n4:04 O final\n5:06 Fim de partida\n\nA partida e eu somos reais; os cortes, as legendas e os cartões da edição foram feitos com ajuda de IA.\n\n#leagueoflegends #lol #veigar\n\n🖼️ Miniatura: ilustração feita com IA a partir de fotos minhas, sobre a rendição real desta partida.\n🎵 Música dos time-lapses: Biblioteca de Áudio do YouTube.",
+   "tags": [
+    "League of Legends",
+    "LoL",
+    "Veigar",
+    "Veigar mid",
+    "ranqueada"
+   ],
+   "thumbnail": "saida/producao_2026-11-30/capa_longo.jpg",
+   "modo": "agendar",
+   "publicar": "2026-12-01 22:00",
+   "ia": false,
+   "master": {
+    "caminho": "saida/producao_2026-11-30/longo_veigar_mid_double_dragao.mp4",
+    "classe": "MASTER",
+    "bytes": 776020181,
+    "modificado": "2026-11-30T14:01:09",
+    "largura": 1920,
+    "altura": 1080,
+    "fps": 60.0,
+    "codec": "h264 High",
+    "bitrate_video_kbps": 19267,
+    "duracao_s": 316.917,
+    "sha256": "c438db21d9791bf7b169acce07c9a0fda1a68410d49c9dd1c723b2cba148cada"
+   }
+  },
+  {
+   "projeto": "2026-11-30_01-49-46",
+   "tipo": "short",
+   "ficheiro": "saida/producao_2026-11-30/short_veigar_double_dragao.mp4",
+   "titulo": "Double kill de Veigar na luta do dragão 🐉 #Shorts",
+   "titulo_alternativo": "“Que isso, hein, Bruno?” (double kill de Veigar) #Shorts",
+   "descricao": "Veigar mid: double kill na Syndra e no Nasus na luta do Dragão da Montanha. A partida completa está no canal.\n\n#leagueoflegends #lol #veigar #shorts",
+   "tags": [
+    "League of Legends",
+    "LoL",
+    "Veigar",
+    "Shorts"
+   ],
+   "modo": "agendar",
+   "publicar": "2026-12-06 21:00",
+   "ia": false,
+   "tiktok": {
+    "horario": "2026-12-06 20:00",
+    "legenda": "Double kill de Veigar na luta do dragão 🐉 #leagueoflegends #lol #veigar #ia"
+   },
+   "master": {
+    "caminho": "saida/producao_2026-11-30/short_veigar_double_dragao.mp4",
+    "classe": "VERTICAL",
+    "bytes": 53168742,
+    "modificado": "2026-11-30T02:58:39",
+    "largura": 1080,
+    "altura": 1920,
+    "fps": 60.0,
+    "codec": "h264 High",
+    "bitrate_video_kbps": 18914,
+    "duracao_s": 22.1,
+    "sha256": "cc8185c474ae5cdf0ecd5d576a5add39e1059b1b1626e00964f1715b3e214abb"
+   }
+  },
+  {
+   "projeto": "2026-11-30_01-49-46",
+   "tipo": "short",
+   "ficheiro": "saida/producao_2026-11-30/short_veigar_rendicao.mp4",
+   "titulo": "Eles se renderam aos 15 minutos 😳 #Shorts",
+   "titulo_alternativo": "22 x 10 e o time deles desistiu aos 15 #Shorts",
+   "descricao": "Veigar mid: os dois últimos kills, o nexus e a vitória aos 15:50, com o time inimigo se rendendo (22 x 10). A partida completa está no canal.\n\n#leagueoflegends #lol #veigar #shorts",
+   "tags": [
+    "League of Legends",
+    "LoL",
+    "Veigar",
+    "Shorts"
+   ],
+   "modo": "agendar",
+   "publicar": "2026-12-07 21:00",
+   "ia": false,
+   "tiktok": {
+    "horario": "2026-12-07 20:00",
+    "legenda": "Eles se renderam aos 15 minutos 😳 #leagueoflegends #lol #veigar #ia"
+   },
+   "master": {
+    "caminho": "saida/producao_2026-11-30/short_veigar_rendicao.mp4",
+    "classe": "VERTICAL",
+    "bytes": 111551008,
+    "modificado": "2026-11-30T13:27:29",
+    "largura": 1080,
+    "altura": 1920,
+    "fps": 60.0,
+    "codec": "h264 High",
+    "bitrate_video_kbps": 18817,
+    "duracao_s": 46.6,
+    "sha256": "82b5ce3c1ce012a8b0b6505f8f5380cdb68bfb7b85e996be22ed54534a1f9a15"
+   }
+  }
+ ]
+}

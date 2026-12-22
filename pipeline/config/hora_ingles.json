@@ -1,0 +1,29 @@
+{
+  "_sobre": "Banco da 'Hora do Inglês' (21/11, experimento). Expressões reais usadas no chat/voz do servidor europeu. Cada item: en (como se fala), pt (tradução PT-BR), quando (em que situação usar), contextos (morte, luta, rota, objetivo, chat, fim). Revisado pelo Claude; o Bruno pode tirar/pôr itens à vontade. O coach NÃO inventa expressões fora desta lista.",
+  "itens": [
+    {"id": "play_safe", "en": "Play safe", "pt": "Joga seguro", "quando": "quando o time está atrás ou o inimigo da rota sumiu: nada de arriscar", "contextos": ["morte", "rota"]},
+    {"id": "enemy_missing", "en": "Enemy missing", "pt": "Inimigo sumiu", "quando": "pra avisar que o adversário da sua rota saiu do mapa; também se escreve MIA", "contextos": ["rota", "morte"]},
+    {"id": "oom", "en": "I'm out of mana", "pt": "Estou sem mana", "quando": "antes de uma luta, pra avisar que não dá pra usar as skills; no chat vira OOM", "contextos": ["rota", "luta"]},
+    {"id": "nice_try", "en": "Nice try", "pt": "Boa tentativa", "quando": "quando a jogada quase deu certo; dá pra usar sério ou zoando", "contextos": ["morte", "chat"]},
+    {"id": "we_can_win", "en": "We can win this", "pt": "A gente consegue ganhar essa", "quando": "pra animar o time quando a partida está difícil", "contextos": ["morte", "fim", "chat"]},
+    {"id": "my_bad", "en": "My bad", "pt": "Foi mal, erro meu", "quando": "quando você errou e quer assumir rápido, sem textão", "contextos": ["morte", "chat"]},
+    {"id": "group_mid", "en": "Group mid", "pt": "Agrupa no meio", "quando": "no meio do jogo, quando o time precisa andar junto pra empurrar a rota do meio", "contextos": ["objetivo", "chat"]},
+    {"id": "back_off", "en": "Back off", "pt": "Recua", "quando": "quando a luta ficou ruim e é melhor sair antes de morrer", "contextos": ["luta", "morte"]},
+    {"id": "wait_for_me", "en": "Wait for me", "pt": "Me espera", "quando": "quando você está renascendo e o time quer lutar sem você", "contextos": ["morte"]},
+    {"id": "jungle_top_side", "en": "Jungler top side", "pt": "O caçador está do lado de cima", "quando": "pra avisar onde o caçador inimigo apareceu, e o bot poder jogar mais solto", "contextos": ["rota"]},
+    {"id": "push_wave", "en": "Push the wave", "pt": "Empurra a onda de tropas", "quando": "antes de voltar pra base ou de ir num objetivo, pra não perder tropa", "contextos": ["rota", "objetivo"]},
+    {"id": "freeze", "en": "Freeze the wave", "pt": "Congela a onda", "quando": "segurar as tropas perto da sua torre pra o inimigo ter que se expor", "contextos": ["rota"]},
+    {"id": "no_flash", "en": "No flash", "pt": "Sem Flash", "quando": "avisar que o inimigo (ou você) acabou de usar o Flash: é hora de punir", "contextos": ["rota", "luta"]},
+    {"id": "ward_river", "en": "Ward the river", "pt": "Coloca sentinela no rio", "quando": "antes do dragão ou quando o caçador inimigo some", "contextos": ["objetivo", "morte"]},
+    {"id": "lets_do_dragon", "en": "Let's do dragon", "pt": "Vamos fazer o dragão", "quando": "quando inimigos estão mortos ou longe e o dragão está vivo", "contextos": ["objetivo"]},
+    {"id": "dont_fight", "en": "Don't fight", "pt": "Não luta", "quando": "quando o time está com menos gente ou sem as ults", "contextos": ["luta", "morte"]},
+    {"id": "focus_adc", "en": "Focus the ADC", "pt": "Foca o atirador", "quando": "na luta, pra matar primeiro quem dá mais dano", "contextos": ["luta"]},
+    {"id": "on_my_way", "en": "On my way", "pt": "Estou indo", "quando": "quando você vai ajudar alguém; também aparece como o ping de 'a caminho'", "contextos": ["chat", "objetivo"]},
+    {"id": "well_played", "en": "Well played", "pt": "Bem jogado", "quando": "pra elogiar uma jogada boa, até do inimigo; no chat vira WP", "contextos": ["chat", "fim"]},
+    {"id": "gg", "en": "Good game", "pt": "Bom jogo", "quando": "no fim da partida, ganhando ou perdendo; no chat vira GG", "contextos": ["fim"]},
+    {"id": "no_ult", "en": "He has no ult", "pt": "Ele está sem ult", "quando": "quando o inimigo acabou de usar o ultimate: janela pra lutar", "contextos": ["luta", "rota"]},
+    {"id": "i_got_caught", "en": "I got caught", "pt": "Me pegaram", "quando": "quando você morreu sozinho fora de posição e quer avisar o time", "contextos": ["morte"]},
+    {"id": "back_to_base", "en": "Let's back", "pt": "Bora voltar pra base", "quando": "depois de uma luta, pra todo mundo comprar itens junto", "contextos": ["objetivo", "morte"]},
+    {"id": "careful", "en": "Be careful", "pt": "Toma cuidado", "quando": "quando um aliado está avançado demais sem visão", "contextos": ["rota", "morte"]}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+ "_info": "Léxico do motor editorial (F5, 14/11/2026). Palavras e expressões em minúsculas, sem acento. É HEURÍSTICA: serve para sugerir reação/humor/risco e SEMPRE vem marcada com confiança baixa quando é a única evidência. 'palavrao' alimenta aviso de corte/bipe, não censura nada.",
+ "exclamacao": ["caramba", "meu deus", "nossa", "bizarro", "absurdo", "insano", "loucura", "que isso", "wtf", "what the", "olha isso", "impossivel",
+                "como assim", "nao acredito", "sem chance", "de novo", "que dano", "ace", "penta", "pentakill", "quadra", "triple", "double", "gg"],
+ "humor_erro": ["kkk", "haha", "brincadeira", "trolei", "troll", "fui burro", "que burro", "errei", "erro meu", "besteira", "mini derrame", "fatalho",
+                "tava de graca", "ta de brincadeira", "aff", "nao pode"],
+ "palavrao": ["porra", "caralho", "merda", "bosta", "foda", "puta", "fuder", "fdp", "pqp", "cuzao", "arrombado", "what the fuck", "fuck", "shit"]
+}

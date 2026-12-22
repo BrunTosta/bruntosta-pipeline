@@ -1,0 +1,49 @@
+{
+ "gancho": "Aos 0:00 o vídeo começa com uma Double Kill na luta do dragão, capturando a atenção imediata com ação de alta intensidade.",
+ "tempo_morto": [
+  {
+   "de": 32,
+   "ate": 42,
+   "motivo": "O campeão caminha do mid para o rio sem que nada aconteça."
+  },
+  {
+   "de": 58,
+   "ate": 102,
+   "motivo": "Período longo de deslocamento e farm passivo sem interações relevantes."
+  },
+  {
+   "de": 226,
+   "ate": 236,
+   "motivo": "O jogador retorna à base e compra itens, gerando uma quebra no ritmo da ação."
+  }
+ ],
+ "problemas": [
+  {
+   "segundo": 59,
+   "tipo": "audio",
+   "descricao": "O áudio de jogo apresenta uma queda notável de volume que distrai da narração do Bruno."
+  },
+  {
+   "segundo": 341,
+   "tipo": "legenda",
+   "descricao": "A legenda 'Que isso, hein, Bruno?' aparece com leve atraso em relação à fala do streamer."
+  }
+ ],
+ "momentos_fortes": [
+  {
+   "segundo": 1,
+   "o_que": "Double Kill na luta do Dragão."
+  },
+  {
+   "segundo": 322,
+   "o_que": "Outplay no dragão com a eliminação da Syndra e Nasus."
+  },
+  {
+   "segundo": 433,
+   "o_que": "Teamfight decisiva que leva à rendição inimiga."
+  }
+ ],
+ "nota": 8,
+ "mudanca_principal": "Reduzir os tempos mortos de caminhada e compra de itens, mantendo o foco exclusivo nas lutas e jogadas decisivas.",
+ "fidelidade": "Não há contradições; o vídeo é totalmente fiel aos fatos relatados, seguindo rigorosamente as estatísticas e as falas apresentadas."
+}

@@ -1,0 +1,1722 @@
+{
+ "importado_em": "2026-12-22T18:49:51Z",
+ "origem": "projeto local bruntosta-pipeline (C:), restaurado em 29/11 e conferido com o HD antigo (D:) em 30/11",
+ "arquivos": [
+  {
+   "origem": "AGENTS.md",
+   "destino": "pipeline/AGENTS.md",
+   "bytes": 5635,
+   "sha256": "34abe308d4aecae1c3885af93acf5f608b1dcefee56758ce7f50c71bcd6b4ecd"
+  },
+  {
+   "origem": "analista_selecao.py",
+   "destino": "pipeline/analista_selecao.py",
+   "bytes": 8287,
+   "sha256": "233803b3a05d656c4d232faab46b61d8f3776e04ee8e0ebfb09646e7b67a2adb"
+  },
+  {
+   "origem": "Backup para HD externo.bat",
+   "destino": "pipeline/Backup para HD externo.bat",
+   "bytes": 1313,
+   "sha256": "b58e981954de88100ab0454b6a7ee8c14a9db9d89a53e562f18e919b332fe4f1"
+  },
+  {
+   "origem": "barramento_chat.py",
+   "destino": "pipeline/barramento_chat.py",
+   "bytes": 9550,
+   "sha256": "27a10cf184cc2b9fc9648bd1dc6969f90eafe216b733d651e45e2a9bc6dcaa4f"
+  },
+  {
+   "origem": "bibliotecario.py",
+   "destino": "pipeline/bibliotecario.py",
+   "bytes": 11591,
+   "sha256": "5d64c717de23d63238e09cfe81df5b0b100708b38a30bfe665cb20a46fa3029f"
+  },
+  {
+   "origem": "caderno_partida.py",
+   "destino": "pipeline/caderno_partida.py",
+   "bytes": 5345,
+   "sha256": "56f3ffce0f32cd60caecde80b875e3ddbd658f1ee22ed76cfe796185779d5eff"
+  },
+  {
+   "origem": "cenas_auto.py",
+   "destino": "pipeline/cenas_auto.py",
+   "bytes": 8814,
+   "sha256": "4e9d2710b3530e6f67039db114484949714c7748af9c3fc20307e0792056d58f"
+  },
+  {
+   "origem": "chat_instagram_tela.py",
+   "destino": "pipeline/chat_instagram_tela.py",
+   "bytes": 6437,
+   "sha256": "12871fc0d8d5db69d0ab6dea4170c1761e363b4d8fcc660e46326bdc33fadf08"
+  },
+  {
+   "origem": "chat_lol.py",
+   "destino": "pipeline/chat_lol.py",
+   "bytes": 15381,
+   "sha256": "adc7eea2555170eb4674c6ce2d4f932a9baf446c18582d81b4065302c2b50e86"
+  },
+  {
+   "origem": "chat_obs.py",
+   "destino": "pipeline/chat_obs.py",
+   "bytes": 9189,
+   "sha256": "20c03e20b31b9da8a14f7e494138d62237958bba640362b10593619daf81bb1b"
+  },
+  {
+   "origem": "chat_restream.py",
+   "destino": "pipeline/chat_restream.py",
+   "bytes": 4550,
+   "sha256": "0fbd5618e8bff6f8cda35463dcab1929f6f53b9788d9d62bcef3668082c556c6"
+  },
+  {
+   "origem": "chat_tiktok.py",
+   "destino": "pipeline/chat_tiktok.py",
+   "bytes": 5299,
+   "sha256": "e6446ec89291bf668dede4e8c85e82f360d42eb662b9999bbf97a6f4c0d6401f"
+  },
+  {
+   "origem": "chat_twitch_kick.py",
+   "destino": "pipeline/chat_twitch_kick.py",
+   "bytes": 4590,
+   "sha256": "48f0ed70054504996bec8bd5e5df1d83e18b7a1e983e51c56a7accac08795d12"
+  },
+  {
+   "origem": "chat_youtube.py",
+   "destino": "pipeline/chat_youtube.py",
+   "bytes": 18509,
+   "sha256": "718e40dae4ab9fef099dd1d1fcf1eabb5077c9bffed5d01c84c1d6b07cdd789e"
+  },
+  {
+   "origem": "chat_youtube_web.py",
+   "destino": "pipeline/chat_youtube_web.py",
+   "bytes": 8059,
+   "sha256": "9fbc771d426cb38b47e831d693f65417d1eb3326275ffc5b5577d0cbf748c722"
+  },
+  {
+   "origem": "coach_cs.py",
+   "destino": "pipeline/coach_cs.py",
+   "bytes": 3734,
+   "sha256": "da08c3cd34b47e4247eb765a720db730d8fe91de6504eeb2351da6a9985453c6"
+  },
+  {
+   "origem": "coach_live.py",
+   "destino": "pipeline/coach_live.py",
+   "bytes": 376019,
+   "sha256": "1830f96bfe87f8420d2df1962e808d974cd36c7487356dcb5ca30b36ad76557b"
+  },
+  {
+   "origem": "coach_vigia.py",
+   "destino": "pipeline/coach_vigia.py",
+   "bytes": 6482,
+   "sha256": "1670f27362b80d17a97e41c3f66468cc8c5b92640da510743a2002be83ff855d"
+  },
+  {
+   "origem": "conhecimento_lol.py",
+   "destino": "pipeline/conhecimento_lol.py",
+   "bytes": 7694,
+   "sha256": "2c6c8c91e4b7b3cc3283b446daeb28c764c3b76d953aa526fd31d688d4d84258"
+  },
+  {
+   "origem": "consultor_gemini.py",
+   "destino": "pipeline/consultor_gemini.py",
+   "bytes": 1464,
+   "sha256": "4bbdbb86698d2a81d638ce96c934f9210747e1c89ca4a3f8c4a54863248fca81"
+  },
+  {
+   "origem": "diretor_chat.py",
+   "destino": "pipeline/diretor_chat.py",
+   "bytes": 11468,
+   "sha256": "dcf1c3c3756d6a56669cd3dc6d796828a1593e45eeaefcd8b8e287fe1ab70600"
+  },
+  {
+   "origem": "DIRETRIZES.md",
+   "destino": "pipeline/DIRETRIZES.md",
+   "bytes": 48297,
+   "sha256": "5dd18e0417cb4b2fbbdf1b1d5f309befba5fd16d65592ed66e4a3b97fb929730"
+  },
+  {
+   "origem": "discord_ponte.py",
+   "destino": "pipeline/discord_ponte.py",
+   "bytes": 24126,
+   "sha256": "410059175f60d69522c650d083c96832e526df3866448a1b88f3097c443c59fc"
+  },
+  {
+   "origem": "emocao.py",
+   "destino": "pipeline/emocao.py",
+   "bytes": 7683,
+   "sha256": "636daa631c8f9314cdbb11e41d9b89f9deceab6ea0d416e38e7000dfeeff2c09"
+  },
+  {
+   "origem": "enviar_lote_2026-12-21.bat",
+   "destino": "pipeline/enviar_lote_2026-12-21.bat",
+   "bytes": 210,
+   "sha256": "d763f7bdcbfa0a589afc010c411430ce887dc347f3c91d1d539f7bda71478b0c"
+  },
+  {
+   "origem": "escuta_time.py",
+   "destino": "pipeline/escuta_time.py",
+   "bytes": 10549,
+   "sha256": "e86986c3ae59f895801bc98913ce1b3dbf6b413b6f3a491fc610000c0384060c"
+  },
+  {
+   "origem": "ESTUDIO.md",
+   "destino": "pipeline/ESTUDIO.md",
+   "bytes": 12001,
+   "sha256": "e6a9e443494f8e8f6c5485383b2d0292cfc33f838d4f63a4cd4c9595a2543c40"
+  },
+  {
+   "origem": "guia_lol.py",
+   "destino": "pipeline/guia_lol.py",
+   "bytes": 8352,
+   "sha256": "17cb7ba30cce891cabd1d0f1f294dcc315c4b633d08e7a504c4b3bcb3c02a127"
+  },
+  {
+   "origem": "Iniciar Rita + Gomes CS.bat",
+   "destino": "pipeline/Iniciar Rita + Gomes CS.bat",
+   "bytes": 927,
+   "sha256": "be1e572b5fd9f6979cdef924f6c9790b9d566f3a2eb751ecfd63cfcedfdd3f61"
+  },
+  {
+   "origem": "Iniciar Rita + Gomes.bat",
+   "destino": "pipeline/Iniciar Rita + Gomes.bat",
+   "bytes": 900,
+   "sha256": "7aa110c8f66209e2d6e50fb411515617b224b92614ecfeded83ebbc6789ab0a4"
+  },
+  {
+   "origem": "Iniciar Rita sozinha.bat",
+   "destino": "pipeline/Iniciar Rita sozinha.bat",
+   "bytes": 1159,
+   "sha256": "0c8ad86e0314cb0e53192ba00bc9f665cf0123c865b2a50293fd17be7f28557a"
+  },
+  {
+   "origem": "Iniciar Rito intérprete (simulação).bat",
+   "destino": "pipeline/Iniciar Rito intérprete (simulação).bat",
+   "bytes": 105,
+   "sha256": "e457a6d7c37f850e446f2f7d2017d5f85cba716e97eb01b12d0602b33318013b"
+  },
+  {
+   "origem": "Iniciar teleprompter (documentario).bat",
+   "destino": "pipeline/Iniciar teleprompter (documentario).bat",
+   "bytes": 137,
+   "sha256": "2fcfdcdc7ccc8578efb383010440a3fb09f519b5898131924f2104d8c6fb1549"
+  },
+  {
+   "origem": "Iniciar teleprompter (historia).bat",
+   "destino": "pipeline/Iniciar teleprompter (historia).bat",
+   "bytes": 101,
+   "sha256": "6ed71e9b460eeb5e7593538542421925de9bcfda05a9f88667cdd77179d328e7"
+  },
+  {
+   "origem": "Iniciar teleprompter (livre).bat",
+   "destino": "pipeline/Iniciar teleprompter (livre).bat",
+   "bytes": 81,
+   "sha256": "b1a06d93107c20438310ea1f2d82891683d2ac30546eba90e2293607dcb46870"
+  },
+  {
+   "origem": "Iniciar teleprompter.bat",
+   "destino": "pipeline/Iniciar teleprompter.bat",
+   "bytes": 78,
+   "sha256": "40356ed6906572d683491689c46a8c173c7a8667bb6e849de1cd93dbef4b37be"
+  },
+  {
+   "origem": "lembrancas.py",
+   "destino": "pipeline/lembrancas.py",
+   "bytes": 5458,
+   "sha256": "bb499d9901174d054c13fbe5db2fb5881544abae1599eee92857764cde1e5b62"
+  },
+  {
+   "origem": "loja.py",
+   "destino": "pipeline/loja.py",
+   "bytes": 6867,
+   "sha256": "34ad880155804cf36621a5d7e8e78e3cf45eb4a979f6e064c440fc7c94a1e93c"
+  },
+  {
+   "origem": "medir_falas_rito.py",
+   "destino": "pipeline/medir_falas_rito.py",
+   "bytes": 1175,
+   "sha256": "54f5b6ca9297954fd67cd5e1c81409227f84ca32aef066b84b3a781bf73c6813"
+  },
+  {
+   "origem": "molduras_obs.py",
+   "destino": "pipeline/molduras_obs.py",
+   "bytes": 11098,
+   "sha256": "fe12d7e7bc0071097aafecad82a96fde00b4929aa219fbac934e644c1d55534b"
+  },
+  {
+   "origem": "monitor_recursos.py",
+   "destino": "pipeline/monitor_recursos.py",
+   "bytes": 4058,
+   "sha256": "54a686e2f27c00aa75a12974849b9c4256c81f819a64d4bbd633939663a771bb"
+  },
+  {
+   "origem": "nome_rita.py",
+   "destino": "pipeline/nome_rita.py",
+   "bytes": 3709,
+   "sha256": "0768fc9ba400ef7aeaf8405b748b4365bd3e98212a6d2121f6ecc2a07398650f"
+  },
+  {
+   "origem": "obs_cmd.py",
+   "destino": "pipeline/obs_cmd.py",
+   "bytes": 1128,
+   "sha256": "87e723d0113db05f209d9cd4dd3484940ea81f08387fc78c3e9dcbef9d35ecef"
+  },
+  {
+   "origem": "obs_status.py",
+   "destino": "pipeline/obs_status.py",
+   "bytes": 1975,
+   "sha256": "6469728a14367de43b0ebedc05ab9946c931e3e22cc46df8aa711d39f4fd7313"
+  },
+  {
+   "origem": "olho_lance.py",
+   "destino": "pipeline/olho_lance.py",
+   "bytes": 9919,
+   "sha256": "87836ec3be299b32b2039914b86d3d702e74d3a312116e6c5c79c7e276a9597a"
+  },
+  {
+   "origem": "Painel da live.bat",
+   "destino": "pipeline/Painel da live.bat",
+   "bytes": 95,
+   "sha256": "d7787b764188002ac4341e2aa54ce3b22292eccf830105c01fee15a97ce85352"
+  },
+  {
+   "origem": "painel_live.py",
+   "destino": "pipeline/painel_live.py",
+   "bytes": 25381,
+   "sha256": "3fe8b4bd6bf54521a38bb6dee90b20a0de3dd844f7f7bb25afc1580dc380d571"
+  },
+  {
+   "origem": "partida.py",
+   "destino": "pipeline/partida.py",
+   "bytes": 28635,
+   "sha256": "424e14e6e17e9e4d924f605ff0d2a77bbd80831b8976566202b163cf5525ca1f"
+  },
+  {
+   "origem": "partida_cs.py",
+   "destino": "pipeline/partida_cs.py",
+   "bytes": 13989,
+   "sha256": "d31220afc5aee9617720feaa886ee9d86412942697b5b731d068b1854f8bfda8"
+  },
+  {
+   "origem": "provocador.py",
+   "destino": "pipeline/provocador.py",
+   "bytes": 8527,
+   "sha256": "7d43b829f56dbe2725326bdbcaf22a3a8c6530dcadc5da007de1132dc23ae460"
+  },
+  {
+   "origem": "respawn_conteudo.py",
+   "destino": "pipeline/respawn_conteudo.py",
+   "bytes": 7493,
+   "sha256": "b74e86d159a1a6bdf0b181b0e6bf052aaaef794ba825127816e610c486388055"
+  },
+  {
+   "origem": "rita_amizade.py",
+   "destino": "pipeline/rita_amizade.py",
+   "bytes": 10683,
+   "sha256": "77e3f2ea0f6dbc1922ea1ca1e442a7fe9805e10ca0296a7d4b9714dbeda17c8e"
+  },
+  {
+   "origem": "rita_prompt.py",
+   "destino": "pipeline/rita_prompt.py",
+   "bytes": 11695,
+   "sha256": "eae5a825acd4afaf9afaecf54feef8f7add2414c0ff150a52fe35519d86ae1b5"
+  },
+  {
+   "origem": "rito_inteligente.py",
+   "destino": "pipeline/rito_inteligente.py",
+   "bytes": 14980,
+   "sha256": "e78683a313be93a5f5ee80d4a02cb4f184c4b0613cb2c3fa59ddab87b856f6a4"
+  },
+  {
+   "origem": "selecao.py",
+   "destino": "pipeline/selecao.py",
+   "bytes": 5049,
+   "sha256": "70a10a255c5e47b573e8ab60b64366b5233a82f8092c398690ed2e196c64114e"
+  },
+  {
+   "origem": "teleprompter.py",
+   "destino": "pipeline/teleprompter.py",
+   "bytes": 48581,
+   "sha256": "d5e1d405b6c07950a7e047b636ea21210de3f8473e492d28851e9195f681a383"
+  },
+  {
+   "origem": "teste_consultor_local.py",
+   "destino": "pipeline/teste_consultor_local.py",
+   "bytes": 3183,
+   "sha256": "d0e669a3752ac66c21dbf79e63982c59dde306ba539c61f52c015435e53139cd"
+  },
+  {
+   "origem": "teste_dupla_audio.py",
+   "destino": "pipeline/teste_dupla_audio.py",
+   "bytes": 4648,
+   "sha256": "f749b0671ee2195fd91498365120a461a16d9e63569a6e350f24ca429b162379"
+  },
+  {
+   "origem": "teste_gemini_diagnostico.py",
+   "destino": "pipeline/teste_gemini_diagnostico.py",
+   "bytes": 792,
+   "sha256": "7bdc9ccc6473f14163732c29a8d3420cff86dbd975a1f7a32071bf26edfe4c36"
+  },
+  {
+   "origem": "teste_gemini_live.py",
+   "destino": "pipeline/teste_gemini_live.py",
+   "bytes": 2098,
+   "sha256": "dfb7ad4a5a340fd53c95be3840e8cb563cc6aa3ba5b408c5a1efb59ad71cc11a"
+  },
+  {
+   "origem": "workers_chat.py",
+   "destino": "pipeline/workers_chat.py",
+   "bytes": 5153,
+   "sha256": "b0e1a7a7e556c9bf4dddc4d51619e4189b23369519036917b25d40c85f2e85ff"
+  },
+  {
+   "origem": "▶ Iniciar LIVE.bat",
+   "destino": "pipeline/▶ Iniciar LIVE.bat",
+   "bytes": 211,
+   "sha256": "8a23629196f38da8aec79c5f648dc3d7e6807ecfd0984b98eba6cfba2a0310bd"
+  },
+  {
+   "origem": "scripts/agentes.py",
+   "destino": "pipeline/scripts/agentes.py",
+   "bytes": 13614,
+   "sha256": "2cb870eda8c2d365a08dd660b579eacfae728539ca171be1c68f1a3c6bc4ca65"
+  },
+  {
+   "origem": "scripts/amostras_f3.py",
+   "destino": "pipeline/scripts/amostras_f3.py",
+   "bytes": 14050,
+   "sha256": "da8f2b3d9560b07c4625b1df6ee764175704bda3c6cce344fcd60b486b214360"
+  },
+  {
+   "origem": "scripts/amostras_f4.py",
+   "destino": "pipeline/scripts/amostras_f4.py",
+   "bytes": 15642,
+   "sha256": "71f619b2ff9287e0b04e570e724f375316a57d4f9155b16f3a9342a4a120622b"
+  },
+  {
+   "origem": "scripts/animacoes.py",
+   "destino": "pipeline/scripts/animacoes.py",
+   "bytes": 10459,
+   "sha256": "d800d2b1bae6a62517a155973c190027ba028b1a9a913082635c1fcd7898b8ee"
+  },
+  {
+   "origem": "scripts/aplicar_revisao_0812.py",
+   "destino": "pipeline/scripts/aplicar_revisao_0812.py",
+   "bytes": 2984,
+   "sha256": "936e4f13f261e458bdf2aa76565ec3afdb3a8ff04b607f781305c09e3918e6b7"
+  },
+  {
+   "origem": "scripts/arte_build.py",
+   "destino": "pipeline/scripts/arte_build.py",
+   "bytes": 11647,
+   "sha256": "60d3429437024d0ae83adb4ba516dc6e020ec9e2de9108f34ea83202c38bc359"
+  },
+  {
+   "origem": "scripts/auth_rito_youtube.py",
+   "destino": "pipeline/scripts/auth_rito_youtube.py",
+   "bytes": 1090,
+   "sha256": "bc71c8d69f60ddc4767e3c97edeccbcdfb516aaf994c6e41d764c3a0f69661c1"
+  },
+  {
+   "origem": "scripts/auth_youtube.py",
+   "destino": "pipeline/scripts/auth_youtube.py",
+   "bytes": 3348,
+   "sha256": "d5a4624759a6d15796b5d1cc8f9675f471565ce868413d531f6cfbb8fa0a92d3"
+  },
+  {
+   "origem": "scripts/backup_producao.py",
+   "destino": "pipeline/scripts/backup_producao.py",
+   "bytes": 4354,
+   "sha256": "bc856094cf5a566368d8d7eda83c377e6f7e9e726bfa6cf4c3a889c3c4693bd3"
+  },
+  {
+   "origem": "scripts/backup_projeto.py",
+   "destino": "pipeline/scripts/backup_projeto.py",
+   "bytes": 12495,
+   "sha256": "86da48f694718d1664495da496cf1e65c105174895ea435b35d1dc8dca2dc9a1"
+  },
+  {
+   "origem": "scripts/banner.py",
+   "destino": "pipeline/scripts/banner.py",
+   "bytes": 2833,
+   "sha256": "b9b33b92ac661308010130727ee378d39be4b630e3510c708335c2d3296a1878"
+  },
+  {
+   "origem": "scripts/biblioteca.py",
+   "destino": "pipeline/scripts/biblioteca.py",
+   "bytes": 5191,
+   "sha256": "19c9974df39c5800b3fbd3527d10a0bdaecc827b92be69dd6534b64c48a376bd"
+  },
+  {
+   "origem": "scripts/build_card.py",
+   "destino": "pipeline/scripts/build_card.py",
+   "bytes": 8051,
+   "sha256": "4553a5169384e02fa06e5e95fa47da9819787819ef1d95af1471341a75ed810a"
+  },
+  {
+   "origem": "scripts/capa_banco.py",
+   "destino": "pipeline/scripts/capa_banco.py",
+   "bytes": 9328,
+   "sha256": "684082240c103ff65f500ea109b01bb04c53e4ab24ea7d6c5ac61498eccdb28e"
+  },
+  {
+   "origem": "scripts/capa_darius.py",
+   "destino": "pipeline/scripts/capa_darius.py",
+   "bytes": 7417,
+   "sha256": "078ff0c6d9d2823ed7e7e9a52369a9dd71871772cc44258bc8d9d6fa35f0d086"
+  },
+  {
+   "origem": "scripts/capa_kit.py",
+   "destino": "pipeline/scripts/capa_kit.py",
+   "bytes": 5351,
+   "sha256": "52c76922916bc61bd2974226e33a0e82d97e0d80467db15bce0120dba6d2cf54"
+  },
+  {
+   "origem": "scripts/capa_meme.py",
+   "destino": "pipeline/scripts/capa_meme.py",
+   "bytes": 6815,
+   "sha256": "71cfdb7dc4acc2f1de7e3e7c445e523e709b5ffb7302af9da22d66db0461902b"
+  },
+  {
+   "origem": "scripts/capa_v2.py",
+   "destino": "pipeline/scripts/capa_v2.py",
+   "bytes": 7099,
+   "sha256": "add407c7b71810a40e3fb4a2687de3dfbb0991390ff77f137e6462868e437183"
+  },
+  {
+   "origem": "scripts/capa_v3.py",
+   "destino": "pipeline/scripts/capa_v3.py",
+   "bytes": 6376,
+   "sha256": "2dc8103c655d5fd989007b927a51cb4c6a2cf94201ead55c63d53e17fc2c5932"
+  },
+  {
+   "origem": "scripts/catalogar_memes.py",
+   "destino": "pipeline/scripts/catalogar_memes.py",
+   "bytes": 6283,
+   "sha256": "27e7c273cefa17bc0a8182a303b95df22ced7fb802a274f779d9fecf14028c03"
+  },
+  {
+   "origem": "scripts/checagem_tecnica.py",
+   "destino": "pipeline/scripts/checagem_tecnica.py",
+   "bytes": 10937,
+   "sha256": "f8fa63353c940c21c11c90108836eebfe7cfb7cac6e741724918e065812de6a5"
+  },
+  {
+   "origem": "scripts/comparar_riot_lcu.py",
+   "destino": "pipeline/scripts/comparar_riot_lcu.py",
+   "bytes": 2295,
+   "sha256": "1e21bb449083e08b5053a0aab4bb13fb4a6622af77cc1ae95b1391f60ecd789e"
+  },
+  {
+   "origem": "scripts/conferir_master.py",
+   "destino": "pipeline/scripts/conferir_master.py",
+   "bytes": 1754,
+   "sha256": "e5ed48af309242540f24317dc7cc28dfb364ef77dafb41e61bebeb95ed7d9ed0"
+  },
+  {
+   "origem": "scripts/configurar_segredos.ps1",
+   "destino": "pipeline/scripts/configurar_segredos.ps1",
+   "bytes": 4185,
+   "sha256": "c3ee1bab6cac5d01cee405000b6862637a353b19d84608e154321c20d47c01c1"
+  },
+  {
+   "origem": "scripts/corte_editorial.py",
+   "destino": "pipeline/scripts/corte_editorial.py",
+   "bytes": 3826,
+   "sha256": "806fa7b50492172f39b525ed65ebf7fdd7e086bd0db07c3a67dcf809ec736daf"
+  },
+  {
+   "origem": "scripts/descartar_ultima_partida.py",
+   "destino": "pipeline/scripts/descartar_ultima_partida.py",
+   "bytes": 5435,
+   "sha256": "84608a8db8743d04a66c69e9b221dd2d8d76bdde5d6ba3c9e087012143d667ab"
+  },
+  {
+   "origem": "scripts/detetar_jogadas.py",
+   "destino": "pipeline/scripts/detetar_jogadas.py",
+   "bytes": 22283,
+   "sha256": "829043c432a45155b1052d886a81bf5d9b806762f4c4e4eff41a5fffcfb13871"
+  },
+  {
+   "origem": "scripts/download_default_assets.py",
+   "destino": "pipeline/scripts/download_default_assets.py",
+   "bytes": 4695,
+   "sha256": "57494007c04405823a4355b01380f4ffa91bdb1a507356efe475d656ff04ca23"
+  },
+  {
+   "origem": "scripts/edit_short.py",
+   "destino": "pipeline/scripts/edit_short.py",
+   "bytes": 8325,
+   "sha256": "b6f26034427887b111e2f524fc3df634032c4eacc6d9561576d744180b69017b"
+  },
+  {
+   "origem": "scripts/editar.py",
+   "destino": "pipeline/scripts/editar.py",
+   "bytes": 58382,
+   "sha256": "97532a3ec83af4aeb9ccbe9727664001dcb04f325ed4f8db1b3e8f71475ee390"
+  },
+  {
+   "origem": "scripts/enquadramento.py",
+   "destino": "pipeline/scripts/enquadramento.py",
+   "bytes": 8224,
+   "sha256": "df0d6fa481907356c48a4dd54d3b80fb133d6523fbdc3e4c49ec43a6ee7710d8"
+  },
+  {
+   "origem": "scripts/estudio.py",
+   "destino": "pipeline/scripts/estudio.py",
+   "bytes": 26682,
+   "sha256": "3cb50a6c88f10b5c141f05da044c11e68b87c07020dbdaa241761afb9282f9b8"
+  },
+  {
+   "origem": "scripts/etiquetas_itens.py",
+   "destino": "pipeline/scripts/etiquetas_itens.py",
+   "bytes": 5259,
+   "sha256": "8d71c11786964797ff4d64814046d1d98cf9fe143b7eaa462637763cc73eaf32"
+  },
+  {
+   "origem": "scripts/experimentos/amostra_legendas_d_2026-11-21.py",
+   "destino": "pipeline/scripts/experimentos/amostra_legendas_d_2026-11-21.py",
+   "bytes": 21537,
+   "sha256": "22a69d1315487ad324920adb859a493e8bb70ea71b92d3426a5dbbb954d81c9e"
+  },
+  {
+   "origem": "scripts/experimentos/amostra_rito_2026-11-15.py",
+   "destino": "pipeline/scripts/experimentos/amostra_rito_2026-11-15.py",
+   "bytes": 19603,
+   "sha256": "589be7067371ab6ed16434443ecdb852cbf057b9c6deaec3a913c96f675f25aa"
+  },
+  {
+   "origem": "scripts/experimentos/amostra_rito_v2_1_2026-11-15.py",
+   "destino": "pipeline/scripts/experimentos/amostra_rito_v2_1_2026-11-15.py",
+   "bytes": 29294,
+   "sha256": "1a1e3c45ff9e7811efc5656b38bdf72503e95b0300edef54ced92c747295167b"
+  },
+  {
+   "origem": "scripts/experimentos/amostra_rito_v2_2026-11-15.py",
+   "destino": "pipeline/scripts/experimentos/amostra_rito_v2_2026-11-15.py",
+   "bytes": 20152,
+   "sha256": "c7bb74b5016b86601698bb5916a4f90931ced0b0e82143f3f79af9cc1f290940"
+  },
+  {
+   "origem": "scripts/experimentos/amostra_rito_v2_2_2026-11-15.py",
+   "destino": "pipeline/scripts/experimentos/amostra_rito_v2_2_2026-11-15.py",
+   "bytes": 22914,
+   "sha256": "0f5be3d760e90c00364279c7a6b6cba47a4bee18517d925b40d4c1027b8181df"
+  },
+  {
+   "origem": "scripts/experimentos/amostras_vozes.py",
+   "destino": "pipeline/scripts/experimentos/amostras_vozes.py",
+   "bytes": 3605,
+   "sha256": "6750ac313a532ac67025210d03ed55613fbe68018c2588abd6ea04e7d244aaac"
+  },
+  {
+   "origem": "scripts/experimentos/narrativa_poc_2026-11-21.py",
+   "destino": "pipeline/scripts/experimentos/narrativa_poc_2026-11-21.py",
+   "bytes": 8098,
+   "sha256": "838b3d654bac1c80a21f117833291e852f130c7698e6ce44143daf7f39b06946"
+  },
+  {
+   "origem": "scripts/experimentos/teste_curto_rito_2026-11-15.py",
+   "destino": "pipeline/scripts/experimentos/teste_curto_rito_2026-11-15.py",
+   "bytes": 17047,
+   "sha256": "bc965aea82ab151d232dbe7aa37f3d603532f9498326621f87dbfb5c8f10e0d8"
+  },
+  {
+   "origem": "scripts/experimentos/teste_curto_rito_v2_2026-11-15.py",
+   "destino": "pipeline/scripts/experimentos/teste_curto_rito_v2_2026-11-15.py",
+   "bytes": 17662,
+   "sha256": "24ed235a565072322115cca7f60ebacdee7e38f2536141c744ca41e6bb64141f"
+  },
+  {
+   "origem": "scripts/experimentos/teste_curto_rito_v3_2026-11-15.py",
+   "destino": "pipeline/scripts/experimentos/teste_curto_rito_v3_2026-11-15.py",
+   "bytes": 21558,
+   "sha256": "b802f6e7042ac571cbac9a9a36457dfa01b53fc5dc486180b4563550d60f6587"
+  },
+  {
+   "origem": "scripts/experimentos/teste_curto_rito_v4_2026-11-15.py",
+   "destino": "pipeline/scripts/experimentos/teste_curto_rito_v4_2026-11-15.py",
+   "bytes": 23069,
+   "sha256": "7708786d54bc3ef1d3aaf5e4f57f6984829c1684156ac721d2d0b900b1b5983d"
+  },
+  {
+   "origem": "scripts/experimentos/teste_curto_rito_v5_2026-11-15.py",
+   "destino": "pipeline/scripts/experimentos/teste_curto_rito_v5_2026-11-15.py",
+   "bytes": 22629,
+   "sha256": "991f10322fc393c84e257dab64cc45562f936fae3ddcd0a59a78b2e3d187e0f3"
+  },
+  {
+   "origem": "scripts/falantes_log.py",
+   "destino": "pipeline/scripts/falantes_log.py",
+   "bytes": 3070,
+   "sha256": "394f8b8bf34e024d2b0035c5222489af1c7dea4e369ce5ef740898912a38411f"
+  },
+  {
+   "origem": "scripts/fatos_riot.py",
+   "destino": "pipeline/scripts/fatos_riot.py",
+   "bytes": 2998,
+   "sha256": "e19f143e20e5d4af9ed698664e8f68cfef322cbe15779925e1ac5930df194bd7"
+  },
+  {
+   "origem": "scripts/gancho_teste.py",
+   "destino": "pipeline/scripts/gancho_teste.py",
+   "bytes": 1780,
+   "sha256": "40d5d2c5d1bfc78646187f62c5401401911b0dd16acf962f207c7398d24aadb8"
+  },
+  {
+   "origem": "scripts/gancho_voz.py",
+   "destino": "pipeline/scripts/gancho_voz.py",
+   "bytes": 9771,
+   "sha256": "4151560b95d424e3ecad93413fe6f68beefdd49b93b6ca3d122c3114dd22fa9e"
+  },
+  {
+   "origem": "scripts/grafico_dano.py",
+   "destino": "pipeline/scripts/grafico_dano.py",
+   "bytes": 3990,
+   "sha256": "2598e8788a234f78af2e9d1b91ec216ba9222569cd11b2a0b559f942178281ab"
+  },
+  {
+   "origem": "scripts/historia.py",
+   "destino": "pipeline/scripts/historia.py",
+   "bytes": 15760,
+   "sha256": "da86f436ceef608dea19bec6ab9200c235eea00d4eb5547ac2f8c894e06aacf3"
+  },
+  {
+   "origem": "scripts/importar_sfx_youtube.py",
+   "destino": "pipeline/scripts/importar_sfx_youtube.py",
+   "bytes": 3099,
+   "sha256": "403ecced2a318817801994e983892fa65ea5ed9cbc670796d1b131f8ad0a2ab3"
+  },
+  {
+   "origem": "scripts/integridade.py",
+   "destino": "pipeline/scripts/integridade.py",
+   "bytes": 6415,
+   "sha256": "9a390b999551faef0b2075dd8205f536c74d43f53359407166cbe678718a7be7"
+  },
+  {
+   "origem": "scripts/interacoes_live.py",
+   "destino": "pipeline/scripts/interacoes_live.py",
+   "bytes": 6899,
+   "sha256": "703535fc6f047d9d974973d97e52f3952a74f754db946184ae3d99cb87c23506"
+  },
+  {
+   "origem": "scripts/kit_hf.py",
+   "destino": "pipeline/scripts/kit_hf.py",
+   "bytes": 12853,
+   "sha256": "ecc6d77c7985ef8cb9c64727c1ac89b0ce66e33a51cfb464271b94a54c98be7b"
+  },
+  {
+   "origem": "scripts/latencia_coach.py",
+   "destino": "pipeline/scripts/latencia_coach.py",
+   "bytes": 2636,
+   "sha256": "74329af5e96b9270156d77a6207b266a4a49ceebff46123dd0f2612b0a7b25c4"
+  },
+  {
+   "origem": "scripts/latencia_gomes_chamado.py",
+   "destino": "pipeline/scripts/latencia_gomes_chamado.py",
+   "bytes": 2843,
+   "sha256": "cdec47ff79cc4917c8d5607081d6b973f5ab8ecc087a1b07a172f03672878f6c"
+  },
+  {
+   "origem": "scripts/legenda_d.py",
+   "destino": "pipeline/scripts/legenda_d.py",
+   "bytes": 13208,
+   "sha256": "aab822a31dcf0b1d023dfdaa56caf3590cba8483124c2fdc3ed00f1b2aa2b832"
+  },
+  {
+   "origem": "scripts/legendas.py",
+   "destino": "pipeline/scripts/legendas.py",
+   "bytes": 5956,
+   "sha256": "7a980a60c7c1dd3d64fc69ce0f5eba4ae988294a63fe4dfac6edf6564334cc91"
+  },
+  {
+   "origem": "scripts/ler_kda.py",
+   "destino": "pipeline/scripts/ler_kda.py",
+   "bytes": 10780,
+   "sha256": "b97523e56dbfb76296afe587208a2d60dbbb8c6d6cbfdffbd45ef2ea310a3fee"
+  },
+  {
+   "origem": "scripts/listar_videos.py",
+   "destino": "pipeline/scripts/listar_videos.py",
+   "bytes": 1672,
+   "sha256": "8059d5aba9e73ef37fb525d47db74c281e661651f4c9ecd6fafe2ca6901bc4f8"
+  },
+  {
+   "origem": "scripts/localizar_17-11.py",
+   "destino": "pipeline/scripts/localizar_17-11.py",
+   "bytes": 6858,
+   "sha256": "292aeed6173a8f4bbe7e6484b8fc4b9238e4fe9c7f051dce625ff7c939b908c4"
+  },
+  {
+   "origem": "scripts/longo_davinci_17-11.py",
+   "destino": "pipeline/scripts/longo_davinci_17-11.py",
+   "bytes": 19846,
+   "sha256": "13701c6f3114789cea27756163671b1ae208f14248b2df13d60dec9cfbf93287"
+  },
+  {
+   "origem": "scripts/longo_dia_19-11.py",
+   "destino": "pipeline/scripts/longo_dia_19-11.py",
+   "bytes": 19394,
+   "sha256": "2655ad82fddd5b07ce4af79d1090e558b5aab341fba81b47c35be354178545e5"
+  },
+  {
+   "origem": "scripts/longo_partida.py",
+   "destino": "pipeline/scripts/longo_partida.py",
+   "bytes": 21062,
+   "sha256": "890a21769df152b8ee26ceeaaf18ee2aa60d25db255979f6d302d2c16197f55d"
+  },
+  {
+   "origem": "scripts/medir_fala.py",
+   "destino": "pipeline/scripts/medir_fala.py",
+   "bytes": 3941,
+   "sha256": "acab9e9beca9781228205ad3327b1b1c159530255fa531f0e18f88fcc74753b7"
+  },
+  {
+   "origem": "scripts/medir_picote.py",
+   "destino": "pipeline/scripts/medir_picote.py",
+   "bytes": 7896,
+   "sha256": "910fde5f48e52f5b64f621bf5a475a38e2c70f759f3847683d92832ea20d353f"
+  },
+  {
+   "origem": "scripts/metricas.py",
+   "destino": "pipeline/scripts/metricas.py",
+   "bytes": 14472,
+   "sha256": "9139a76499cd6e3d774660774422112945157e9c96ba448bb99000fcc3d29360"
+  },
+  {
+   "origem": "scripts/miniatura_item_neon.py",
+   "destino": "pipeline/scripts/miniatura_item_neon.py",
+   "bytes": 7200,
+   "sha256": "1c730523cd169512e448d8a68d9c6be8840e271e383c1816867e57da092737a3"
+  },
+  {
+   "origem": "scripts/miniaturas_v2_partida1.py",
+   "destino": "pipeline/scripts/miniaturas_v2_partida1.py",
+   "bytes": 4584,
+   "sha256": "c76cdb66a712e3cb9993b7253272cb33a7ed516a9d2eae73e80b03036071a8e3"
+  },
+  {
+   "origem": "scripts/montagem.py",
+   "destino": "pipeline/scripts/montagem.py",
+   "bytes": 17290,
+   "sha256": "9b2507fc356cc0ee20cfb45946aad4fd80f5dbb069a760cf3d2938e4b3579e4b"
+  },
+  {
+   "origem": "scripts/motor_analise.py",
+   "destino": "pipeline/scripts/motor_analise.py",
+   "bytes": 15634,
+   "sha256": "ace575ea3f26dc1d196383abf7d218899048a1b4aa5ce8ccc0a9396267bfbf59"
+  },
+  {
+   "origem": "scripts/motor_detectores.py",
+   "destino": "pipeline/scripts/motor_detectores.py",
+   "bytes": 6343,
+   "sha256": "dc3e1425912e0518dbc78948fb76a51710c566a8fced2257d0bc2bba94e38402"
+  },
+  {
+   "origem": "scripts/motor_editorial.py",
+   "destino": "pipeline/scripts/motor_editorial.py",
+   "bytes": 22722,
+   "sha256": "becbd477f788d8a8fa28ff7568ee288797ff269f1c96e1ad53fd11841d5d656c"
+  },
+  {
+   "origem": "scripts/motor_sinais.py",
+   "destino": "pipeline/scripts/motor_sinais.py",
+   "bytes": 2687,
+   "sha256": "ad4e96be105ba68ab7f18573f0ffbafd3f6f79537b19b50ce9d188b91fb9fee9"
+  },
+  {
+   "origem": "scripts/mudar_titulo.py",
+   "destino": "pipeline/scripts/mudar_titulo.py",
+   "bytes": 3703,
+   "sha256": "6c8466e14fa8aca539067c9b561929f3fcbcb680ce49ad0728633e26be196a65"
+  },
+  {
+   "origem": "scripts/mudar_visibilidade.py",
+   "destino": "pipeline/scripts/mudar_visibilidade.py",
+   "bytes": 1928,
+   "sha256": "a99765caceeeb5faa92bd9dd28b9e8b4923a5570546b1f741a5a7176d1f26824"
+  },
+  {
+   "origem": "scripts/narrativa.py",
+   "destino": "pipeline/scripts/narrativa.py",
+   "bytes": 5133,
+   "sha256": "56fdb664f81f37c35761bf8af6f45fe1bfc69b5a68384c13b88097af8ef00ea4"
+  },
+  {
+   "origem": "scripts/obs_cenas_pro.py",
+   "destino": "pipeline/scripts/obs_cenas_pro.py",
+   "bytes": 4567,
+   "sha256": "38d5bd3b1058a84986c76f71efd25745817ee34889465b7709d3f77105ed5a8b"
+  },
+  {
+   "origem": "scripts/obs_fotos_teste.py",
+   "destino": "pipeline/scripts/obs_fotos_teste.py",
+   "bytes": 682,
+   "sha256": "6e27aefe095d25142a06e84436d0b6e3a68b485583f6e8b0d64a5366071989c7"
+  },
+  {
+   "origem": "scripts/obs_montar_pro.ps1",
+   "destino": "pipeline/scripts/obs_montar_pro.ps1",
+   "bytes": 615,
+   "sha256": "1fd9e65e57aa6cb1e6d8897fac69069fedc10608bbccb07760968c218aaec1b1"
+  },
+  {
+   "origem": "scripts/obs_saidas_pro.py",
+   "destino": "pipeline/scripts/obs_saidas_pro.py",
+   "bytes": 4112,
+   "sha256": "bb5116a0acda71b4eea8b1c75af39472e5fbb085d3bc67d385c9eaca606e5d74"
+  },
+  {
+   "origem": "scripts/obs_ver_log.ps1",
+   "destino": "pipeline/scripts/obs_ver_log.ps1",
+   "bytes": 688,
+   "sha256": "2947af33d34708d290ba8a25addb31e60b790eb5dbbffae3b25fae0bdf42fd4c"
+  },
+  {
+   "origem": "scripts/obs_ver_real.ps1",
+   "destino": "pipeline/scripts/obs_ver_real.ps1",
+   "bytes": 947,
+   "sha256": "3309afbd6af0b8dde007cbc963c429e20c944e49b14c1b1e90a4a9e78d86ebbd"
+  },
+  {
+   "origem": "scripts/obs_youtube_12mbps.py",
+   "destino": "pipeline/scripts/obs_youtube_12mbps.py",
+   "bytes": 3521,
+   "sha256": "011a91c011cc3055a64699339d2fd8438686ee6ade1a94c901edf36f8cb94ed5"
+  },
+  {
+   "origem": "scripts/organizar_canal.py",
+   "destino": "pipeline/scripts/organizar_canal.py",
+   "bytes": 6336,
+   "sha256": "e3fa68e06e0363bc66a6eaa6203b8f0c9ee547b3d03aa76f49c84f1182dfc321"
+  },
+  {
+   "origem": "scripts/organizar_videos_2026-11-17.py",
+   "destino": "pipeline/scripts/organizar_videos_2026-11-17.py",
+   "bytes": 9524,
+   "sha256": "4f48348dd11016628e8b9bdd6c7cb5f9f9d6db068c0d263b949ec09944dac9d0"
+  },
+  {
+   "origem": "scripts/overlays_build.py",
+   "destino": "pipeline/scripts/overlays_build.py",
+   "bytes": 17544,
+   "sha256": "b7324cea29e43d289a7eed75247583a6084bd455d0be8856694724535f71b054"
+  },
+  {
+   "origem": "scripts/plano_cards_item.py",
+   "destino": "pipeline/scripts/plano_cards_item.py",
+   "bytes": 10081,
+   "sha256": "80efe9f2a423033661cbae211c85d1d3727b36389c606f63d883d97a9b7064ea"
+  },
+  {
+   "origem": "scripts/por_banner.py",
+   "destino": "pipeline/scripts/por_banner.py",
+   "bytes": 1692,
+   "sha256": "8487224fc740a9d168f931a95d39519586a8886191bdb4318b093395f9206be7"
+  },
+  {
+   "origem": "scripts/pos_envio_16-11.py",
+   "destino": "pipeline/scripts/pos_envio_16-11.py",
+   "bytes": 2817,
+   "sha256": "c61f96dcbedb9eb6de0b78ee94643be74fb8174ce447ca4b7512bc473bd3a73c"
+  },
+  {
+   "origem": "scripts/previa_lan.py",
+   "destino": "pipeline/scripts/previa_lan.py",
+   "bytes": 8499,
+   "sha256": "b5fcabd19de4129d0cfe9c6a6e1801707afa3ed19ae82e188904fdca9aa9aae8"
+  },
+  {
+   "origem": "scripts/previa_remota.py",
+   "destino": "pipeline/scripts/previa_remota.py",
+   "bytes": 4610,
+   "sha256": "00a7e5eedaa86360ba29e89bd381b8a951e50ec7d14ecc61244659b14ba9c747"
+  },
+  {
+   "origem": "scripts/processar.py",
+   "destino": "pipeline/scripts/processar.py",
+   "bytes": 12297,
+   "sha256": "835dda157f9e3eaaafba502c7bd1c6ffc9c000268a9872d8bc195f0193278856"
+  },
+  {
+   "origem": "scripts/producao.py",
+   "destino": "pipeline/scripts/producao.py",
+   "bytes": 16273,
+   "sha256": "dfc684251ca7c971f3c2de6272e30d3c8cf272ddd35dca8c1ca595d5fb934785"
+  },
+  {
+   "origem": "scripts/producao_longo_14-11.py",
+   "destino": "pipeline/scripts/producao_longo_14-11.py",
+   "bytes": 30520,
+   "sha256": "c321d62e7be3a3386b90e1dd410ade0cf7f0bd0fbca58a210a17f78e5f06d07c"
+  },
+  {
+   "origem": "scripts/producao_longo_16-11.py",
+   "destino": "pipeline/scripts/producao_longo_16-11.py",
+   "bytes": 32466,
+   "sha256": "44eb26a159d6c8d64fe737f47c3e98cb88c69641decf6b492384dbdcb7e0e3a0"
+  },
+  {
+   "origem": "scripts/producao_shorts_16-11.py",
+   "destino": "pipeline/scripts/producao_shorts_16-11.py",
+   "bytes": 15663,
+   "sha256": "765f5bc84490bb4c1170d821beaacb739a1ffbcbe2fb8fc8bbfed00630cb6d04"
+  },
+  {
+   "origem": "scripts/producao_v2_partida1.py",
+   "destino": "pipeline/scripts/producao_v2_partida1.py",
+   "bytes": 30126,
+   "sha256": "ea9336f53710817b0e97d640f92b48555c2a2c4107699443c0d7aa06b3554329"
+  },
+  {
+   "origem": "scripts/publicar_youtube.py",
+   "destino": "pipeline/scripts/publicar_youtube.py",
+   "bytes": 16913,
+   "sha256": "2ed71ae19e673fba4561d642a3dfd3e8b08109283ebeee44546a6431b62556a7"
+  },
+  {
+   "origem": "scripts/reciclar.py",
+   "destino": "pipeline/scripts/reciclar.py",
+   "bytes": 1884,
+   "sha256": "95073478aa32ff75eb191e7cd625f3ad0f6b39ee1cafe4d99eada54c576dc4f9"
+  },
+  {
+   "origem": "scripts/rede_ipv4.py",
+   "destino": "pipeline/scripts/rede_ipv4.py",
+   "bytes": 528,
+   "sha256": "a5dcdd31d394ef01b86a80a26ed59bff68e64bade2500eba28d7d538b6be4513"
+  },
+  {
+   "origem": "scripts/referencias.py",
+   "destino": "pipeline/scripts/referencias.py",
+   "bytes": 15351,
+   "sha256": "5ca4761ca5e2c21a02c8d337249b04f52899a6dd7f37323a6358363bec57b87a"
+  },
+  {
+   "origem": "scripts/relatorio_saidas_live.py",
+   "destino": "pipeline/scripts/relatorio_saidas_live.py",
+   "bytes": 3943,
+   "sha256": "ef05ae0b703ae1425cc5ae468504b5ee800fa11f81e0e9bef6f88fa49fd8ead5"
+  },
+  {
+   "origem": "scripts/restream_auth.py",
+   "destino": "pipeline/scripts/restream_auth.py",
+   "bytes": 2961,
+   "sha256": "0250b5fe0f8b5c51924303e443281cba6cfd7b1adacf146e179012ebf37c977d"
+  },
+  {
+   "origem": "scripts/revisao_lance.py",
+   "destino": "pipeline/scripts/revisao_lance.py",
+   "bytes": 10739,
+   "sha256": "63ea033017f0c02a49bb629233bbb37a97ed5e5f7fda3798380dc247151626d1"
+  },
+  {
+   "origem": "scripts/riot.py",
+   "destino": "pipeline/scripts/riot.py",
+   "bytes": 9562,
+   "sha256": "ce52a022514c16542fe6fab3a957eacdb652b40485c362fd86457fc858e001d2"
+  },
+  {
+   "origem": "scripts/riot_extra.py",
+   "destino": "pipeline/scripts/riot_extra.py",
+   "bytes": 6085,
+   "sha256": "952442f61edcb749b5165ff5bc3f17db055988acfbfcb9ebf3c1f4518a2bf1c2"
+  },
+  {
+   "origem": "scripts/riot_lcu.py",
+   "destino": "pipeline/scripts/riot_lcu.py",
+   "bytes": 8312,
+   "sha256": "1d93143e261cb6459bc7ffc081ca710aa54f1838596d99941f18004500a92932"
+  },
+  {
+   "origem": "scripts/rita_discord.py",
+   "destino": "pipeline/scripts/rita_discord.py",
+   "bytes": 2379,
+   "sha256": "a21d94cc70243663c69c9e8ef51ea235ec29c34eeefa29ac7f97ca100fe1cd86"
+  },
+  {
+   "origem": "scripts/rita_gomes.py",
+   "destino": "pipeline/scripts/rita_gomes.py",
+   "bytes": 2404,
+   "sha256": "8478a9b296ffa16b6cd7d13f695a1429dbf41e9983493c68dad11d540226c3e4"
+  },
+  {
+   "origem": "scripts/rita_gomes_discord.py",
+   "destino": "pipeline/scripts/rita_gomes_discord.py",
+   "bytes": 4011,
+   "sha256": "38b5521118fcca809f6876efb7f26f544b9dbc93c199cc1bcfb6bc411b278442"
+  },
+  {
+   "origem": "scripts/ritmo_dia.py",
+   "destino": "pipeline/scripts/ritmo_dia.py",
+   "bytes": 12344,
+   "sha256": "207f710619ea778ad5f2e33bc06852e6be39102df51baf789174c12d0f1c6706"
+  },
+  {
+   "origem": "scripts/ritmo_live_18-11.py",
+   "destino": "pipeline/scripts/ritmo_live_18-11.py",
+   "bytes": 19482,
+   "sha256": "927a37df17d934af9f0d558656d1e2e0c8aba14ceebc083a08a0dd7ca684756e"
+  },
+  {
+   "origem": "scripts/sessao_3_partidas.py",
+   "destino": "pipeline/scripts/sessao_3_partidas.py",
+   "bytes": 2273,
+   "sha256": "fdb677c74ea6c94e295e228d483ca407262a57f5c13a8a0fe98a34c9e9d56ce7"
+  },
+  {
+   "origem": "scripts/setup_assets.py",
+   "destino": "pipeline/scripts/setup_assets.py",
+   "bytes": 5684,
+   "sha256": "f9c12652ec0f72311fd7068e01e78686ea3242692b98f0fa52c0233828ac3d32"
+  },
+  {
+   "origem": "scripts/sfx_din.py",
+   "destino": "pipeline/scripts/sfx_din.py",
+   "bytes": 3527,
+   "sha256": "0fb4611a7e883010dcf7c35c81624a7374805e8dc89694cfd18c97c56fe326fb"
+  },
+  {
+   "origem": "scripts/sfx_f4.py",
+   "destino": "pipeline/scripts/sfx_f4.py",
+   "bytes": 2592,
+   "sha256": "3eb52327176b56c62de66db4b4fbfdf5e28510d947ad50a38d3eadb906591555"
+  },
+  {
+   "origem": "scripts/sfx_manager.py",
+   "destino": "pipeline/scripts/sfx_manager.py",
+   "bytes": 13783,
+   "sha256": "18881a04f788d4e4367c9c44444c899ea18c94eafe20b00a7f4a6850ec8b8b23"
+  },
+  {
+   "origem": "scripts/short_3tempos.py",
+   "destino": "pipeline/scripts/short_3tempos.py",
+   "bytes": 13912,
+   "sha256": "0b3d2130bd35cbf218d60b2fd5d06af86cf49543f2043cef473b735241da3ccd"
+  },
+  {
+   "origem": "scripts/short_chat_voz_18-11.py",
+   "destino": "pipeline/scripts/short_chat_voz_18-11.py",
+   "bytes": 6687,
+   "sha256": "00367d5d2d86680fc5ed2b9609f6ab874cef6a6b59ddb84f4a3b9be6e888bab6"
+  },
+  {
+   "origem": "scripts/short_dia.py",
+   "destino": "pipeline/scripts/short_dia.py",
+   "bytes": 16119,
+   "sha256": "0dd5413cc97f8fb397da421070516790560f8356177f31d0b80482401210f0c7"
+  },
+  {
+   "origem": "scripts/short_dinamico.py",
+   "destino": "pipeline/scripts/short_dinamico.py",
+   "bytes": 19549,
+   "sha256": "c092e4f12ffd7a86b1e676726fc983f83e0d036eb9b437afab2846016ceb28a7"
+  },
+  {
+   "origem": "scripts/short_rift_pop.py",
+   "destino": "pipeline/scripts/short_rift_pop.py",
+   "bytes": 23312,
+   "sha256": "3f5196e45fb44c6fcceea35f9d149eea8a5ba0ec40f588eaca64edd4e54ffa70"
+  },
+  {
+   "origem": "scripts/short_rift_pop_v2.py",
+   "destino": "pipeline/scripts/short_rift_pop_v2.py",
+   "bytes": 18071,
+   "sha256": "c92690fab2aa07dceb2e1f4f9b516a7f31cc6f22a6620c11bed1a3a8631b05b9"
+  },
+  {
+   "origem": "scripts/short_rita_gomes.py",
+   "destino": "pipeline/scripts/short_rita_gomes.py",
+   "bytes": 9119,
+   "sha256": "90f48dde631b5d17a5f371ddf2a36fe7b36e7cc9de6262e4138a2e69bbf23411"
+  },
+  {
+   "origem": "scripts/short_teste_mago.py",
+   "destino": "pipeline/scripts/short_teste_mago.py",
+   "bytes": 1634,
+   "sha256": "bc6563e9a4e0be2bd0f92979a10d9bf9353559661b54d33978d52978117a9b32"
+  },
+  {
+   "origem": "scripts/short_v2.py",
+   "destino": "pipeline/scripts/short_v2.py",
+   "bytes": 48364,
+   "sha256": "6f09284a39662ebc39dd2b99475ec367b509c0bfddc8345c7063390910555424"
+  },
+  {
+   "origem": "scripts/sincronizar_canal.py",
+   "destino": "pipeline/scripts/sincronizar_canal.py",
+   "bytes": 7625,
+   "sha256": "ff74abc29b059ca7800eba017a12b369a076c8a791b0c3f34846e45e05b8856f"
+  },
+  {
+   "origem": "scripts/sting_mago.py",
+   "destino": "pipeline/scripts/sting_mago.py",
+   "bytes": 3057,
+   "sha256": "562c03df02fe613c377cc3ead3c4eb2535940309800b106020bb5bbc16daa77d"
+  },
+  {
+   "origem": "scripts/storage_manager.py",
+   "destino": "pipeline/scripts/storage_manager.py",
+   "bytes": 5666,
+   "sha256": "2b9dcffd9e32cbc81f63afc3831e73265af3f50fc6ccda4b6172bb58af701af3"
+  },
+  {
+   "origem": "scripts/stories.py",
+   "destino": "pipeline/scripts/stories.py",
+   "bytes": 3498,
+   "sha256": "5beea0a5ed9fb88a74945aaa2e440e5aae0e934cc0a1d8b81e30b9e35dc56db1"
+  },
+  {
+   "origem": "scripts/tempo_morto.py",
+   "destino": "pipeline/scripts/tempo_morto.py",
+   "bytes": 4541,
+   "sha256": "84261baa3d04eb41360aa1a5774f2ffeb48fd8d7bded109a3d4532c11d4ff1b0"
+  },
+  {
+   "origem": "scripts/test_motor_editorial.py",
+   "destino": "pipeline/scripts/test_motor_editorial.py",
+   "bytes": 8894,
+   "sha256": "cfa6d31c5df886d5ddc47b95048b465946586714c3b3a492fca50a91bc860028"
+  },
+  {
+   "origem": "scripts/testar_riot.py",
+   "destino": "pipeline/scripts/testar_riot.py",
+   "bytes": 1501,
+   "sha256": "3148609971067bea2a92ec47e4d58d74260c2e6170d8e1f94ec56f179cce4c09"
+  },
+  {
+   "origem": "scripts/teste_b2_davinci.py",
+   "destino": "pipeline/scripts/teste_b2_davinci.py",
+   "bytes": 17154,
+   "sha256": "08751d59e74b4f5672c5369e168a6358d33245fae1eaea2dd3e84c2949d387e2"
+  },
+  {
+   "origem": "scripts/teste_b_short_intencao.py",
+   "destino": "pipeline/scripts/teste_b_short_intencao.py",
+   "bytes": 12061,
+   "sha256": "d50223037960f941e447efecd9251c905d59e09e2dbef93264ee2d5079506c16"
+  },
+  {
+   "origem": "scripts/teste_ficha_partida.py",
+   "destino": "pipeline/scripts/teste_ficha_partida.py",
+   "bytes": 6265,
+   "sha256": "cc7ac845d9d70d8fe9ce6a37d353d0fee9b60389aad3b43d2075cb8aeb2ffb44"
+  },
+  {
+   "origem": "scripts/textos.py",
+   "destino": "pipeline/scripts/textos.py",
+   "bytes": 17604,
+   "sha256": "903f407692b0d9f65ce68405b9a1d1a571d2bbe4e182c493f9d7d0f77079555e"
+  },
+  {
+   "origem": "scripts/thumbnail_gen.py",
+   "destino": "pipeline/scripts/thumbnail_gen.py",
+   "bytes": 8777,
+   "sha256": "c08860ecb4eb3a335d2da9fbaceb362d29d3b62a89a39cff8def5801bdcc635e"
+  },
+  {
+   "origem": "scripts/transcrever.py",
+   "destino": "pipeline/scripts/transcrever.py",
+   "bytes": 3675,
+   "sha256": "eaf8ac5a7cf0c0b9da94964bc51640a1c2b71ebea4efc56b562c949504671e74"
+  },
+  {
+   "origem": "scripts/transcrever_completo.py",
+   "destino": "pipeline/scripts/transcrever_completo.py",
+   "bytes": 1265,
+   "sha256": "99ab97bf7038e0c9dd9ba3ac25fc9f4d3853825df5aa5539842d7d169ed7cf7b"
+  },
+  {
+   "origem": "scripts/trava_elementos.py",
+   "destino": "pipeline/scripts/trava_elementos.py",
+   "bytes": 1895,
+   "sha256": "dae99216c7b6587b7014e2eaeb8f2a06439f3507a6352c75983686ce9a9b12ae"
+  },
+  {
+   "origem": "scripts/ver_conversa.py",
+   "destino": "pipeline/scripts/ver_conversa.py",
+   "bytes": 3525,
+   "sha256": "2f699f188bd5e0e1774f4078e23a9f0317cb93f2a06eb0306f9a7075d42c67c7"
+  },
+  {
+   "origem": "scripts/verificar_ambiente.py",
+   "destino": "pipeline/scripts/verificar_ambiente.py",
+   "bytes": 919,
+   "sha256": "ffcfa3d63ea05a6b5bbe2aafe52257864133b49808e3eea519f3726680a7dec5"
+  },
+  {
+   "origem": "scripts/vozes_rita_gomes.py",
+   "destino": "pipeline/scripts/vozes_rita_gomes.py",
+   "bytes": 3296,
+   "sha256": "c9762a6e25dc51c7dd3ded911764cceb643180e5cb756591f6dcb0f9c10ccb81"
+  },
+  {
+   "origem": "scripts/whisper_gpu.py",
+   "destino": "pipeline/scripts/whisper_gpu.py",
+   "bytes": 1005,
+   "sha256": "6686c18e989421f3736fc5ac7528571b381d0b646c8fee39427d5c525ea92054"
+  },
+  {
+   "origem": "tests/test_barramento_chat_2026_12_22.py",
+   "destino": "pipeline/tests/test_barramento_chat_2026_12_22.py",
+   "bytes": 9299,
+   "sha256": "de1f2eb798f27909693e04b6817f73fb1b43dab6ae921d844d64e3b11ec2fb5a"
+  },
+  {
+   "origem": "tests/test_blocos_2026_12_18.py",
+   "destino": "pipeline/tests/test_blocos_2026_12_18.py",
+   "bytes": 6286,
+   "sha256": "713e340ceb39936939734f94ae84dd63f04d875e2451d67dc0001c1ab1e7dcfa"
+  },
+  {
+   "origem": "tests/test_cenas_pausa_2026_12_22.py",
+   "destino": "pipeline/tests/test_cenas_pausa_2026_12_22.py",
+   "bytes": 1750,
+   "sha256": "adc8268341ddbfe1a9e92434edc62340631226e1bad4b6aafc62c4e2ef3db375"
+  },
+  {
+   "origem": "tests/test_coach_live_timing.py",
+   "destino": "pipeline/tests/test_coach_live_timing.py",
+   "bytes": 3954,
+   "sha256": "56976bc0c29e5ddf000ebf72f65d4faabd0c47a1039f0700c86b11d8b373d676"
+  },
+  {
+   "origem": "tests/test_comentaristas_fatos.py",
+   "destino": "pipeline/tests/test_comentaristas_fatos.py",
+   "bytes": 4181,
+   "sha256": "90e387b997acb1ca8daff8d5af7b5bc7934b21bd6f840aebc84ce71eb6ba7b6f"
+  },
+  {
+   "origem": "tests/test_consultor_gemini.py",
+   "destino": "pipeline/tests/test_consultor_gemini.py",
+   "bytes": 769,
+   "sha256": "aacbf8aef187064c61528822ecda29f66084842cfe2b299c3def47031ee288bd"
+  },
+  {
+   "origem": "tests/test_consultor_local.py",
+   "destino": "pipeline/tests/test_consultor_local.py",
+   "bytes": 983,
+   "sha256": "f1cc06fc2edfdb6aa8e05ec0d2983a20c96294be9ce29606d55d2ed0dc4f223f"
+  },
+  {
+   "origem": "tests/test_diretor_chat.py",
+   "destino": "pipeline/tests/test_diretor_chat.py",
+   "bytes": 8132,
+   "sha256": "929b9b5ca800135f363b81519211f5e23d666a312d35badcf0620067a497c52f"
+  },
+  {
+   "origem": "tests/test_escuta_time.py",
+   "destino": "pipeline/tests/test_escuta_time.py",
+   "bytes": 3125,
+   "sha256": "f06f9ca4a395cece0ce8f58590b402f3d59625ad75644601a2d35cf26c8773a3"
+  },
+  {
+   "origem": "tests/test_fluxo_compra_oficial.py",
+   "destino": "pipeline/tests/test_fluxo_compra_oficial.py",
+   "bytes": 1222,
+   "sha256": "72edcd486e8f91e191b78b9d6e99cd2d5cfbab4852b41505d2611d41b9486dfa"
+  },
+  {
+   "origem": "tests/test_gomes_prioridade.py",
+   "destino": "pipeline/tests/test_gomes_prioridade.py",
+   "bytes": 5637,
+   "sha256": "7f8b707b93b0f9e063671fa8d613c9a2477e657b95c9cdfdf68e2168d3799894"
+  },
+  {
+   "origem": "tests/test_integridade.py",
+   "destino": "pipeline/tests/test_integridade.py",
+   "bytes": 3423,
+   "sha256": "96c16aeb98fb0dd01953b0d88a1c3c757bc209506019a4cb8774ad582c7077d3"
+  },
+  {
+   "origem": "tests/test_lances_2026_12_22.py",
+   "destino": "pipeline/tests/test_lances_2026_12_22.py",
+   "bytes": 2291,
+   "sha256": "b9bed18f19b2b72ccf0515471c1cf97687cb97077b0e67ba9c99e2af86b4ae35"
+  },
+  {
+   "origem": "tests/test_loja.py",
+   "destino": "pipeline/tests/test_loja.py",
+   "bytes": 1115,
+   "sha256": "52541fd5d23e68626f500bade5f63d41cefd9faa6cffbfeafb4f35c18106ed27"
+  },
+  {
+   "origem": "tests/test_painel_um_so_2026_12_22.py",
+   "destino": "pipeline/tests/test_painel_um_so_2026_12_22.py",
+   "bytes": 2115,
+   "sha256": "408078c7a31181bedea2c6e04a21d7b85950cdb5ec1dbb6f44aa9bc7c3f400d9"
+  },
+  {
+   "origem": "tests/test_partida_cs.py",
+   "destino": "pipeline/tests/test_partida_cs.py",
+   "bytes": 3732,
+   "sha256": "345243974637506bf39296915604652b66e9233d1fb40767ba034ca1ef550d09"
+  },
+  {
+   "origem": "tests/test_partida_fatos.py",
+   "destino": "pipeline/tests/test_partida_fatos.py",
+   "bytes": 4256,
+   "sha256": "ed57957f159e48d973b672ad32092b9701d69bb19c9cf0627b25572897db2695"
+  },
+  {
+   "origem": "tests/test_presentes_2026_12_22.py",
+   "destino": "pipeline/tests/test_presentes_2026_12_22.py",
+   "bytes": 5287,
+   "sha256": "15f0750a9886e52923cd029f3130b10aaa0bac5446b011ed37d5c95ac2dcf0a9"
+  },
+  {
+   "origem": "tests/test_rita_barramento_2026_12_22.py",
+   "destino": "pipeline/tests/test_rita_barramento_2026_12_22.py",
+   "bytes": 2827,
+   "sha256": "c0bf3eb6790d392aff019c1a2057c4a9625d5ed5d73434ea708e5532b7affddc"
+  },
+  {
+   "origem": "tests/test_rito_inteligente.py",
+   "destino": "pipeline/tests/test_rito_inteligente.py",
+   "bytes": 1615,
+   "sha256": "e871ce44a3c195bebb29a61bfa822194b2040ce309d2a81abe3a4dab231ab37c"
+  },
+  {
+   "origem": "tests/test_selecao.py",
+   "destino": "pipeline/tests/test_selecao.py",
+   "bytes": 2164,
+   "sha256": "5b804916d85b31a67bd4cc30ad1c906e80df2ac80c0a9c811d1cde316d73a9a1"
+  },
+  {
+   "origem": "config/comandos_live.json",
+   "destino": "pipeline/config/comandos_live.json",
+   "bytes": 374,
+   "sha256": "9db8f08bddbcde6a9149d7f8819fa1abc74522bba0d1f2ef9adc84d5828a5713"
+  },
+  {
+   "origem": "config/dicionario_lol.json",
+   "destino": "pipeline/config/dicionario_lol.json",
+   "bytes": 1078,
+   "sha256": "9b49a74cd645be37eb0b7bdadc5ccb6d0fa5ff5c21105b78d76ffe5f718c99ad"
+  },
+  {
+   "origem": "config/etiquetas_itens.json",
+   "destino": "pipeline/config/etiquetas_itens.json",
+   "bytes": 107972,
+   "sha256": "eec0425a13f31f67baae4e75090de42924e3db7672a24e1b018b5c22f1eca61a"
+  },
+  {
+   "origem": "config/hora_ingles.json",
+   "destino": "pipeline/config/hora_ingles.json",
+   "bytes": 4669,
+   "sha256": "e82e9854e3dfcde8d546b7f18cf91db351b9537c88e69918eacafe1dd3539673"
+  },
+  {
+   "origem": "config/identidade_visual.md",
+   "destino": "pipeline/config/identidade_visual.md",
+   "bytes": 3494,
+   "sha256": "40292e1fc9f0125b0a15f4f4882525e96280b7dd88775b6d603527ba4953d768"
+  },
+  {
+   "origem": "config/kda_calibracao.json",
+   "destino": "pipeline/config/kda_calibracao.json",
+   "bytes": 2422,
+   "sha256": "2ef5608170ea32492155298185fa7b1ea7e8fa5433b81cf0183e9ab51e577a07"
+  },
+  {
+   "origem": "config/kda_modelos_1080x1920.npz",
+   "destino": "pipeline/config/kda_modelos_1080x1920.npz",
+   "bytes": 19536,
+   "sha256": "13eff115be00e2608c89ca6c653065dc717b829349de8d624c690e99eeb55754"
+  },
+  {
+   "origem": "config/kda_modelos_1920x1080.npz",
+   "destino": "pipeline/config/kda_modelos_1920x1080.npz",
+   "bytes": 19536,
+   "sha256": "dac4fdf9a4c9893b778c5e8c1e1657ce82c0ad627d9d1d077d4d493a9717e060"
+  },
+  {
+   "origem": "config/layouts.json",
+   "destino": "pipeline/config/layouts.json",
+   "bytes": 1710,
+   "sha256": "625f36f4c02c42dbf18c3cecbda376654e951ff26b3772de69d09f9aab15f57d"
+  },
+  {
+   "origem": "config/motor_editorial.json",
+   "destino": "pipeline/config/motor_editorial.json",
+   "bytes": 1036,
+   "sha256": "7dcc9a2a6b4be9e233ad73939be026b374892881d4ed5c34ccb7606762c197c9"
+  },
+  {
+   "origem": "config/motor_lexico.json",
+   "destino": "pipeline/config/motor_lexico.json",
+   "bytes": 971,
+   "sha256": "e2ad7720d7ed909f5577df8c509efbd221b3668fff66a1f47e8b99e4de93c544"
+  },
+  {
+   "origem": "config/overlays_f4.json",
+   "destino": "pipeline/config/overlays_f4.json",
+   "bytes": 584,
+   "sha256": "c248a768b530c4bff6b7844268cee4636642fe41191ad3a9b96df9bcd69755ac"
+  },
+  {
+   "origem": "config/pauta_historia.txt",
+   "destino": "pipeline/config/pauta_historia.txt",
+   "bytes": 576,
+   "sha256": "abe97cff6d761d9f4d6879ca5655b00131209f2fbef38cf52a72c05c3a8ce00b"
+  },
+  {
+   "origem": "config/pauta_trajetoria.txt",
+   "destino": "pipeline/config/pauta_trajetoria.txt",
+   "bytes": 1490,
+   "sha256": "328f0d8e211f0feaa57b52ad0ad706cce51c1b75ebdf73612f7754ece4422dcd"
+  },
+  {
+   "origem": "config/pauta_video.txt",
+   "destino": "pipeline/config/pauta_video.txt",
+   "bytes": 368,
+   "sha256": "7412440c3f2c190ed04b2c20a25e8a3b6f8e01c538e78406ee1584ab94fd814a"
+  },
+  {
+   "origem": "config/pronuncia_coach.json",
+   "destino": "pipeline/config/pronuncia_coach.json",
+   "bytes": 1524,
+   "sha256": "1afab51c78570ba3010e254fe6dae235f669feac8ea24852fa7935fe8cd3e7a9"
+  },
+  {
+   "origem": "config/requirements_congelado.txt",
+   "destino": "pipeline/config/requirements_congelado.txt",
+   "bytes": 2553,
+   "sha256": "ee16cb867904e603904890be69cae91d8f1df6299c63ab582d5c919dedad8cff"
+  },
+  {
+   "origem": "config/temas_kit.json",
+   "destino": "pipeline/config/temas_kit.json",
+   "bytes": 1645,
+   "sha256": "0a298267a052090662ea6f5d11eb08af1922e2138b7462f24efd794c84ef9d44"
+  },
+  {
+   "origem": "config/zonas_seguras.json",
+   "destino": "pipeline/config/zonas_seguras.json",
+   "bytes": 1089,
+   "sha256": "17ceee4c167005cf74a5bd0c673e9e8d0b12f7772d991f996b557dbd9d360ac3"
+  },
+  {
+   "origem": "trabalho/amostras_2026-11-24/cartoes_animados/cartoes_novos.py",
+   "destino": "pipeline/trabalho/amostras_2026-11-24/cartoes_animados/cartoes_novos.py",
+   "bytes": 14445,
+   "sha256": "7f201de4bcddecd88e8dd22259cf395429f329f586da90be9a37d4ffff1ac7ab"
+  },
+  {
+   "origem": "trabalho/amostras_2026-11-24/cartoes_animados/gerar.py",
+   "destino": "pipeline/trabalho/amostras_2026-11-24/cartoes_animados/gerar.py",
+   "bytes": 12478,
+   "sha256": "cba02c26332b5e3f29f3dc2c9659e555563b4230caf58f71d3bab6d04f223aba"
+  },
+  {
+   "origem": "trabalho/amostras_2026-11-24/cartoes_animados/sons.py",
+   "destino": "pipeline/trabalho/amostras_2026-11-24/cartoes_animados/sons.py",
+   "bytes": 2706,
+   "sha256": "7f081bb4317a96befeff81a08362137503fbb40dc0765b8db353ed50a4fc4951"
+  },
+  {
+   "origem": "trabalho/amostras_2026-11-24/vertical_demo.py",
+   "destino": "pipeline/trabalho/amostras_2026-11-24/vertical_demo.py",
+   "bytes": 7008,
+   "sha256": "dc8dfb802cea05bf5c50155245f4bfcb329f304a688273f147e1c519a54e74b2"
+  },
+  {
+   "origem": "trabalho/amostras_2026-11-24/cfg_amostra1_veigar_chat_desafiou.json",
+   "destino": "pipeline/trabalho/amostras_2026-11-24/cfg_amostra1_veigar_chat_desafiou.json",
+   "bytes": 599,
+   "sha256": "c9e198101551bd2fb445d0507635f80ccd23296447bb19a60288deef4fdf6b1c"
+  },
+  {
+   "origem": "trabalho/amostras_2026-11-24/cfg_amostra2_veigar_virada.json",
+   "destino": "pipeline/trabalho/amostras_2026-11-24/cfg_amostra2_veigar_virada.json",
+   "bytes": 641,
+   "sha256": "5692fbd1b02a5cc3cda2a4b8f4eef3f8ccdd94245e9d9e6faaf0f8c006cca687"
+  },
+  {
+   "origem": "trabalho/reel_demo_2026-11-26/motor/beats-modelo.js",
+   "destino": "pipeline/trabalho/reel_demo_2026-11-26/motor/beats-modelo.js",
+   "bytes": 4864,
+   "sha256": "de99d3ee9ee3c069dbc31350ff9c9215c84bae3d980c8dd4c7016c492d82869c"
+  },
+  {
+   "origem": "trabalho/reel_demo_2026-11-26/motor/sfx-enxuto.js",
+   "destino": "pipeline/trabalho/reel_demo_2026-11-26/motor/sfx-enxuto.js",
+   "bytes": 2132,
+   "sha256": "9995fe946901f374fa1b5ed60f126f1bdbfeead35d4d5dad910d732f661dc8c6"
+  },
+  {
+   "origem": "trabalho/reel_demo_2026-11-26/motor/montar.mjs",
+   "destino": "pipeline/trabalho/reel_demo_2026-11-26/motor/montar.mjs",
+   "bytes": 9215,
+   "sha256": "922098d277dd07ef577ffa3eafd9cef093bf62bdb4879ca0ff240711a0f6977d"
+  },
+  {
+   "origem": "trabalho/reel_demo_2026-11-26/motor/hyperframes.json",
+   "destino": "pipeline/trabalho/reel_demo_2026-11-26/motor/hyperframes.json",
+   "bytes": 264,
+   "sha256": "e228c682ac2556ff697095ff857295543ca3a54caa8086d6ee3703f2f1ac2120"
+  },
+  {
+   "origem": "trabalho/reel_demo_2026-11-26/motor/meta.json",
+   "destino": "pipeline/trabalho/reel_demo_2026-11-26/motor/meta.json",
+   "bytes": 65,
+   "sha256": "e20e6f62173dbe2249b99354cfa9ffb98e4e5c0375bcfc4e14397b44766921b3"
+  },
+  {
+   "origem": "trabalho/reel_demo_2026-11-26/motor/package-lock.json",
+   "destino": "pipeline/trabalho/reel_demo_2026-11-26/motor/package-lock.json",
+   "bytes": 94249,
+   "sha256": "318030d3d686e5a470d52a5a26445386929342bd330e479fc5497a5da03f6c09"
+  },
+  {
+   "origem": "trabalho/reel_demo_2026-11-26/motor/package.json",
+   "destino": "pipeline/trabalho/reel_demo_2026-11-26/motor/package.json",
+   "bytes": 298,
+   "sha256": "f8c8be3137286c840ec185e8f5cd555363cb2a9c4734e63b5fae75adcdeafafb"
+  },
+  {
+   "origem": "trabalho/reel_demo_2026-11-26/motor/vsl-padrao.json",
+   "destino": "pipeline/trabalho/reel_demo_2026-11-26/motor/vsl-padrao.json",
+   "bytes": 724,
+   "sha256": "baeb50e0b40f0e2815523496a781b9933938b33826d7701658d1c6a8dcc051c6"
+  },
+  {
+   "origem": "trabalho/reel_demo_2026-11-26/motor/vsl.json",
+   "destino": "pipeline/trabalho/reel_demo_2026-11-26/motor/vsl.json",
+   "bytes": 745,
+   "sha256": "e87fd0b6ffb7cc6998be1a09870e3787c5038c7fa69d46c74dad9e2ea59dc867"
+  },
+  {
+   "origem": "trabalho/reel_demo_2026-11-26/motor/index.html",
+   "destino": "pipeline/trabalho/reel_demo_2026-11-26/motor/index.html",
+   "bytes": 78952,
+   "sha256": "9475538bb2be6e6f234a9fd55cb617963118a6f461ede7cc43fce61ec8e81210"
+  },
+  {
+   "origem": "trabalho/reel_demo_2026-11-26/motor/README.md",
+   "destino": "pipeline/trabalho/reel_demo_2026-11-26/motor/README.md",
+   "bytes": 8024,
+   "sha256": "3a64d3cec7258daed06e3bf501e6d6b994472c962f0c2024bc73740627f1b4f7"
+  },
+  {
+   "origem": "trabalho/reel_demo_2026-11-26/motor/preparar.sh",
+   "destino": "pipeline/trabalho/reel_demo_2026-11-26/motor/preparar.sh",
+   "bytes": 6118,
+   "sha256": "b25149137413cc703ea4c55c5dcb3653dafdd111f6c821f2595d1eb0fef97a26"
+  },
+  {
+   "origem": "recursos/ddragon/16.23.1/champion.json",
+   "destino": "pipeline/recursos/ddragon/16.23.1/champion.json",
+   "bytes": 160009,
+   "sha256": "6b50da4a1a3ab2fa8b76c076fe36f42e3556e5eee43932f6b844e03cf31e1d54"
+  },
+  {
+   "origem": "recursos/ddragon/16.23.1/item.json",
+   "destino": "pipeline/recursos/ddragon/16.23.1/item.json",
+   "bytes": 723869,
+   "sha256": "73f3a7eb726dd4b566d9ac174a550e44bbe34d7aef7bd6d8938aa62f2dd82f1d"
+  },
+  {
+   "origem": "recursos/ddragon/16.23.1/runesReforged.json",
+   "destino": "pipeline/recursos/ddragon/16.23.1/runesReforged.json",
+   "bytes": 39054,
+   "sha256": "c67af3137f46ef70aa0ae875d7ef949ec0b431d5b88518b392da8c4203246ca5"
+  },
+  {
+   "origem": "recursos/ddragon/16.23.1/summoner.json",
+   "destino": "pipeline/recursos/ddragon/16.23.1/summoner.json",
+   "bytes": 34734,
+   "sha256": "4b3fe28dc21456a2872eb36a8cc8d215087c28c679fe4e02cc18e299edd7b663"
+  },
+  {
+   "origem": "recursos/ddragon/16.23.1/champion/Ashe.json",
+   "destino": "pipeline/recursos/ddragon/16.23.1/champion/Ashe.json",
+   "bytes": 16606,
+   "sha256": "eebd40c5f49cef8ddb74b7275fa9645c238fc07cf11c38ff10e94b21d9dff99a"
+  },
+  {
+   "origem": "recursos/ddragon/16.23.1/champion/Malzahar.json",
+   "destino": "pipeline/recursos/ddragon/16.23.1/champion/Malzahar.json",
+   "bytes": 13762,
+   "sha256": "6eb739253ad0cb4a27563d0ef06a24704f364f2772044ccfa546360131ad47bc"
+  },
+  {
+   "origem": "recursos/ddragon/16.23.1/champion/MissFortune.json",
+   "destino": "pipeline/recursos/ddragon/16.23.1/champion/MissFortune.json",
+   "bytes": 15709,
+   "sha256": "1c6b495a793bb123a2aca4bf89327e7fd77651e1ceb326504d28b20b2b8eb228"
+  },
+  {
+   "origem": "recursos/ddragon/16.23.1/champion/Veigar.json",
+   "destino": "pipeline/recursos/ddragon/16.23.1/champion/Veigar.json",
+   "bytes": 14768,
+   "sha256": "60c1c03980c850d52fb8fbed98e2d18215f2471be6cad94c0bbe45fe73292e7f"
+  },
+  {
+   "origem": "trabalho/producao_2026-11-30/capa.py",
+   "destino": "producoes/2026-11-30-veigar/scripts/capa.py",
+   "bytes": 2473,
+   "sha256": "33ce14d7fd6cd8a20fd1d3036886227183744013e9035683ce42292d92ecb75b"
+  },
+  {
+   "origem": "trabalho/producao_2026-11-30/capa_codex.py",
+   "destino": "producoes/2026-11-30-veigar/scripts/capa_codex.py",
+   "bytes": 4803,
+   "sha256": "a931a7553c07c56075fb2f3da50e6180dabf1fb7585c979045e894d1f02b4401"
+  },
+  {
+   "origem": "trabalho/producao_2026-11-30/cartoes.py",
+   "destino": "producoes/2026-11-30-veigar/scripts/cartoes.py",
+   "bytes": 2192,
+   "sha256": "42793686f8d717e309e274db29881cdd6fded56a95abcf685211a7b494ee0125"
+  },
+  {
+   "origem": "trabalho/producao_2026-11-30/fatos.json",
+   "destino": "producoes/2026-11-30-veigar/scripts/fatos.json",
+   "bytes": 1005,
+   "sha256": "bf37c33f1972d69a798f4ed8860d989db7ea0f729e4aa6841487bd58ad120cd6"
+  },
+  {
+   "origem": "trabalho/producao_2026-11-30/longo.py",
+   "destino": "producoes/2026-11-30-veigar/scripts/longo.py",
+   "bytes": 20656,
+   "sha256": "f86937064b4b0bba06bd7aa00f67aa393daee400a41ed263d9bb0601d82016cb"
+  },
+  {
+   "origem": "trabalho/producao_2026-11-30/normaliza.py",
+   "destino": "producoes/2026-11-30-veigar/scripts/normaliza.py",
+   "bytes": 866,
+   "sha256": "70991d119337d3c3537688621791c461c1916a71191c3615ca0f0e6aebab5bee"
+  },
+  {
+   "origem": "trabalho/producao_2026-11-30/preparar_lote.py",
+   "destino": "producoes/2026-11-30-veigar/scripts/preparar_lote.py",
+   "bytes": 3692,
+   "sha256": "e17eb310879309373c72f3abeca68729b0bb73c0d4057a7bd0cd4cde0d65fb84"
+  },
+  {
+   "origem": "trabalho/producao_2026-11-30/previa.py",
+   "destino": "producoes/2026-11-30-veigar/scripts/previa.py",
+   "bytes": 4729,
+   "sha256": "1fca0519ca5e0a86d3be1636c1cf22a2033a5fb740ae50e791aa56b1b3249ccf"
+  },
+  {
+   "origem": "trabalho/producao_2026-11-30/shorts.py",
+   "destino": "producoes/2026-11-30-veigar/scripts/shorts.py",
+   "bytes": 11216,
+   "sha256": "48c9348c8bd1b13a7be6f88dad352290f47bd025d363b0b19e7c7e06f1b0661c"
+  },
+  {
+   "origem": "trabalho/producao_2026-11-30/textos.json",
+   "destino": "producoes/2026-11-30-veigar/scripts/textos.json",
+   "bytes": 3389,
+   "sha256": "b0c2cae5819632e510b19547dbad32656eafdf8d7eff3d8f30032f73068a09d5"
+  },
+  {
+   "origem": "trabalho/producao_2026-11-30/tratar_criticas.py",
+   "destino": "producoes/2026-11-30-veigar/scripts/tratar_criticas.py",
+   "bytes": 4560,
+   "sha256": "708e318202c53d2db6bbb398f9014471729cc79e07df2748aa40ec36fb8dcd1f"
+  }
+ ]
+}

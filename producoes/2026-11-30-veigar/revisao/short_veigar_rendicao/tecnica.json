@@ -1,0 +1,58 @@
+{
+ "quando": "2026-11-30T13:27:48",
+ "feito_por": "checagem técnica local (ffmpeg/ffprobe), não IA",
+ "master": {
+  "caminho": "saida/producao_2026-11-30/short_veigar_rendicao.mp4",
+  "classe": "VERTICAL",
+  "bytes": 111551008,
+  "modificado": "2026-11-30T13:27:29",
+  "largura": 1080,
+  "altura": 1920,
+  "fps": 60.0,
+  "codec": "h264 High",
+  "bitrate_video_kbps": 18817,
+  "duracao_s": 46.6,
+  "sha256": "82b5ce3c1ce012a8b0b6505f8f5380cdb68bfb7b85e996be22ed54534a1f9a15"
+ },
+ "medidas": {
+  "lufs_integrado": -14.3,
+  "true_peak_dbtp": -1.7,
+  "inicio_av_s": 0.0,
+  "dif_duracao_av_s": 0.0,
+  "telas_pretas": [],
+  "imagem_congelada_2s": []
+ },
+ "criterios": {
+  "classe final (MASTER/VERTICAL)": true,
+  "resolução >= 1920x1080 / 1080x1920": true,
+  "fps >= 59": true,
+  "bitrate de vídeo >= 8 Mbps": true,
+  "loudness -14 ± 1 LUFS": true,
+  "true peak <= -1 dBTP": true,
+  "início áudio/vídeo alinhado (< 50 ms)": true,
+  "duração áudio x vídeo (< 100 ms)": true,
+  "sem tela preta no meio (> 0,5 s)": true
+ },
+ "automatico_ok": true,
+ "quadros_resolucao_original": [
+  "trabalho/estudio/short_veigar_rendicao/quadros_master/q_0001.00.png",
+  "trabalho/estudio/short_veigar_rendicao/quadros_master/q_0007.00.png",
+  "trabalho/estudio/short_veigar_rendicao/quadros_master/q_0007.50.png",
+  "trabalho/estudio/short_veigar_rendicao/quadros_master/q_0008.20.png",
+  "trabalho/estudio/short_veigar_rendicao/quadros_master/q_0013.00.png",
+  "trabalho/estudio/short_veigar_rendicao/quadros_master/q_0019.00.png",
+  "trabalho/estudio/short_veigar_rendicao/quadros_master/q_0025.00.png",
+  "trabalho/estudio/short_veigar_rendicao/quadros_master/q_0031.00.png",
+  "trabalho/estudio/short_veigar_rendicao/quadros_master/q_0037.00.png",
+  "trabalho/estudio/short_veigar_rendicao/quadros_master/q_0040.00.png",
+  "trabalho/estudio/short_veigar_rendicao/quadros_master/q_0043.00.png"
+ ],
+ "inspecao_visual": {
+  "quando": "2026-11-30T13:34:51",
+  "ok": true,
+  "nota": "v2 46,6 s: corte em 7,9 s limpo (recall com Dr. Mundo -> entrada na luta), jaula ~9,5 s, chips no lugar, legenda do gancho fora do HUD, webcam no círculo, fim no banner VITÓRIA sem tela de honra; quadros 5-11 s e últimos 6 s conferidos",
+  "feito_por": "Claude (coordenador), quadros PNG em resolução original"
+ },
+ "aprovado_tecnico": true,
+ "limites": "Sincronia labial não é medida automaticamente; congelamento pode ser legítimo (tela de loading/morte)."
+}

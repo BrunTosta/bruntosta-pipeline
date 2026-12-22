@@ -1,0 +1,20 @@
+{
+ "proj": "2026-11-24_23-47-36",
+ "rec": "entrada/2026-11-24 23-47-36.mp4",
+ "cam": "entrada/CAM_2026-11-24_23-47-36.mp4",
+ "inicio_gravacao_relogio": "23:47:36",
+ "corrige": [],
+ "legenda": "D",
+ "out": "saida/amostras_2026-11-24",
+ "jogo": 2,
+ "nome": "amostra1_veigar_chat_desafiou",
+ "tmp": "trabalho/amostras_2026-11-24/amostra1_veigar_chat_desafiou",
+ "ritmo": "trabalho/amostras_2026-11-24/ritmo_amostra1_veigar_chat_desafiou.json",
+ "abertura": [
+  "24:59:09",
+  "24:59:19"
+ ],
+ "gancho": "O CHAT ME DESAFIOU…\nPAGUEI PRA VER",
+ "capitulos": [],
+ "riot_atraso_s": 3.0
+}

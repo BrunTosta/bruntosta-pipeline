@@ -1,5 +1,6 @@
 # Continuidade do BrunTosta
 
+- Leia `docs/ESTADO_DO_PIPELINE.md` e discuta mudanças grandes na issue de discussão antes de codar.
 - Leia o README e a ficha da produção antes de editar.
 - Importe scripts do projeto original com caminhos relativos. Revise os arquivos e suas dependências antes de incluí-los e registre a origem e os testes feitos.
 - Guarde decisões e pendências na ficha ou em uma issue. Use uma branch e um pull request para cada mudança revisável.

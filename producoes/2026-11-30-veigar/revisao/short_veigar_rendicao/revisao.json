@@ -1,0 +1,40 @@
+{
+ "video": "saida\\producao_2026-11-30\\short_veigar_rendicao.mp4",
+ "quando": "2026-11-30T13:34:38",
+ "master": {
+  "caminho": "saida/producao_2026-11-30/short_veigar_rendicao.mp4",
+  "classe": "VERTICAL",
+  "bytes": 111551008,
+  "modificado": "2026-11-30T13:27:29",
+  "largura": 1080,
+  "altura": 1920,
+  "fps": 60.0,
+  "codec": "h264 High",
+  "bitrate_video_kbps": 18817,
+  "duracao_s": 46.6,
+  "sha256": "82b5ce3c1ce012a8b0b6505f8f5380cdb68bfb7b85e996be22ed54534a1f9a15"
+ },
+ "copia_revisada_pelo_gemini": {
+  "caminho": "trabalho/estudio/short_veigar_rendicao/_rev720_short_veigar_rendicao_82b5ce3c1ce0.mp4",
+  "classe": "PREVIEW",
+  "bytes": 17341809,
+  "modificado": "2026-11-30T13:28:09",
+  "largura": 720,
+  "altura": 1280,
+  "fps": 30.0,
+  "codec": "h264 High",
+  "bitrate_video_kbps": 2840,
+  "duracao_s": 46.6,
+  "sha256": "cac97e34f20e4766420abaa9e3384982fd36a55af93cfc5fdec6746185d17442"
+ },
+ "gemini_media_resolution": "normal",
+ "papeis": {
+  "gemini": "ASSISTIU à cópia de revisão 720p30 derivada do MASTER (imagem + áudio): análise editorial e audiovisual.",
+  "codex": "NÃO viu o vídeo. Crítica textual do parecer do Gemini, dos fatos e do guia de referências.",
+  "local": "Checagem técnica no MASTER em resolução original (scripts/checagem_tecnica.py → tecnica.json + quadros)."
+ },
+ "modelo_gemini": "gemini-3.1-flash-lite",
+ "nota_gemini": 7,
+ "mudanca_principal": "Remover as legendas explicativas que descrevem ações óbvias e manter apenas as informações de impacto, permitindo que a edição foque nas jogadas de skill.",
+ "linguagem": []
+}

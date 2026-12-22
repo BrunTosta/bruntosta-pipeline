@@ -1,0 +1,52 @@
+{
+ "id": "veigar_2026-11-30",
+ "criada": "2026-11-30T02:59:21",
+ "regra": "VÍDEO PRINCIPAL + SHORTS + MINIATURA + TÍTULOS + DESCRIÇÕES + REVISÃO + PRÉVIA + LOTE",
+ "partida": {
+  "gravacao": "entrada/2026-11-30 01-49-46.mp4",
+  "campeao": "Veigar",
+  "riot": "trabalho/2026-11-30_01-49-46/riot_j1.json"
+ },
+ "longo": {
+  "video": "saida/producao_2026-11-30/longo_veigar_mid_double_dragao.mp4",
+  "miniatura": "saida/producao_2026-11-30/capa_longo.jpg",
+  "titulo": "Eles se RENDERAM aos 15 minutos (22 x 10 pra nós) | Veigar mid",
+  "descricao": "Veigar mid na ranqueada solo: vitória aos 15:50, com o time inimigo se rendendo e 22 x 10 no placar.\n\nOs lances da partida: a troca com o Pyke na rota, o double kill na luta do Dragão da Montanha (Syndra e Nasus) e a luta final até o nexus.\n\nNúmeros oficiais da partida: KDA 6/4/3 · 9.158 de dano em campeões · 120 de farm · dois dragões pro time · placar final 22 x 10.\n\nE você: Veigar é mais forte no mid ou no bot? Comenta aí.\n\nCapítulos:\n0:00 Abertura: double kill no dragão\n0:21 Runas\n0:27 O começo\n0:39 A rota contra a Syndra\n2:54 A luta do dragão\n4:04 O final\n5:06 Fim de partida\n\nA partida e eu somos reais; os cortes, as legendas e os cartões da edição foram feitos com ajuda de IA.\n\n#leagueoflegends #lol #veigar\n\n🖼️ Miniatura: ilustração feita com IA a partir de fotos minhas, sobre a rendição real desta partida.\n🎵 Música dos time-lapses: Biblioteca de Áudio do YouTube."
+ },
+ "shorts": [
+  {
+   "video": "saida/producao_2026-11-30/short_veigar_double_dragao.mp4",
+   "titulo": "Double kill de Veigar na luta do dragão 🐉 #Shorts",
+   "descricao": "Veigar mid: double kill na Syndra e no Nasus na luta do Dragão da Montanha. A partida completa está no canal.\n\n#leagueoflegends #lol #veigar #shorts",
+   "gravacao": "entrada/2026-11-30 01-49-46.mp4"
+  },
+  {
+   "video": "saida/producao_2026-11-30/short_veigar_rendicao.mp4",
+   "titulo": "Eles se renderam aos 15 minutos 😳 #Shorts",
+   "descricao": "Veigar mid: os dois últimos kills, o nexus e a vitória aos 15:50, com o time inimigo se rendendo (22 x 10). A partida completa está no canal.\n\n#leagueoflegends #lol #veigar #shorts",
+   "gravacao": "entrada/2026-11-30 01-49-46.mp4"
+  }
+ ],
+ "sem_shorts_motivo": null,
+ "previa": "saida/producao_2026-11-30/previa.html",
+ "lote": "saida/lote_veigar_2026-11-30.json",
+ "publicado": [],
+ "concluida": true,
+ "checado": "2026-11-30T14:07:32",
+ "checklist": [
+  "[x] Vídeo principal renderizado (longo_veigar_mid_double_dragao.mp4: 1920x1080, 5.3 min)",
+  "[x] Shorts renderizados (2)",
+  "[x] Shorts são da mesma partida do longo",
+  "[x] Longo não é uma compilação dos Shorts (≥ 3x o maior Short)",
+  "[x] Miniatura do longo (capa_longo.jpg, 1280x720)",
+  "[x] Títulos e descrições",
+  "[x] Linguagem dos textos",
+  "[x] Textos batem com os dados da Riot",
+  "[x] Qualidade audiovisual revisada no MASTER atual (Gemini viu; Codex criticou o parecer)",
+  "[x] Checagem técnica local no MASTER em resolução original",
+  "[x] Críticas dos agentes tratadas (decisão + motivo)",
+  "[x] Consistência entre longo, Shorts, lote e Riot",
+  "[x] Prévia disponível para aprovação",
+  "[x] Publicação preparada (lote_veigar_2026-11-30.json)"
+ ]
+}

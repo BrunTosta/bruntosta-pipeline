@@ -1,0 +1,59 @@
+{
+ "video": "longo_veigar_mid_double_dragao",
+ "itens": [
+  {
+   "origem": "gemini",
+   "critica": "Mudança principal: Reduzir os tempos mortos de caminhada e compra de itens, mantendo o foco exclusivo nas lutas e jogadas decisivas.",
+   "decisao": "rejeitado",
+   "motivo": "Reduzir caminhada/compras: Bruno decidiu parar de encurtar o longo (30/11)."
+  },
+  {
+   "origem": "gemini",
+   "critica": "Problema 59 s (audio): O áudio de jogo apresenta uma queda notável de volume que distrai da narração do Bruno.",
+   "decisao": "rejeitado",
+   "motivo": "Queda aos 59 s é a transição planejada jogo -> música do time-lapse (pedido do Bruno: lapso com música de fundo). Medido: música nos lapsos -12,6 e -11,7 LUFS integrados x jogo a 100% -13,8 e -14,9; a queda de curto prazo dura ~1 s depois do whoosh. Não há fala do Bruno perto de 0:59."
+  },
+  {
+   "origem": "gemini",
+   "critica": "Problema 341 s (legenda): A legenda 'Que isso, hein, Bruno?' aparece com leve atraso em relação à fala do streamer.",
+   "decisao": "rejeitado",
+   "motivo": "341 s está fora do vídeo (o longo v3 tem 316,9 s); a legenda 'Que isso, hein, Bruno?' entra no início exato da fala na transcrição (13,3 s)."
+  },
+  {
+   "origem": "gemini",
+   "critica": "Tempo morto 32–42 s: O campeão caminha do mid para o rio sem que nada aconteça.",
+   "decisao": "rejeitado",
+   "motivo": "32–42 s: Bruno decidiu parar de encurtar o longo (30/11)."
+  },
+  {
+   "origem": "gemini",
+   "critica": "Tempo morto 58–102 s: Período longo de deslocamento e farm passivo sem interações relevantes.",
+   "decisao": "rejeitado",
+   "motivo": "58–102 s: a maior parte já é time-lapse com música; Bruno decidiu parar de encurtar o longo (30/11)."
+  },
+  {
+   "origem": "gemini",
+   "critica": "Tempo morto 226–236 s: O jogador retorna à base e compra itens, gerando uma quebra no ritmo da ação.",
+   "decisao": "rejeitado",
+   "motivo": "226–236 s: Bruno decidiu parar de encurtar o longo (30/11)."
+  },
+  {
+   "origem": "codex",
+   "critica": "**0:58–1:42** — Encurtar o farm e o deslocamento. Preservar a fala do Bruno perto de **0:59** e suavizar a queda de volume do jogo nesse trecho.",
+   "decisao": "rejeitado",
+   "motivo": "0:58–1:42: Bruno decidiu parar de encurtar o longo (30/11). Não há fala do Bruno perto de 0:59; a variação de volume é a entrada da música."
+  },
+  {
+   "origem": "codex",
+   "critica": "**0:32–0:42** — Cortar a caminhada do mid ao rio, deixando só o necessário pra entender a chegada.",
+   "decisao": "rejeitado",
+   "motivo": "0:32–0:42: Bruno decidiu parar de encurtar o longo (30/11)."
+  },
+  {
+   "origem": "codex",
+   "critica": "**5:41** — Sincronizar a legenda “Que isso, hein, Bruno?” com o início da fala e dar espaço pra reação na webcam, com HUD e jogada visíveis.",
+   "decisao": "rejeitado",
+   "motivo": "5:41 está fora do vídeo (316,9 s); a legenda 'Que isso' já está sincronizada com a transcrição."
+  }
+ ]
+}

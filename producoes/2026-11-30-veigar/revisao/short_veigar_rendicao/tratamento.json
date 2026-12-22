@@ -1,0 +1,41 @@
+{
+ "video": "short_veigar_rendicao",
+ "itens": [
+  {
+   "origem": "gemini",
+   "critica": "Mudança principal: Remover as legendas explicativas que descrevem ações óbvias e manter apenas as informações de impacto, permitindo que a edição foque nas jogadas de skill.",
+   "decisao": "rejeitado",
+   "motivo": "Bruno decidiu 'Manter' (30/11, decisão 2): chips são dados reais da Riot e fazem parte do estilo aprovado."
+  },
+  {
+   "origem": "gemini",
+   "critica": "Problema 0 s (legenda): A legenda 'TORRE DO TOP DERRUBADA' no 0:02 é imprecisa, pois a narração de jogo no vídeo indica a destruição de uma torre, mas visualmente é difícil confirmar se é a do top.",
+   "decisao": "rejeitado",
+   "motivo": "A timeline oficial da Riot (match-v5) registra TOP_LANE OUTER_TURRET aos 904,0 s = 960,9 s na tela: a legenda 'TORRE DO TOP DERRUBADA' está correta."
+  },
+  {
+   "origem": "gemini",
+   "critica": "Problema 4 s (legenda): A legenda 'ASSISTÊNCIA - DR. MUNDO NO NASUS' é desnecessária e distrai da ação da luta.",
+   "decisao": "rejeitado",
+   "motivo": "Bruno decidiu 'Manter' (30/11, decisão 2): chip da assistência fica."
+  },
+  {
+   "origem": "gemini",
+   "critica": "Tempo morto 0–4 s: O vídeo começa com uma luta em andamento, mas o início é um pouco estático antes do clímax.",
+   "decisao": "rejeitado",
+   "motivo": "0–4 s não é estático: luta com a torre do top caindo aos 1,9 s (quadros conferidos)."
+  },
+  {
+   "origem": "codex",
+   "critica": "**0:00 e 0:13** — Abra com um trecho da sequência destacada em **0:13** para cumprir o cold open do guia. Deixe a rendição para o fechamento em **0:43**.",
+   "decisao": "rejeitado",
+   "motivo": "Bruno decidiu 'Manter' (30/11, decisão 2): a rendição é a promessa do título do Short; reordenar quebraria a cronologia e o fim no banner VITÓRIA."
+  },
+  {
+   "origem": "codex",
+   "critica": "**0:02 e 0:04** — Tire as legendas de torre e assistência. A primeira desvia o foco da luta e a segunda faz o público dividir a atenção no meio da ação. Preserve o HUD e a webcam.",
+   "decisao": "rejeitado",
+   "motivo": "Bruno decidiu 'Manter' (30/11, decisão 2): chips de torre e assistência ficam."
+  }
+ ]
+}

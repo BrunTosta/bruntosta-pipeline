@@ -1,0 +1,35 @@
+{
+ "gancho": "O texto na tela 'ELES SE RENDERAM AOS 15 MINUTOS' no 0:00 prende a atenção por revelar o desfecho da partida logo no início.",
+ "tempo_morto": [
+  {
+   "de": 0,
+   "ate": 4,
+   "motivo": "O vídeo começa com uma luta em andamento, mas o início é um pouco estático antes do clímax."
+  }
+ ],
+ "problemas": [
+  {
+   "segundo": 0,
+   "tipo": "legenda",
+   "descricao": "A legenda 'TORRE DO TOP DERRUBADA' no 0:02 é imprecisa, pois a narração de jogo no vídeo indica a destruição de uma torre, mas visualmente é difícil confirmar se é a do top."
+  },
+  {
+   "segundo": 4,
+   "tipo": "legenda",
+   "descricao": "A legenda 'ASSISTÊNCIA - DR. MUNDO NO NASUS' é desnecessária e distrai da ação da luta."
+  }
+ ],
+ "momentos_fortes": [
+  {
+   "segundo": 13,
+   "o_que": "A sequência de kills e a execução precisa das habilidades do Veigar."
+  },
+  {
+   "segundo": 43,
+   "o_que": "O momento da vitória com a animação da rendição inimiga."
+  }
+ ],
+ "nota": 7,
+ "mudanca_principal": "Remover as legendas explicativas que descrevem ações óbvias e manter apenas as informações de impacto, permitindo que a edição foque nas jogadas de skill.",
+ "fidelidade": "Não há contradições graves. O vídeo respeita os fatos fornecidos e reflete a partida mencionada."
+}

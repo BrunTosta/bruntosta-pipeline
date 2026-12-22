@@ -1,0 +1,62 @@
+{
+ "quando": "2026-11-30T14:01:38",
+ "feito_por": "checagem técnica local (ffmpeg/ffprobe), não IA",
+ "master": {
+  "caminho": "saida/producao_2026-11-30/longo_veigar_mid_double_dragao.mp4",
+  "classe": "MASTER",
+  "bytes": 776020181,
+  "modificado": "2026-11-30T14:01:09",
+  "largura": 1920,
+  "altura": 1080,
+  "fps": 60.0,
+  "codec": "h264 High",
+  "bitrate_video_kbps": 19267,
+  "duracao_s": 316.917,
+  "sha256": "c438db21d9791bf7b169acce07c9a0fda1a68410d49c9dd1c723b2cba148cada"
+ },
+ "medidas": {
+  "lufs_integrado": -14.4,
+  "true_peak_dbtp": -1.4,
+  "inicio_av_s": 0.0,
+  "dif_duracao_av_s": 0.0003,
+  "telas_pretas": [],
+  "imagem_congelada_2s": [
+   [
+    312.166667,
+    316.166667
+   ]
+  ]
+ },
+ "criterios": {
+  "classe final (MASTER/VERTICAL)": true,
+  "resolução >= 1920x1080 / 1080x1920": true,
+  "fps >= 59": true,
+  "bitrate de vídeo >= 8 Mbps": true,
+  "loudness -14 ± 1 LUFS": true,
+  "true peak <= -1 dBTP": true,
+  "início áudio/vídeo alinhado (< 50 ms)": true,
+  "duração áudio x vídeo (< 100 ms)": true,
+  "sem tela preta no meio (> 0,5 s)": true
+ },
+ "automatico_ok": true,
+ "quadros_resolucao_original": [
+  "trabalho/estudio/longo_veigar_mid_double_dragao/quadros_master/q_0001.00.png",
+  "trabalho/estudio/longo_veigar_mid_double_dragao/quadros_master/q_0040.00.png",
+  "trabalho/estudio/longo_veigar_mid_double_dragao/quadros_master/q_0060.00.png",
+  "trabalho/estudio/longo_veigar_mid_double_dragao/quadros_master/q_0061.00.png",
+  "trabalho/estudio/longo_veigar_mid_double_dragao/quadros_master/q_0121.00.png",
+  "trabalho/estudio/longo_veigar_mid_double_dragao/quadros_master/q_0180.00.png",
+  "trabalho/estudio/longo_veigar_mid_double_dragao/quadros_master/q_0181.00.png",
+  "trabalho/estudio/longo_veigar_mid_double_dragao/quadros_master/q_0230.00.png",
+  "trabalho/estudio/longo_veigar_mid_double_dragao/quadros_master/q_0241.00.png",
+  "trabalho/estudio/longo_veigar_mid_double_dragao/quadros_master/q_0301.00.png"
+ ],
+ "inspecao_visual": {
+  "quando": "2026-11-30T14:01:58",
+  "ok": true,
+  "nota": "v3 316,9 s: vídeo igual à v2; música da Biblioteca de Áudio só nos 6 time-lapses (Like That, Getaway Powder, Drop) com fade; lapso -12,5 LUFS x trecho 100% -12,1 LUFS; fala e lutas sem música",
+  "feito_por": "Claude (coordenador), quadros PNG em resolução original"
+ },
+ "aprovado_tecnico": true,
+ "limites": "Sincronia labial não é medida automaticamente; congelamento pode ser legítimo (tela de loading/morte)."
+}

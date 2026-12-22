@@ -1,0 +1,13 @@
+{
+ "_info": "Motor editorial (F5, 14/11/2026). MODO ANÁLISE E RECOMENDAÇÃO: não corta, não renderiza, não publica, não altera o pipeline. DESATIVADO por padrão (ligado=false); a CLI só roda com --teste. Pesos e limiares são HIPÓTESES iniciais, a calibrar com a marcação do Bruno (entra / sai / talvez).",
+ "ligado": false,
+ "pesos": {"envolvimento": 18, "stakes": 20, "tensao": 10, "swing": 12, "reacao": 14, "humor": 6, "novidade": 8, "narrativa": 12},
+ "penalidades_max": {"placar_aberto": 20, "tela_preta": 40, "monotonia": 25},
+ "relevancia": {"alta_min": 45, "media_min": 30},
+ "cluster_lacuna_s": 20,
+ "margem_antes_s": 6,
+ "margem_depois_s": 6,
+ "peso_estrutura": {"NEXUS_BUILDING": 1.0, "INHIBITOR_BUILDING": 0.85, "TOWER_BUILDING": 0.45},
+ "peso_monstro": {"BARON_NASHOR": 0.9, "ELDER_DRAGON": 0.9, "RIFTHERALD": 0.45, "HORDE": 0.3, "FIRE_DRAGON": 0.55, "WATER_DRAGON": 0.55, "AIR_DRAGON": 0.55,
+                  "EARTH_DRAGON": 0.55, "HEXTECH_DRAGON": 0.55, "CHEMTECH_DRAGON": 0.55, "outro": 0.5}
+}

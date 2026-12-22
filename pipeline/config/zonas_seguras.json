@@ -1,0 +1,26 @@
+{
+ "_info": "Zonas onde os overlays novos (cards/gráficos F4, 14/11) NÃO podem tocar, em pixels [x0, y0, x1, y1] no canvas do formato. Medidas na gravação de 10/11 (1920x1080, OBS horizontal com webcam no canto) e no layout 62/38 dos Shorts (jogo 1080x1190 em cima, webcam 1080x730 embaixo). Conservador: a loja conta como proibida mesmo fechada, porque a compra acontece com ela aberta. 'livre' é a faixa onde os overlays vivem.",
+ "16x9": {
+  "canvas": [1920, 1080],
+  "proibidas": {
+   "loja_e_tooltips": [470, 30, 1600, 790],
+   "chat": [55, 610, 385, 750],
+   "webcam": [1250, 860, 1650, 1080],
+   "minimapa": [1705, 865, 1920, 1080],
+   "hud_inferior": [550, 900, 1215, 1080],
+   "placar_topo": [1500, 0, 1920, 40],
+   "blitz_overlay": [1780, 100, 1920, 200],
+   "retratos_aliados": [1720, 760, 1920, 870]
+  },
+  "livre": [20, 70, 455, 600]
+ },
+ "9x16": {
+  "canvas": [1080, 1920],
+  "proibidas": {
+   "topo_da_plataforma": [0, 0, 1080, 110],
+   "webcam_e_ui_inferior": [0, 1190, 1080, 1920],
+   "botoes_laterais": [975, 0, 1080, 1190]
+  },
+  "livre": [40, 120, 975, 1180]
+ }
+}
