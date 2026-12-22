@@ -21,10 +21,16 @@ import time
 import unicodedata
 
 MAX_TENTATIVAS = 1          # 22/12 (Bruno: "entra num loop perguntando sem parar"): fala cortada não volta; o momento passou
+MAX_PRESENTE = 3            # 22/12 (Bruno: "agradecer é o principal objetivo dela"): presente cortado volta até ser dito
 ESPERA_NOVA = 3.0           # segundos depois do corte antes de poder tentar de novo (o coach ainda exige silêncio)
 RAJADA_S = 25               # mensagens seguidas do mesmo autor dentro disto viram uma só
 EM_CURSO_MAX = 45           # resposta que não voltou em 45 s = falhou ("pedido velho" no Gomes, turno perdido)
 LIDA_JANELA = 30            # o Bruno leu a mensagem em voz alta: a resposta da Rita até 30 s depois vale
+
+
+def eh_presente(m):
+    """Presente do TikTok ou super chat: alguém gastou dinheiro com o canal. Nunca se perde nem vira comentário comum."""
+    return bool(m.get("super") or m.get("tipo") == "presente")
 
 
 def _norm(t):
@@ -66,7 +72,7 @@ class DiretorChat:
                 saida.append(m)
                 continue
             alvo = next((x for x in reversed(saida) if not x.get("retry") and not x["texto"].startswith("!")
-                         and x["autor"] == m["autor"] and abs(m["t"] - x.get("t_ultimo", x["t"])) <= RAJADA_S), None)
+                         and x["autor"] == m["autor"] and eh_presente(x) == eh_presente(m) and abs(m["t"] - x.get("t_ultimo", x["t"])) <= RAJADA_S), None)
             if alvo:
                 if _norm(m["texto"]) and set(_norm(m["texto"])) <= set(_norm(alvo["texto"])):
                     pass                                   # repetição/pedaço do que já veio: só absorve
@@ -129,14 +135,14 @@ class DiretorChat:
             self.metricas["espera_total_s"] += max(0.0, agora - m["t"])
             for i in self._ids(m):
                 self.marcar(i)
-            self.evento("chat_respondido", id=m.get("id"), por=quem, autor=m.get("autor"),
+            self.evento("chat_respondido", id=m.get("id"), ids=self._ids(m), por=quem, autor=m.get("autor"),
                         pergunta=m.get("texto", "")[:200], resposta=(texto or "")[:300],
                         espera_s=round(agora - m["t"], 1), tentativa=m.get("retry", 0) + 1)
             return None
         n = m.get("retry", 0) + 1
-        if n >= MAX_TENTATIVAS:
+        if n >= (MAX_PRESENTE if eh_presente(m) else MAX_TENTATIVAS):
             self.metricas["perdidas"] += 1
-            self.evento("chat_perdido", id=m.get("id"), autor=m.get("autor"), texto=m.get("texto", "")[:200],
+            self.evento("chat_perdido", id=m.get("id"), ids=self._ids(m), autor=m.get("autor"), texto=m.get("texto", "")[:200],
                         motivo=motivo or "sem resposta", tentativas=n)
             return None
         self.metricas["novas_tentativas"] += 1
@@ -165,7 +171,7 @@ class DiretorChat:
         """O Bruno leu uma mensagem da fila em voz alta? Marca (a Rita vai responder a ele)."""
         achadas = []
         for m in fila:
-            if not m.get("lida_pelo_bruno") and not m["texto"].startswith("!") and parecido(fala_bruno, m["texto"]):
+            if not m.get("lida_pelo_bruno") and not eh_presente(m) and not m["texto"].startswith("!") and parecido(fala_bruno, m["texto"]):
                 m["lida_pelo_bruno"] = self.agora()
                 achadas.append(m)
                 self.metricas["lidas_pelo_bruno"] += 1

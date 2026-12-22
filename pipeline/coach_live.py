@@ -125,6 +125,17 @@ FOLGA_AUTO = 0.55          # fala automática só se o minuto estiver abaixo de 
 RECUPERA_CHAT_S = 60       # 22/12: era 180; reabriu e respondeu mensagem velha fora de hora
 CHAT_VALIDADE_S = 120      # 22/12 (Bruno: "respondendo o chat fora de time"): mensagem com mais de 2 min não vai mais pra Rita
 FOLGA_CHAT = 1.0          # 20/12: chat da comunidade tem a mesma prioridade de kill/morte (antes ficava preso na trava)
+FOLGA_PRESENTE = 1.5      # 22/12: rosa do Jamal esperou 45 s e o Heart Me do Sillas 31 s, presos na trava. Raro e o mais
+                          # importante da live; o minuto já passou de 100 mil nesta live sem a sessão cair
+PRESENTE_VALIDADE_S = 600
+PRESENTE_TXT = re.compile(r"^mandou \d+x .+ de presente$")
+
+
+def eh_presente(m):
+    """Presente do TikTok ou super chat (funciona também com o diretor do chat desligado)."""
+    return bool(m.get("super") or m.get("tipo") == "presente")
+
+
 LANCES_TELA = os.environ.get("COACH_LIVE_LANCES_TELA", "1") == "1"   # 18/12: visão de lances na tela ligada por padrão
 LANCE_CADA_S = 10          # 06/12: no máximo um lance visto a cada 10 s (kill/morte passam na frente)
 LANCE_ATRASO_MAX = 4.0     # se o lance já tem mais que isso quando dá para falar, descarta (comentário velho)
@@ -4389,12 +4400,14 @@ class Coach:
                     if tipo == "chat_recebido" and i:
                         chave_de[i] = ((e.get("autor") or "").lower(), (e.get("texto") or "").strip().lower())
                         t = datetime.fromisoformat(e["hora"]).timestamp()
-                        if t >= corte:
+                        pres = e.get("origem") == "tiktok" and bool(PRESENTE_TXT.match(e.get("texto") or ""))
+                        if t >= corte or (pres and t >= time.time() - PRESENTE_VALIDADE_S):
                             recebidas[i] = {"id": i, "autor": e.get("autor") or "?", "texto": e.get("texto") or "", "t": t,
-                                            "super": False, "tipo": "comentario", "membro_novo": False, "moderador": False,
+                                            "super": pres, "tipo": "presente" if pres else "comentario",
+                                            "membro_novo": False, "moderador": False,
                                             "origem": e.get("origem") or "youtube"}
                     elif tipo in ("chat_respondido", "chat_perdido", "chat_expirado") and i:
-                        fechadas.add(i)
+                        fechadas.update([i] + list(e.get("ids") or []))
                         if chave_de.get(i):
                             fechadas_k.add(chave_de[i])
                         if e.get("autor") and e.get("pergunta"):
@@ -4405,7 +4418,12 @@ class Coach:
             vistos_k, volta = set(), []
             for i, m in recebidas.items():
                 k = (m["autor"].lower(), m["texto"].strip().lower())
-                if i in fechadas or i in feitas or k in fechadas_k or k in vistos_k or "presente" in m["texto"]:
+                if i in fechadas or i in feitas:
+                    continue
+                if eh_presente(m):       # 22/12: presente sem agradecimento volta quando ela reabre (só o id conta: a
+                    volta.append(m)      # mesma pessoa pode mandar duas rosas)
+                    continue
+                if k in fechadas_k or k in vistos_k or "presente" in m["texto"]:
                     continue
                 vistos_k.add(k)
                 volta.append(m)
@@ -4533,6 +4551,8 @@ class Coach:
                     if YT_LIXO.search(m["texto"]):
                         evento("youtube_ignorado", autor=m["autor"], texto=m["texto"], motivo="link/emoji/kkk")
                 def _limite(m):   # 22/11: quem chamou a Rita/o Gomes pelo nome também espera como pergunta
+                    if eh_presente(m):
+                        return PRESENTE_VALIDADE_S
                     guardar = (YT_PERGUNTA.search(m["texto"]) or m["texto"].startswith("!")
                                or (self.diretor and quem_chamou(m["texto"])))
                     return YT_PERGUNTA_VELHA if guardar else YT_VELHA
@@ -4576,7 +4596,9 @@ class Coach:
             ocupado = (self.alto.falando or self.rito_gerando
                        or (self.narrador and (self.narrador.gerando or agora < self.narrador.falando_ate)))
             if presente_na_fila:
-                if ocupado or agora - self.ultima_voz_bruno < 1.5:
+                # ele fala sem parar: depois de 10 s de espera, um respiro de 0,6 s já serve para agradecer
+                espera = max((agora - (x.get("t") or agora) for x in fila if eh_presente(x)), default=0)
+                if ocupado or agora - self.ultima_voz_bruno < (0.6 if espera > 10 else 1.5):
                     continue
             elif agora < getattr(self, "lance_ate", 0.0):
                 continue                                  # 22/12: Flash, ult, kill ou morte agora: a reação vem antes do chat
@@ -4587,6 +4609,7 @@ class Coach:
             silencio = agora - self.ultima_voz_bruno > 8
             m = (next((x for x in fila if x["texto"].startswith("!")), None)
                  or (retry[0] if retry else None)
+                 or next((x for x in fila if eh_presente(x)), None)
                  or next((x for x in fila if urgente(x)), None) or next((x for x in fila if x.get("membro_novo")), None)
                  or next((x for x in reversed(fila) if quem_chamou(x["texto"])), None)
                  or (perguntas[0] if perguntas else None)
@@ -4621,6 +4644,8 @@ class Coach:
             tiktok = m.get("origem") == "tiktok"
             if tiktok and m.get("tipo") == "presente":
                 jeito = "Ele mandou um PRESENTE na live do TikTok: agradeça pelo nome, com festa, do seu jeito."
+            elif m.get("super"):
+                jeito = "Ele mandou DINHEIRO para o canal (super chat): agradeça pelo nome, com festa, e responda ao que ele escreveu."
             elif tiktok and m.get("tipo") == "seguiu":
                 jeito = "Ele acabou de SEGUIR o canal no TikTok: agradeça pelo nome, curto e animado."
             elif m.get("membro_novo"):
@@ -4679,7 +4704,7 @@ class Coach:
                 # 20/12: 44 de 67 mensagens nunca chegaram na Rita (trava de limite) e o diretor contava a fala
                 # seguinte dela PRO BRUNO como resposta ao espectador. Agora o chat tem a folga de kill/morte e só
                 # conta como despachado se saiu de verdade; se não saiu, volta pra fila e tenta de novo.
-                if await self.falar_rito(pedido, folga=1.0 if (m.get("super") or m.get("tipo") == "presente" or self.DESPEDIDA.search(m.get("texto") or "")) else FOLGA_CHAT):
+                if await self.falar_rito(pedido, folga=FOLGA_PRESENTE if eh_presente(m) else 1.0 if (self.DESPEDIDA.search(m.get("texto") or "")) else FOLGA_CHAT):
                     if self.diretor:
                         self.diretor.despachado(m, quem)
                     if self.narrador:

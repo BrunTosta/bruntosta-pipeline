@@ -1,5 +1,5 @@
 {
- "importado_em": "2026-12-22T18:29:37Z",
+ "importado_em": "2026-12-22T18:49:51Z",
  "origem": "projeto local bruntosta-pipeline (C:), restaurado em 29/11 e conferido com o HD antigo (D:) em 30/11",
  "arquivos": [
   {
@@ -101,8 +101,8 @@
   {
    "origem": "coach_live.py",
    "destino": "pipeline/coach_live.py",
-   "bytes": 374402,
-   "sha256": "a29e04146734ae91e2a450d9f1fe1d430712de9f14dadba00c2dbffbfc84d95b"
+   "bytes": 376019,
+   "sha256": "1830f96bfe87f8420d2df1962e808d974cd36c7487356dcb5ca30b36ad76557b"
   },
   {
    "origem": "coach_vigia.py",
@@ -125,8 +125,8 @@
   {
    "origem": "diretor_chat.py",
    "destino": "pipeline/diretor_chat.py",
-   "bytes": 10995,
-   "sha256": "3378e30e57fc9c3044cad70ac1ac6bbbd1756cd6ec037ce3ecef4849fab4d4ec"
+   "bytes": 11468,
+   "sha256": "dcf1c3c3756d6a56669cd3dc6d796828a1593e45eeaefcd8b8e287fe1ab70600"
   },
   {
    "origem": "DIRETRIZES.md",
@@ -1357,6 +1357,12 @@
    "destino": "pipeline/tests/test_partida_fatos.py",
    "bytes": 4256,
    "sha256": "ed57957f159e48d973b672ad32092b9701d69bb19c9cf0627b25572897db2695"
+  },
+  {
+   "origem": "tests/test_presentes_2026_12_22.py",
+   "destino": "pipeline/tests/test_presentes_2026_12_22.py",
+   "bytes": 5287,
+   "sha256": "15f0750a9886e52923cd029f3130b10aaa0bac5446b011ed37d5c95ac2dcf0a9"
   },
   {
    "origem": "tests/test_rita_barramento_2026_12_22.py",
