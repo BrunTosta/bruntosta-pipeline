@@ -1,5 +1,5 @@
 {
- "importado_em": "2026-12-22T18:00:00Z",
+ "importado_em": "2026-12-22T18:03:37Z",
  "origem": "projeto local bruntosta-pipeline (C:), restaurado em 29/11 e conferido com o HD antigo (D:) em 30/11",
  "arquivos": [
   {
@@ -1301,8 +1301,8 @@
   {
    "origem": "tests/test_diretor_chat.py",
    "destino": "pipeline/tests/test_diretor_chat.py",
-   "bytes": 7564,
-   "sha256": "2b47d083b4a9120d53ab654e85949f8c42cf90a815839ef6e48fa347baaaa7af"
+   "bytes": 8132,
+   "sha256": "929b9b5ca800135f363b81519211f5e23d666a312d35badcf0620067a497c52f"
   },
   {
    "origem": "tests/test_escuta_time.py",

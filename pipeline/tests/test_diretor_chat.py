@@ -36,7 +36,16 @@ def novo(rel, evs=None, marcadas=None):
                           marcar=lambda i: (marcadas if marcadas is not None else []).append(i), agora=rel)
 
 
-def test_corte_vira_nova_tentativa_pela_outra_ia_e_so_marca_quando_toca():
+def test_padrao_atual_fala_cortada_nao_volta():
+    """22/12: o Bruno pediu para não insistir ("entra num loop"); o padrão é 1 tentativa."""
+    rel = Relogio()
+    d = novo(rel)
+    d.despachado(msg(1, "Layssa", "oi", rel.t), "rito")
+    assert d.resultado("rito", False, "cortada", "Oi") is None
+
+
+def test_corte_vira_nova_tentativa_pela_outra_ia_e_so_marca_quando_toca(monkeypatch):
+    monkeypatch.setattr(dc, "MAX_TENTATIVAS", 3)
     rel, evs, marc = Relogio(), [], []
     d = novo(rel, evs, marc)
     m = msg(1, "Layssa", "Bruno então é ladrão de kill?", rel.t)
@@ -72,7 +81,8 @@ def test_depois_do_limite_vira_perdida_com_evento():
     assert any(t == "chat_perdido" for t, _ in evs)
 
 
-def test_pedido_que_nunca_voltou_vence_e_volta_para_fila():
+def test_pedido_que_nunca_voltou_vence_e_volta_para_fila(monkeypatch):
+    monkeypatch.setattr(dc, "MAX_TENTATIVAS", 3)
     rel = Relogio()
     d = novo(rel)
     d.despachado(msg(4, "Biri", "qual programa vc usa?", rel.t), "gomes")
@@ -163,6 +173,8 @@ def _coach_falso():
 
 
 def test_laco_real_resposta_cortada_da_rita_volta_pelo_gomes(monkeypatch):
+    monkeypatch.setenv("COACH_LIVE_BARRAMENTO", "0")   # nunca abrir os workers reais num teste
+    monkeypatch.setattr(dc, "MAX_TENTATIVAS", 3)
     c, co = _coach_falso()
     monkeypatch.setattr(c, "TRIO", True)   # outro teste pode ter importado o coach_live sem o modo trio
     import types as _t
