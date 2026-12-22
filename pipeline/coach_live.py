@@ -5629,3 +5629,8 @@ if __name__ == "__main__":
         asyncio.run(Coach().rodar())
     except KeyboardInterrupt:
         print("\n>>> Coach encerrado.")
+    except Exception:                 # 22/12: a janela agora fecha sozinha; o motivo da queda fica guardado aqui
+        import traceback
+        with open(FECHADO.with_name("rita_quedas.log"), "a", encoding="utf-8") as f:
+            f.write(f"\n{datetime.now().isoformat(timespec='seconds')}\n{traceback.format_exc()}")
+        raise

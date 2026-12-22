@@ -1,5 +1,7 @@
 # BrunTosta
 
+**Chegou agora? Comece pelo [estado do pipeline](docs/ESTADO_DO_PIPELINE.md):** o que existe, como as peças se ligam, o que está quebrado e como participar.
+
 Abra o [guia de restauração](docs/restauracao.md) para reinstalar o pipeline. Abra o [índice de produções](producoes/README.md) para localizar mídias, textos e aprovações.
 
 | Pasta | Conteúdo |

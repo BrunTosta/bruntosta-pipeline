@@ -1,5 +1,5 @@
 {
- "importado_em": "2026-12-22T18:03:37Z",
+ "importado_em": "2026-12-22T18:29:37Z",
  "origem": "projeto local bruntosta-pipeline (C:), restaurado em 29/11 e conferido com o HD antigo (D:) em 30/11",
  "arquivos": [
   {
@@ -101,8 +101,8 @@
   {
    "origem": "coach_live.py",
    "destino": "pipeline/coach_live.py",
-   "bytes": 374060,
-   "sha256": "bbeeebdfddc01231b4cfd3521f6159184fa9a082d0766f2978c1a8cbf06aec97"
+   "bytes": 374402,
+   "sha256": "a29e04146734ae91e2a450d9f1fe1d430712de9f14dadba00c2dbffbfc84d95b"
   },
   {
    "origem": "coach_vigia.py",
@@ -185,8 +185,8 @@
   {
    "origem": "Iniciar Rita sozinha.bat",
    "destino": "pipeline/Iniciar Rita sozinha.bat",
-   "bytes": 954,
-   "sha256": "d549496ca887005a04eac4271373159481576a6b4d9df8e09bd805e98bfdb61e"
+   "bytes": 1159,
+   "sha256": "0c8ad86e0314cb0e53192ba00bc9f665cf0123c865b2a50293fd17be7f28557a"
   },
   {
    "origem": "Iniciar Rito intérprete (simulação).bat",
@@ -275,14 +275,14 @@
   {
    "origem": "Painel da live.bat",
    "destino": "pipeline/Painel da live.bat",
-   "bytes": 96,
-   "sha256": "57a04edc82f4556e3ffc725b20499685022b35e832d29aa8c12612e83797ee79"
+   "bytes": 95,
+   "sha256": "d7787b764188002ac4341e2aa54ce3b22292eccf830105c01fee15a97ce85352"
   },
   {
    "origem": "painel_live.py",
    "destino": "pipeline/painel_live.py",
-   "bytes": 22551,
-   "sha256": "3b88acb789bcc3a4b0d4fe2f765865785091f9d21bd8226ec49a8af9f2321654"
+   "bytes": 25381,
+   "sha256": "3fe8b4bd6bf54521a38bb6dee90b20a0de3dd844f7f7bb25afc1580dc380d571"
   },
   {
    "origem": "partida.py",
@@ -1339,6 +1339,12 @@
    "destino": "pipeline/tests/test_loja.py",
    "bytes": 1115,
    "sha256": "52541fd5d23e68626f500bade5f63d41cefd9faa6cffbfeafb4f35c18106ed27"
+  },
+  {
+   "origem": "tests/test_painel_um_so_2026_12_22.py",
+   "destino": "pipeline/tests/test_painel_um_so_2026_12_22.py",
+   "bytes": 2115,
+   "sha256": "408078c7a31181bedea2c6e04a21d7b85950cdb5ec1dbb6f44aa9bc7c3f400d9"
   },
   {
    "origem": "tests/test_partida_cs.py",

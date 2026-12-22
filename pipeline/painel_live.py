@@ -9,7 +9,7 @@ Servidor local em http://localhost:8790 — roda separado da Rita (não mexe nel
 Chat: lê o arquivo de eventos que a Rita grava (só aparece com a Rita aberta).
 Espectadores: YouTube (API), Kick e Twitch (públicos), TikTok (TikTokLive), a cada 30 s.
 Uso: "Painel da live.bat" (o "▶ Iniciar LIVE.bat" já abre junto com a Rita)."""
-import glob, json, os, sys, threading, time, webbrowser
+import glob, json, os, socket, sys, threading, time, webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse, parse_qs
@@ -193,7 +193,7 @@ def _rita_viva():
 def estado():
     nums = [v for v in VIEW.values() if isinstance(v, int)]
     return {"elo": ELO, "views": VIEW, "total": sum(nums), "chat": _chat(), "redes": REDES, "agora": time.time(),
-            "rita_viva": _rita_viva()}
+            "rita_viva": _rita_viva() or _workers() is not None, "versao": VERSAO}
 
 
 BASE_CSS = """
@@ -207,7 +207,8 @@ JS_ESTADO = """
 const COR={youtube:'youtube',tiktok:'tiktok',kick:'kick',twitch:'twitch',instagram:'instagram'};
 const NOME={youtube:'YOUTUBE',tiktok:'TIKTOK',kick:'KICK',twitch:'TWITCH',instagram:'INSTAGRAM'};
 function esc(s){return (s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
-async function pega(){try{return await (await fetch('/api/estado',{cache:'no-store'})).json()}catch(e){return null}}
+let VER=null;async function pega(){try{const e=await (await fetch('/api/estado'+(window.PAINEL?'?p=1':''),{cache:'no-store'})).json();
+if(VER===null)VER=e.versao;else if(e.versao!==VER)location.reload();return e}catch(e){return null}}
 """
 
 OVERLAY_VIEWS = """<!doctype html><meta charset=utf-8><style>""" + BASE_CSS + """
@@ -286,8 +287,8 @@ body{background:#111;font-size:18px;overflow:auto;margin:0 12px 12px}.vs{display
 .v.on{border-color:#fff}.v span{display:block;font-size:30px;font-weight:800}.m{padding:6px 4px;border-bottom:1px solid #2a2a2a}
 .m i{color:#777;font-style:normal;margin-right:8px}.m b{margin-right:4px}.p{background:#3a2f00}
 .dica{color:#888;font-size:14px;margin-bottom:8px}</style>
-<div class=vs id=vs></div><div id=aviso style="display:none;background:#7a1010;color:#fff;padding:8px 12px;border-radius:8px;margin-bottom:8px;font-weight:700">⚠️ A Rita está fechada: o chat aqui está PARADO. Abra "Rita - iniciar" para o chat voltar.</div><div class=dica>Clique numa rede para ver só o chat dela (clique de novo para ver todas). Mais nova embaixo.</div><div id=c></div>
-<script>""" + JS_ESTADO + """
+<div class=vs id=vs></div><div id=aviso style="display:none;background:#7a1010;color:#fff;padding:8px 12px;border-radius:8px;margin-bottom:8px;font-weight:700">⚠️ O chat aqui está PARADO: nem a Rita nem os leitores de chat estão ligados. Feche e abra o "Painel da live".</div><div class=dica>Clique numa rede para ver só o chat dela (clique de novo para ver todas). Mais nova embaixo.</div><div id=c></div>
+<script>window.PAINEL=1;""" + JS_ESTADO + """
 let filtro=null;function f(k){filtro=(filtro===k)?null:k;t()}
 async function t(){const e=await pega();if(!e)return;
 let h='';for(const k of ['youtube','tiktok','twitch','kick']){const v=e.views[k];
@@ -296,7 +297,7 @@ h+=`<div class=v onclick="f(null)"><b>TOTAL</b><span>${e.total}</span></div>`;do
 document.getElementById('aviso').style.display=e.rita_viva===false?'block':'none';
 // 22/12 (Bruno): mais antiga em cima, mais nova embaixo; desce sozinho se você já estava no fim
 const ms=e.chat.filter(m=>!filtro||m.rede===filtro);const fim=(innerHeight+scrollY)>=document.body.scrollHeight-60;
-document.getElementById('c').innerHTML=ms.length?ms.map(m=>`<div class="m${m.presente?' p':''}"><i>${m.hora.slice(11,16)}</i><span class="tag ${COR[m.rede]||'youtube'}">${NOME[m.rede]||m.rede}</span><b>${esc(m.autor)}</b>${esc(m.texto)}</div>`).join(''):'<div class=m>Nenhuma mensagem ainda (a Rita precisa estar aberta para o chat aparecer aqui).</div>';if(fim)scrollTo(0,document.body.scrollHeight)}
+document.getElementById('c').innerHTML=ms.length?ms.map(m=>`<div class="m${m.presente?' p':''}"><i>${m.hora.slice(11,16)}</i><span class="tag ${COR[m.rede]||'youtube'}">${NOME[m.rede]||m.rede}</span><b>${esc(m.autor)}</b>${esc(m.texto)}</div>`).join(''):'<div class=m>Nenhuma mensagem ainda.</div>';if(fim)scrollTo(0,document.body.scrollHeight)}
 t();setInterval(t,2000)</script>"""
 
 
@@ -308,7 +309,66 @@ img{width:100%;opacity:0;transition:opacity 1.2s}img.on{opacity:1}</style><img i
 setTimeout(()=>q.classList.remove('on'),SHOW)}setTimeout(v,8000);setInterval(v,CICLO)</script>"""
 
 
+# 22/12 (Bruno: "abria outro painel e bugava tudo"): no Windows dois servidores conseguiam ficar na MESMA porta e a
+# página lia ora um, ora outro. Agora a porta é exclusiva, e abrir de novo troca o painel velho pelo novo.
+PORTA = int(os.environ.get("PAINEL_PORTA", "8790"))
+VERSAO = str(int(os.path.getmtime(__file__)))
+PAGINA = {"t": 0.0}      # última vez que a página do painel (não os overlays do OBS) pediu dados
+
+
+class Servidor(ThreadingHTTPServer):
+    allow_reuse_address = False
+    daemon_threads = True
+
+    def server_bind(self):
+        if hasattr(socket, "SO_EXCLUSIVEADDRUSE"):
+            self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+        super().server_bind()
+
+
+def abrir_servidor():
+    """O servidor pronto, ou None se já existe um painel igual aberto (ou um que não dá para trocar)."""
+    base = f"http://127.0.0.1:{PORTA}"
+    try:
+        try:
+            v = requests.get(base + "/api/versao", timeout=3).json().get("versao")
+        except ValueError:
+            print("Tem um painel ANTIGO aberto. Feche a janela dele e abra este de novo.", flush=True)
+            return None
+        if v == VERSAO:
+            print("O painel já está aberto. Não abri outro.", flush=True)
+            return None
+        requests.post(base + "/api/sair", headers={"X-Painel": "1"}, timeout=3)
+        print("Painel antigo fechado; este assume no lugar.", flush=True)
+    except requests.RequestException:
+        pass                                   # ninguém na porta: é o primeiro
+    for _ in range(20):
+        try:
+            return Servidor(("127.0.0.1", PORTA), H)
+        except OSError:
+            time.sleep(0.5)
+    print("A porta do painel está ocupada. Feche a outra janela do painel.", flush=True)
+    return None
+
+
+def _abrir_pagina():
+    """Só abre aba nova se nenhuma página do painel estiver aberta (a que já existe se atualiza sozinha)."""
+    ini = time.time()
+    while time.time() - ini < 6:
+        if PAGINA["t"] > ini:
+            return
+        time.sleep(0.3)
+    webbrowser.open(f"http://localhost:{PORTA}")
+
+
 class H(BaseHTTPRequestHandler):
+    def do_POST(self):
+        # só outro painel deste PC manda este cabeçalho; site nenhum consegue (o navegador bloqueia)
+        if self.path == "/api/sair" and self.headers.get("X-Painel") == "1":
+            self._manda("ok"); threading.Timer(0.3, lambda: os._exit(0)).start()
+        else:
+            self.send_error(404)
+
     def _manda(self, corpo, tipo="text/html; charset=utf-8"):
         b = corpo.encode("utf-8")
         self.send_response(200); self.send_header("Content-Type", tipo); self.send_header("Cache-Control", "no-store")
@@ -316,7 +376,11 @@ class H(BaseHTTPRequestHandler):
 
     def do_GET(self):
         u = urlparse(self.path); q = parse_qs(u.query)
+        if u.path == "/api/versao":
+            return self._manda(json.dumps({"versao": VERSAO}), "application/json; charset=utf-8")
         if u.path == "/api/estado":
+            if q.get("p"):
+                PAGINA["t"] = time.time()
             return self._manda(json.dumps(estado(), ensure_ascii=False), "application/json; charset=utf-8")
         if u.path == "/overlay/views":
             return self._manda(OVERLAY_VIEWS)
@@ -343,6 +407,9 @@ class H(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
+    servidor = abrir_servidor()
+    if servidor is None:
+        time.sleep(4); sys.exit(0)
     try:   # 22/12: abre os workers do chat antes, para o painel não ligar um 2.º leitor
         from barramento_chat import garantir_workers
         garantir_workers()
@@ -351,10 +418,7 @@ if __name__ == "__main__":
     threading.Thread(target=_espectadores, daemon=True).start()
     threading.Thread(target=_tiktok_thread, daemon=True).start()
     threading.Thread(target=_elo_thread, daemon=True).start()
-    print("Painel da live em http://localhost:8790 (feche esta janela para desligar)", flush=True)
+    print(f"Painel da live em http://localhost:{PORTA} (feche esta janela para desligar)", flush=True)
     if "--sem-navegador" not in sys.argv:
-        webbrowser.open("http://localhost:8790")
-    try:
-        ThreadingHTTPServer(("127.0.0.1", 8790), H).serve_forever()
-    except OSError:
-        print("O painel já está aberto em outra janela.", flush=True)
+        threading.Thread(target=_abrir_pagina, daemon=True).start()
+    servidor.serve_forever()

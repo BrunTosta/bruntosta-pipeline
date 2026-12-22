@@ -23,4 +23,8 @@ set COACH_LIVE_AUTO_MAX=1
 set COACH_LIVE_AUTO_GAP=90
 set COACH_LIVE_YOUTUBE_INTERVALO=20
 .venv\Scripts\python.exe coach_live.py
-pause
+REM 22/12: sem "pause", para nao deixar um terminal aberto a cada reinicio. Quedas: trabalho\coach_lol\rita_quedas.log
+echo.
+echo A Rita fechou. Esta janela fecha sozinha em 15 segundos.
+timeout /t 15 >nul
+exit
