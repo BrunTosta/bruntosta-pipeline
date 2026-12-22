@@ -141,3 +141,14 @@ Na publicação, `processar.py --publicar` e `publicar_youtube.py`:
 Lotes com data anterior a 22/11 (ex.: MF 27/11) não são tocados.
 
 Prévia de boa qualidade: `scripts/previa_lan.py saida/<pasta>`. É um servidor só de leitura, só na rede local, com endereço de código aleatório, que serve os MASTER/VERTICAL originais e desliga sozinho em 3 h.
+
+## Chat da live: workers + barramento local (22/12)
+| Peça | O que faz |
+|---|---|
+| `workers_chat.py` | um processo por rede (YouTube, Twitch, Kick, TikTok); reabre o que cair; a Rita e o painel abrem sozinhos |
+| `barramento_chat.py` | SQLite em `trabalho/barramento/chat.db`; sem porta de chat aberta; guarda 48 h; cada leitor continua de onde parou |
+| `chat_youtube_web.py` | chat do YouTube pela página pública: sem API, sem login, sem cota |
+| `chat_youtube.py` | usa a página; se falhar, a API oficial cobre 10 min (30 se bloquear), com teto de cota |
+
+- Ver o estado: `.venv\Scripts\python.exe workers_chat.py --estado`. Registro: `trabalho/barramento/workers.log`.
+- `COACH_LIVE_BARRAMENTO=0` volta a Rita ao jeito antigo · `COACH_YT_RESERVA=0` nunca usa a API · `COACH_YT_VIDEO=id` força uma live não listada · `COACH_COTA_CHAT=6500` teto da reserva.

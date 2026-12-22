@@ -20,7 +20,7 @@ import re
 import time
 import unicodedata
 
-MAX_TENTATIVAS = 3          # 1ª + 2 novas tentativas
+MAX_TENTATIVAS = 1          # 22/12 (Bruno: "entra num loop perguntando sem parar"): fala cortada não volta; o momento passou
 ESPERA_NOVA = 3.0           # segundos depois do corte antes de poder tentar de novo (o coach ainda exige silêncio)
 RAJADA_S = 25               # mensagens seguidas do mesmo autor dentro disto viram uma só
 EM_CURSO_MAX = 45           # resposta que não voltou em 45 s = falhou ("pedido velho" no Gomes, turno perdido)

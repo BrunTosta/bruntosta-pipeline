@@ -251,7 +251,7 @@ Os arquivos ficam em `trabalho/producao_2026-12-06/` e em `saida/producao_2026-1
 | Enquadramento por alvos nos Shorts (`scripts/enquadramento.py`, liga com `setx SHORTS_CAMERA alvos`): Bruno + inimigo que leva dano/perto/na kill, câmera que antecipa 1 s, sem tranco | medido 21/11 em 10 trechos dos Shorts de 19/11: alvos visíveis 96,9% → 98,8%, Bruno fora do quadro 20 → 6 amostras, menos zoom-out à toa em 8 de 10; comparação em `saida/enquadramento_2026-11-21/`. Limite: só vê quem tem barra de vida (não vê alvo invisível, minion/torre/monstro, aliados) | OK do Bruno no vídeo de comparação → usar nos Shorts da próxima produção |
 | Abertura narrativa de 10–20 s (Rita/Gomes) sobre algo que aconteceu na partida | planejada (etapa 3) | depende de: fatos da partida (Riot + falas) → roteiro curto → voz. Voz em pós-produção ainda não existe no pipeline (a Rita e o Gomes falam ao vivo no coach); testar primeiro com fala real deles já gravada |
 | Conteúdo no respawn: curiosidade verificada, motivo da morte, "hora do inglês" ocasional | planejada (etapa 4). Já acontece solto ao vivo (19/11: "Sara Fortune", "Choque e Pavor", saudação em inglês) | lista curta de curiosidades conferidas por campeão + gatilho de morte no `coach_live.py`; no máximo 1 por morte, nunca em luta |
-| Ligação Shorts → longo e recomendações (tela final, cards, vídeo relacionado do Short) | planejada (etapa 5). Limite: a API do YouTube não define tela final, cards nem "vídeo relacionado" → é no YouTube Studio (à mão ou pelo Chrome com "aprovado") | reservar os últimos 20 s do longo sem gráfico por cima; medir visualizações vindas dos Shorts (hoje: 2) |
+| Ligação Shorts → longo e recomendações (tela final, cards, vídeo relacionado do Short) | planejada (etapa 5). Limite: a API do YouTube não define tela final, cards nem "vídeo relacionado" → é no YouTube Studio (à mão ou pelo Chrome com "aprovado") | reservar os últimos 10 s do longo (Bruno 17/12; antes 20) sem caixa nem círculo desenhados; medir visualizações vindas dos Shorts (hoje: 2) |
 | Horários de teste (ancorados em Brasília, `textos.py` `HORARIOS_TESTE`): longo dia útil 22:00, fim de semana 16:00, Short 23:30 (Lisboa, inverno; no verão europeu +1 h sozinho) | ligado 21/11 só para lotes NOVOS (o longo da MF de 27/11 20:00 ficou como estava) | 4–6 publicações → comparar visualizações nas 24 h com as de 20:00/21:00 |
 
 **Sinais positivos (elogio do Bruno = direção certa, não regra):** time lapse nos silêncios, música de fundo na abertura
@@ -337,9 +337,10 @@ complementando o vídeo, evolução geral da edição (21/11). Mantém enquanto 
 - 13/12 (Bruno, 14/12: "aplica"): entra B10 (CTR dos longos, auditoria 13/12); substitui a regra "Rita/IA não vão no título"
   da skill canal-crescimento; experimentos de CTR em C e registro em `config/experimentos_ctr.md`.
 - 14/12: B10b (estilo do canal do Muse: Rita x Bruno, kaizen, edição do longo, Rita personagem, Shorts); conflitos D6–D8.
+- 14/12: "Conferência antes de pedir o aprovado" (Kaizen do lote 15/12): 8 checagens nascidas dos erros da rodada; AGENTS regra 12.
 
 <!-- PARA_AGENTES: resumo que o estudio.py manda ao Gemini e ao Codex em toda revisão/embalagem (manter curto) -->
-REGRAS DO CANAL BRUNTOSTA (League of Legends, o Bruno joga ADC; comentaristas de IA Rita e Gomes; webcam com reação real):
+REGRAS DO CANAL BRUNTOSTA (League of Legends, o Bruno joga ADC; a RITA é a única IA do canal desde 16/12, o Gomes saiu; webcam com reação real):
 - Português do Brasil, gíria real de LoL: kill, double/triple/quadra/penta kill, first blood, outplay, farm. NUNCA "abate",
   "eliminação", "abatido"; nunca KDA entre parênteses.
 - Só fatos reais: nada de kill, multikill, first blood, dano, item, resultado ou fala que não esteja nos FATOS/dados da Riot
@@ -349,8 +350,12 @@ REGRAS DO CANAL BRUNTOSTA (League of Legends, o Bruno joga ADC; comentaristas de
   resultado puro (dano, promoção, virada, "perdi") sem personagem nem tensão, e capa genérica ("DANO ABSURDO", "CARREGANDO").
   Conflito central: Rita (a IA de coach) x Bruno. Diga "minha IA"/"IA de coach" (estranho não conhece "Rita" sozinha). Shorts no YouTube terminam com #Shorts. Convidar,
   nunca implorar: no máximo uma pergunta natural para a comunidade ("rapaziada", "galera", "chat").
+- B10 BLINDADO (18/12): capa com o ROSTO REAL do Bruno, SEM óculos escuros (nunca só Veigar ilustrado/robô); zero spoiler
+  de vitória/derrota no título ("terminaram em vitória", "fui promovido"); zero placar entre parênteses ("(17 kills, 11
+  mortes)"); pergunta de sim ou não nas 2 primeiras linhas da descrição; nada de "ativa o sininho". Longo abre com 0 s de
+  seleção de campeão antes de 0:30 (D6). Trava: scripts/textos.py validar_embalagem_b10().
 - Edição leve: nada que esconda a jogada, o HUD ou a webcam. A webcam gravada no jogo fica como está (não pedir para borrar
-  o fundo). As vozes da Rita e do Gomes são identidade do canal (não sugerir tirar).
+  o fundo). A voz da Rita é identidade do canal (não sugerir tirar).
 - Nunca mencionar a empresa onde o Bruno trabalha, a companheira dele nem dívidas.
 - Critique com segundos REAIS do vídeo; se não tiver certeza do tempo, não invente.
 <!-- FIM_PARA_AGENTES -->
@@ -370,9 +375,18 @@ Modelo: Thebausffs "THE PROBLEM WITH MY ILLAOI..." (youtube.com/shorts/dykiaeJWp
 - Legenda 2–3 palavras, Arial Black branca com contorno, no meio (y 1300); Rita com etiqueta "RITA" azul.
 - Silêncios saem com corte seco; 18–30 s.
 
+### Opção de estilo "placar que vira" (APROVADA pelo Bruno 16/12: "Aprova esse")
+Para Short com uma virada numérica de verdade (vida, kills), não para todos. O número aparece ANTES de mudar, cresce no centro na hora da virada e volta. Números lidos do HUD quadro a quadro. Câmera abre e fecha com a luta (nenhum enquadramento > 3,5 s).
+Modelo: `trabalho/placar_vira_2026-12-16/render.py`. Produção e trava: habilidade `short-lol`. Origem: Elekktro 0:52 e Nasus (issue #6).
+
 ## Longos: fim de partida dentro da moldura (Bruno 09/12, obrigatório)
 O trecho de fim de partida do longo usa a MOLDURA DE PÓS-JOGO (molduras_obs.py → pos(); estilo neutro/vidro, ref. trabalho/molduras_2026-12-09/moldura_pos_jogo_v2.jpg) com o vídeo (jogo/câmera) ENCAIXADO na janela da moldura e os números reais da Riot no painel ao lado. Não usar mais o cartão roxo de números solto (etapa6 de 09/12).
 - (09/12, Bruno) ZOOM QUE PEGA A CENA TODA: em todo corte vertical a "câmera do jogo" se redimensiona pela largura da luta (quem está na cena, 6–94% da energia de movimento/efeito). Cena pequena → 9:16 cheio com zoom; luta espalhada → abre até 16:9 inteiro na largura, com fundo desfocado da mesma cena em cima/embaixo. Abre rápido, fecha devagar. render_v4.py foco()/span.
+
+### Tela final (Bruno 17/12: "Sim, muda")
+- Final de **10 s** (antes 20), com o fundo inteiro: **sem caixa preta e sem círculo desenhados**. Ficam o texto à esquerda e "PRÓXIMO VÍDEO". Feito em `trabalho/lote_2026-12-15/motor.py` (`tela_final()`, `FINAL_D`); copiar dele, nunca do `montagem_2026-12-14/longo.py` nem do `etapa6.py` (versões antigas com a caixa).
+- **No mesmo dia do envio**, pôr no YouTube Studio o card do próximo vídeo e o botão de inscrição (a API não faz). "Importar do vídeo" copia tudo menos o tamanho do card. O botão fica embaixo do texto, à esquerda: ele tem tamanho fixo.
+- *Erro que originou:* 5 longos saíram com a caixa preta vazia por 20 s; corrigidos no Studio em 17/12.
 
 ## B10. CTR dos vídeos longos (auditoria 13/12/2026; Bruno 14/12: "aplica nos próximos longos")
 Dados (Studio, 15/11–12/12): canal 1,4% em 53.231 impressões; longos 1,5% em ~39,6 mil.
@@ -459,3 +473,27 @@ Regras para toda montagem:
   relação à gravação, não entrega.
 Correção na origem (precisa do OBS aberto e do OK do Bruno): uma só captura da Rita; gravar faixas separadas
 (1 = mistura da live, 2 = microfone, 3 = Rita/Gomes, 4 = jogo).
+
+## Conferência antes de pedir o "aprovado" (Kaizen do lote 15/12 — Bruno 14/12: "o que funciona a gente preserva; o que precisa melhorar a gente leva pra próxima edição sem repetir os mesmos erros")
+Cada linha nasceu de um erro real deste lote. Roda na ordem, ANTES da prévia; falhou = corrige ou avisa o Bruno, nunca pede aprovação por cima.
+1. **Técnica do MASTER** (`scripts/conferir_master.py <MASTER...>`): 1920x1080, **60 fps**, quadros repetidos < 20% (prova que é 60 real, não 30 duplicado), −14 ±1 LUFS, pico ≤ −1,0 dBTP.
+   *Erro:* longos saíram em 30 fps (o `etapa1.py` de 09/12 tem `FPS = 30` e o motor novo herdou; o longo de 09/12, MiySgvNdDYs, também saiu em 30) e o pico ficou entre −0,3 e −0,9 dBTP (limitador só nas amostras). *Dava pra ver:* no primeiro MASTER, com um ffprobe. Limitador agora com sobreamostragem 192 kHz.
+2. **Abertura sem tela parada:** folha de contato do 0:00–1:30 (1 quadro a cada 3 s). Nenhum trecho > 8 s de tela estática (cena Seleção do OBS, cartão, carregamento) até 1:30.
+   *Erro:* no C, 0:27–1:25 ficou na cena "Seleção" desfocada com conversa por cima, justo na janela 0:19–0:30 onde os longos mais perdem gente. *Dava pra ver:* na montagem do `cfg`, olhando um quadro do início de cada trecho.
+3. **Nada sai da tela sem perguntar** (AGENTS regra 12, `trava_elementos.py`): a prévia lista "O que eu tirei"; item sem aprovação trava o render.
+   *Erro:* QR/meta do LivePix borrados (Claude, longos; Antigravity, Shorts) e corte por homofobia que a regra não pedia.
+4. **Capas pelo Codex imagem** com briefing B10/B10b, 2 por vídeo, mesmo título; Gemini compara em 168x94. Claude não monta capa por colagem.
+   *Erro:* 4 rodadas de colagem (splash + selfie de óculos + placar). *Acerto:* Codex sem rosto, o Bruno gostou.
+5. **Equipe antes da prévia, no MASTER final:** `revisar` logo depois do render final e `embalar` com os títulos que vão para a prévia; a prévia mostra a nota e as pendências. Título que o Bruno vê é o mesmo que o Gemini conferiu.
+   *Erro:* B/C/D revisados depois da prévia; os títulos da prévia não estavam entre os conferidos; a capa "CLIPA ISSO!" do D repete o título ("clipar a jogada") — o Gemini só pegou na checagem título × capa, feita depois. Checagem: `titulo_capa_gemini.json` (título fiel + capa sem repetir) para cada vídeo antes da prévia.
+6. **Material de cada partida:** a cena do OBS mudou para o jogo em todas as partidas (quadros no meio de cada partida) e o áudio de cada trecho de Short tem fala (transcrição não é só ruído).
+   *Erro:* partida 7/1/5 inteira na cena Seleção (12/12) e Short C2 com áudio só de ruído — descobertos tarde.
+7. **Uma IA por lote, ou registro na hora:** quem mexer num lote escreve no relatório da rodada o que mudou antes de seguir.
+   *Erro:* a Antigravity refez Shorts, capas e prévia entre 04:22 e 12:33 sem registro.
+8. **Redes junto:** texto de TikTok e de Reels escrito junto com o do YouTube; checagem de música; fila do Metricool conferida (sem duplicata/conflito).
+   *Erro:* os Shorts ficaram sem texto de rede.
+
+9. **Tela final no Studio** no mesmo dia do envio, conferida reabrindo o editor (ver "Tela final").
+   *Erro:* estava no checklist pós-envio e ninguém fez nem cobrou.
+
+**Manter (deu certo):** números só da Riot e erro real da Rita virando conteúdo com texto de correção ("ERA 10/1/2, RITA"); ganho fixo + eco da Rita tratado só nas falas dela; CAM sincronizada pelo movimento da webcam quando o arquivo tem outro horário; Shorts ≤ 28 s com conflito Rita × Bruno; capas Codex sem rosto.

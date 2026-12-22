@@ -80,8 +80,10 @@ def abrir_coach():
         # 16/11 (Bruno: "já bota o narrador pra rodar"): dupla narrador (Fenrir) + comentarista Rito (Achird).
         # Para voltar ao Rito sozinho: COACH_LIVE_DUPLA="0".
         COACH_LIVE_ABERTO=os.environ.get("COACH_LIVE_ABERTO", "1"),   # 19/11: teste do modo aberto ("0" volta ao guiado)
-        # 26/11 o Gomes saiu; 01/12 (Bruno) voltou no mesmo nível da Rita: trio por padrão. Só a Rita: setx COACH_LIVE_TRIO 0
-        COACH_LIVE_TRIO=os.environ.get("COACH_LIVE_TRIO", "1"),
+        # 18/12: Rita é a única IA do canal por padrão; visão de lances ligada e gancho 120 s.
+        COACH_LIVE_TRIO=os.environ.get("COACH_LIVE_TRIO", "0"),
+        COACH_LIVE_LANCES_TELA=os.environ.get("COACH_LIVE_LANCES_TELA", "1"),
+        COACH_LIVE_GANCHO=os.environ.get("COACH_LIVE_GANCHO", "120"),
         COACH_LIVE_DUPLA="0",
         COACH_LIVE_VOZ_NARRADOR="Orus",
         PYTHONIOENCODING="utf-8",

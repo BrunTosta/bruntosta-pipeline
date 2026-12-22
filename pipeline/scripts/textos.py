@@ -26,7 +26,12 @@ HORA_LONGO = "20:00"    # (antes de 21/11) Lisboa = 17:00 Brasília
 # Inverno em Lisboa: longo dia útil 22:00 · longo fim de semana 16:00 · Short 23:30.
 HORARIOS_TESTE = True
 BRT_LONGO_UTIL, BRT_LONGO_FDS, BRT_SHORT = "19:00", "13:00", "20:30"
-KDA_PARENTESES = re.compile(r"\(\s*\d+\s*/\s*\d+\s*/\s*\d+[^)]*\)")
+# 18/12: também "(17 kills, 11 mortes)" (HkCArMjc9dQ saiu assim e fez 8 views)
+KDA_PARENTESES = re.compile(r"\(\s*\d+\s*/\s*\d+\s*/\s*\d+[^)]*\)"
+                            r"|\([^)]*\d+\s*(?:kills?|mortes?|deaths?|assist\w*|abates?)\b[^)]*\)", re.I)
+# 18/12 (B10): spoiler do fim derruba o clique (-0vUwXhhkOQ "...e as duas terminaram em vitória" = 11 views)
+SPOILERS = ("terminaram em vitória", "terminou em vitória", "perdi com quase", "fui promovido", "e venci",
+            "e ganhei a partida", "e perdi a partida", "no final eu ganhei", "no final eu perdi")
 
 
 def mmss(seg):
@@ -54,6 +59,45 @@ def validar_titulo(titulo, short):
     # 08/12 (Bruno): removida a trava "sem número nem pergunta". Ela viciava os títulos em placar ("Matei X 7 vezes")
     # e barrava títulos de opinião/curiosidade como os das referências ("O NOVO META DO MELHOR URGOT DO MUNDO!").
     return problemas
+
+
+def _sem_acento(t):
+    import unicodedata
+    return "".join(c for c in unicodedata.normalize("NFD", t.lower()) if unicodedata.category(c) != "Mn")
+
+
+def _radicais(t):
+    """Radical de 5 letras de cada palavra com 4+ letras ('CLIPA' e 'clipar' viram 'clipa')."""
+    return {w[:5] for w in re.findall(r"[a-z]{4,}", _sem_acento(t))}
+
+
+def validar_embalagem_b10(titulo, capa_texto="", descricao="", tipo="longo"):
+    """18/12 (B10 blindado): devolve a lista de problemas da embalagem; vazia = passa.
+    Longo: IA no título, sem spoiler, sem placar entre parênteses, capa até 3 palavras sem repetir o título,
+    pergunta nas 2 primeiras linhas da descrição e nada de "ativa o sininho"."""
+    p = []
+    if KDA_PARENTESES.search(titulo or ""):
+        p.append("placar entre parênteses no título")
+    baixo = _sem_acento(titulo or "")
+    for s in SPOILERS:
+        if _sem_acento(s) in baixo:
+            p.append(f"spoiler do fim no título ('{s}')")
+    if tipo == "longo" and not re.search(r"\bIA\b", titulo or ""):
+        p.append("título de longo sem a IA (B10: [IA] + conflito + risco)")
+    if capa_texto:
+        palavras = re.findall(r"[\wÀ-ÿ'!?]+", capa_texto)
+        palavras = [w for w in palavras if re.search(r"\w", w)]
+        if len(palavras) > 3:
+            p.append(f"capa com {len(palavras)} palavras (máximo 3)")
+        rep = _radicais(capa_texto) & _radicais(titulo or "")
+        if rep:
+            p.append(f"capa repete palavra do título ({', '.join(sorted(rep))})")
+    if descricao:
+        if "sininho" in descricao.lower():
+            p.append("descrição com 'ativa o sininho' (B6)")
+        if tipo == "longo" and not any("?" in l for l in [l for l in descricao.splitlines() if l.strip()][:2]):
+            p.append("descrição sem pergunta de sim ou não nas 2 primeiras linhas")
+    return p
 
 
 def tags_base(proj):
@@ -103,9 +147,11 @@ def textos_longo(v, proj):
         if proj.get("serie") else ""
     completa = f"🎥 Partida completa: {proj['partida_completa']}\n" if proj.get("partida_completa") else ""
     abertura = proj.get("descricao_longo") or frase(proj.get("promessa") or proj.get("gancho") or "")
-    descricao = (f"{abertura}\n\n🎮 {contexto}\n{serie}{completa}\n"
+    pergunta = proj.get("pergunta_descricao") or ""   # 18/12 (B10): pergunta de sim ou não nas 2 primeiras linhas
+    topo = f"{abertura}\n{pergunta}" if pergunta else abertura
+    descricao = (f"{topo}\n\n🎮 {contexto}\n{serie}{completa}\n"
                  f"⏱️ Capítulos\n{caps}\n\n"
-                 f"🔔 Se inscreve e ativa o sininho: toda semana tem {chamada(proj)} no EUW.\n\n{hashtags(proj, False)}")
+                 f"🔔 Se inscreve: toda semana tem {chamada(proj)} no EUW.\n\n{hashtags(proj, False)}")
     return titulo, alt, descricao, tags_base(proj)
 
 
@@ -181,7 +227,8 @@ def main(projetos, inicio):
             itens.append({"projeto": projeto, "tipo": "longo", "ficheiro": v["ficheiro"], "thumbnail": v.get("thumbnail"),
                           "titulo": t, "titulo_alt": alt, "descricao": d, "tags": tg, "publicar": datas_longo[0],
                           "modo": "agendar", "duracao": mmss(v["duracao_s"]),
-                          "avisos": validar_titulo(t, False) + v.get("avisos_gancho", [])})
+                          "avisos": validar_titulo(t, False) + v.get("avisos_gancho", [])
+                          + validar_embalagem_b10(t, proj.get("capa_texto", ""), d, "longo")})
         for v in shorts:
             # posição do Short em projeto.json (para os títulos manuais), pelo nome do ficheiro ..._shortN.mp4
             k = int(re.search(r"_short(\d+)\.mp4$", v["ficheiro"]).group(1))

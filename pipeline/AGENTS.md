@@ -11,6 +11,11 @@ Onde está cada coisa (sem regra repetida em dois lugares):
 
 Regras que nunca podem ser quebradas:
 1. Nada é publicado, agendado, apagado ou alterado no canal sem o Bruno escrever "aprovado" no chat.
+   EXCEÇÃO KAIZEN 18/12/2026 → 17/01/2027 (Bruno, voz: "pode postar sem meu aprovado... eu vou assistindo e depois
+   falo o que gostei"): só o laço de `kaizen/KAIZEN.md` pode publicar/agendar vídeo novo e trocar título, descrição e capa
+   de publicado sem o "aprovado", e só se TODAS as travas passarem (producao, faltas_equipe, faltas_b10, conferir_short,
+   checagem_tecnica, fatos_riot, censura, regra 12). O lote leva "aprovado_por": "kaizen-2026-12-18". Apagar, cortar e
+   reenviar continuam proibidos. Depois de 17/01/2027 a exceção acaba sozinha.
 2. Nunca mostrar, copiar ou enviar `config/client_secret.json`, `config/token.json`, `config/riot_key.txt` ou chaves de API.
 3. Nunca mencionar a empresa onde o Bruno trabalha, número de linha, a companheira dele ou valores de dívidas.
 4. Responder em português do Brasil, com gíria real de LoL ("kill", nunca "abate").
@@ -36,3 +41,6 @@ publicam, não apagam e não abrem `config/`. A opinião de uma IA não é regra
 ## Memória compartilhada com Claude Code
 
 Para tarefas deste projeto, consulte `Memoria BrunTosta/Estado atual.md` no início da tarefa. Siga a rotina em `Memoria BrunTosta/Como usar.md`.
+
+## Vertical em todas as redes (Bruno, 21/12/2026)
+Todo vertical que vai pro YouTube vai TAMBÉM, no mesmo passo e sem pedir de novo, pro TikTok, Instagram Reels e Facebook (Metricool, brand 7130064, 20:00 Lisboa). Agendar com `draft: false`, conferir com getScheduledPosts e, no dia seguinte, ver status "Published". Facebook ainda não está ligado no Metricool: avisar até ser conectado.

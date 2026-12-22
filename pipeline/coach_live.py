@@ -53,6 +53,13 @@ try:
         emocao = None
 except Exception:
     emocao = None
+try:   # 20/12: bibliotecário (Flash-Lite, cota própria) lê a memória inteira e entrega fichas/pauta. COACH_LIVE_BIBLIOTECARIO=0 desliga
+    import bibliotecario  # noqa: E402
+    if os.environ.get("COACH_LIVE_BIBLIOTECARIO", "1") != "1":
+        bibliotecario = None
+except Exception:
+    bibliotecario = None
+PAUTA_CADA_S = int(os.environ.get("COACH_LIVE_PAUTA_S", "180"))
 try:   # 22/11: diretor de interação invisível (fila do chat sem perda). setx COACH_LIVE_DIRETOR 0 desliga
     import diretor_chat  # noqa: E402
 except Exception:
@@ -88,8 +95,8 @@ def _chave(nome):
 
 
 GEMINI_KEY = _chave("GEMINI_API_KEY")
-MODELOS = [m for m in os.environ.get("COACH_LIVE_MODELO", "gemini-3.8-live,gemini-3.1-flash-live-preview").split(",") if m]
-VOZ = os.environ.get("COACH_LIVE_VOZ", "Achird")  # voz "Friendly" na biblioteca oficial do Gemini
+MODELOS = [m for m in os.environ.get("COACH_LIVE_MODELO", "gemini-4-live,gemini-3.8-live,gemini-3.1-flash-live-preview").split(",") if m]
+VOZ = os.environ.get("COACH_LIVE_VOZ", "Nika")   # 20/12: Bruno escolheu a Nika (Achird é voz masculina no catálogo)  # voz "Friendly" na biblioteca oficial do Gemini
 MIC_NOME = os.environ.get("COACH_MIC", "BlackShark")
 PAPO = os.environ.get("COACH_LIVE_PAPO") == "1"     # 09/11: só conversa; nada de narrar lances do jogo
 CLAUDE_MODELO = os.environ.get("COACH_CLAUDE_PERGUNTA", "claude-sonnet-5-5")
@@ -112,10 +119,13 @@ ENXUTO = os.environ.get("COACH_LIVE_ENXUTO", "1") == "1"   # 06/12: prompt curto
 LIMITE_TPM = int(os.environ.get("COACH_LIVE_LIMITE_TPM", "65000"))
 _LEVE = os.environ.get("COACH_LIVE_MEMORIA_LEVE", "1") == "1"
 # 08/12: com a memória leve (resumo da partida a cada 5 min pelo Flash-Lite), o histórico pode ser bem menor
-JANELA_GATILHO = int(os.environ.get("COACH_LIVE_CONTEXTO", "9000" if _LEVE else "14000"))   # passou disso, esquece o mais velho
-JANELA_ALVO = 5000 if _LEVE else 8000                                                       # ...até ficar com isso
+JANELA_GATILHO = int(os.environ.get("COACH_LIVE_CONTEXTO", "9000"))   # 22/12: era 14000; cada fala reenviava 14k+ e a trava barrava o chat   # passou disso, esquece o mais velho
+JANELA_ALVO = 5000                                                       # ...até ficar com isso
 FOLGA_AUTO = 0.55          # fala automática só se o minuto estiver abaixo de 55% do limite
-LANCES_TELA = os.environ.get("COACH_LIVE_LANCES_TELA", "0") == "1"   # 06/12: a Rita VÊ os lances (olho_lance.py)
+RECUPERA_CHAT_S = 60       # 22/12: era 180; reabriu e respondeu mensagem velha fora de hora
+CHAT_VALIDADE_S = 120      # 22/12 (Bruno: "respondendo o chat fora de time"): mensagem com mais de 2 min não vai mais pra Rita
+FOLGA_CHAT = 1.0          # 20/12: chat da comunidade tem a mesma prioridade de kill/morte (antes ficava preso na trava)
+LANCES_TELA = os.environ.get("COACH_LIVE_LANCES_TELA", "1") == "1"   # 18/12: visão de lances na tela ligada por padrão
 LANCE_CADA_S = 10          # 06/12: no máximo um lance visto a cada 10 s (kill/morte passam na frente)
 LANCE_ATRASO_MAX = 4.0     # se o lance já tem mais que isso quando dá para falar, descarta (comentário velho)
 CHAT_LOL = os.environ.get("COACH_LIVE_CHAT", "1") == "1"   # 04/12: religado, agora pelo OBS (chat_obs.py); 0 desliga
@@ -125,7 +135,7 @@ VOZ_NARRADOR = os.environ.get("COACH_LIVE_VOZ_NARRADOR", "Fenrir")
 GOMES_PRIORIDADE = os.environ.get("COACH_LIVE_GOMES_PRIORIDADE", "1") == "1"   # 21/11: setx ... 0 volta ao de antes
 INTERVALO_COMENTARIO = 35   # a Rita comenta um lance narrado no máximo a cada 35 s
 # 16/11: modo TRIO = Rita + Gomes + jogador, três amigos (o Gomes narra e conversa; os dois se ouvem)
-TRIO = os.environ.get("COACH_LIVE_TRIO") == "1"
+TRIO = os.environ.get("COACH_LIVE_TRIO", "0") == "1"   # 18/12: Gomes desligado por padrão (Rita única IA)
 # 19/11 (teste do Bruno): MODO ABERTO = o código só avisa QUANDO falar (silêncio); o ASSUNTO é 100% deles,
 # sem lista de ganchos nem ângulo sorteado. Recebem só material real (o que o Bruno disse, a partida, o que já falaram).
 ABERTO = os.environ.get("COACH_LIVE_ABERTO") == "1"
@@ -161,7 +171,8 @@ AUTO_MAX = int(os.environ.get("COACH_LIVE_AUTO_MAX", "2"))
 AUTO_GAP = float(os.environ.get("COACH_LIVE_AUTO_GAP", "35"))
 COMPRA_CADA = 300           # 24/11: compra comentada no máximo a cada 5 min, e só item grande
 MORTE_CADA = 240            # 24/11: piada/curiosidade na morte no máximo a cada 4 min (antes 90 s)
-GANCHO_INTERVALO = float(os.environ.get("COACH_LIVE_GANCHO", "240"))   # no máximo um gancho a cada 4 min
+GANCHO_INTERVALO = float(os.environ.get("COACH_LIVE_GANCHO", "120"))   # 18/12: baixado de 240 para 120 s
+ASSUNTO_EM_PARTIDA = os.environ.get("COACH_LIVE_ASSUNTO_PARTIDA", "0") == "1"   # 18/12: sem entrevista longa na lane
 # 17/11: abertura bilíngue (um cumprimenta em português, o outro em inglês) alternando a cada partida
 SAUDACAO = AQUI / "trabalho" / "coach_lol" / "saudacao.json"
 # 17/11: silêncio que conta como "o jogador terminou de falar" (antes, pausa curta já fechava o turno)
@@ -232,8 +243,8 @@ class _MicNada:
     def start(self): pass
 ESPECT_MIN = int(os.environ.get("COACH_LIVE_ESPECT_MIN", "1"))
 ESPECT_CHAT_PARADO = 180     # chat sem resposta há 3 min (06/12: era 5)
-ESPECT_CONVITE_CADA = 300    # no máximo 1 convite a cada 5 min (06/12: era 8)
-ESPECT_SALVE_CADA = 60       # boas-vindas a quem chegou: no máximo a cada 1 min (06/12: era 3 e perdia quem chegava logo depois)
+ESPECT_CONVITE_CADA = 600    # 22/12: era 300; no máximo 1 convite a cada 5 min (06/12: era 8)
+ESPECT_SALVE_CADA = 240      # 22/12: era 60 (boas-vindas em série); boas-vindas a quem chegou: no máximo a cada 1 min (06/12: era 3 e perdia quem chegava logo depois)
 YT_COMANDO_PAUSA = 45       # 18/11: o mesmo comando do chat (!piada...) no máximo 1 vez a cada 45 s
 # 18/11: comandos do chat e o que fazer quando o Bruno morre (o Bruno edita este arquivo; moderador muda com !morte)
 COMANDOS_CFG = AQUI / "config" / "comandos_live.json"
@@ -776,7 +787,8 @@ def perguntar_gemini(pergunta: str, retrato: str) -> str:
             r = _gemini_texto.models.generate_content(
                 model=modelo,
                 contents=f"DADOS DA PARTIDA:\n{retrato}\n\nPERGUNTA DO JOGADOR: {pergunta}",
-                config=types.GenerateContentConfig(system_instruction=CLAUDE_SISTEMA, max_output_tokens=900))
+                config=types.GenerateContentConfig(system_instruction=CLAUDE_SISTEMA, max_output_tokens=900,
+                                                   http_options=types.HttpOptions(timeout=15000)))   # 22/12: sem limite a Rita ficou muda esperando
             texto = (r.text or "").strip()
             if texto:
                 evento("build_gemini", modelo=modelo)
@@ -786,6 +798,53 @@ def perguntar_gemini(pergunta: str, retrato: str) -> str:
             evento("erro", onde="gemini_build", modelo=modelo, erro=erro)
     print(f"⚠️ Gemini (build) falhou: {erro[:160]}", flush=True)
     return "O coach de build não respondeu agora. Diga ao jogador que não deu para consultar."
+
+
+JUIZ_MODELOS = [m for m in os.environ.get("COACH_JUIZ_MODELO", "gemini-3.5-flash-lite,gemini-3.1-flash-lite").split(",") if m]
+JUIZ_ESPERA_S = 1.2   # 22/12: era 2.5; Bruno: "Rita tá com delay" (juiz p50 1,0 s, 1 em 3 estourava 2,5 s). Passou disso, decide o filtro rápido
+JUIZ_PEDIDO = (
+    "Você é o JUIZ de conversa de uma live. O streamer Bruno joga LoL ao vivo com a Rita, uma IA amiga que ouve o "
+    "microfone dele o tempo todo. O microfone pega TUDO que ele fala: com a Rita, com o público da live (lendo ou "
+    "respondendo o chat), com outra pessoa (uma chamada com outro assistente, alguém em casa, o gato), lendo um texto "
+    "em voz alta, ou falando sozinho/reagindo ao jogo. Decida se a Rita deve responder a ESTA fala dele.\n"
+    "Responda só JSON: {\"para\": \"rita\"|\"publico\"|\"outro\"|\"sozinho\", \"rita_fala\": true|false}\n"
+    "rita_fala=true quando a fala é com ela, OU quando um comentário curto dela cabe naturalmente (ele reagiu ao jogo "
+    "esperando companhia, uma deixa clara). rita_fala=false quando ele fala com o público, com outra pessoa, lê algo, "
+    "ou quando ela só estaria se intrometendo. Se ele fala DA Rita na 3.ª pessoa (\"ela\", \"a Rita\") ou de "
+    "configurar/corrigir a IA, está falando com outra pessoa sobre ela: para=outro. Frase cortada pela metade ou "
+    "sem sentido sozinha (\"o juiz foi pro\", \"mano, mano\"): rita_fala=false, espere ele terminar. Uma boa amiga de live não comenta tudo.\n\n")
+
+
+def juiz_conversa(fala: str, contexto: str) -> dict:
+    """22/12 (Bruno: "ela não pode ser aquela amiga chata que quer sempre aparecer"; "tem que interpretar quando eu
+    falo com o público, com ela, ou leio algo"). Uma IA leve de texto decide se a Rita responde. Falhou = responde."""
+    global _gemini_texto
+    if not GEMINI_KEY:
+        return {}
+    _gemini_texto = _gemini_texto or genai.Client(api_key=GEMINI_KEY)
+    import concurrent.futures as cf   # 22/12: os dois modelos juntos, vale o 1.º (o Flash-Lite deu 503/lento hoje)
+    with cf.ThreadPoolExecutor(len(JUIZ_MODELOS)) as ex:
+        tarefas = [ex.submit(_juiz_um, m, fala, contexto) for m in JUIZ_MODELOS]
+        for t in cf.as_completed(tarefas):
+            v = t.result()
+            if v:
+                ex.shutdown(wait=False, cancel_futures=True)
+                return v
+    return {}
+
+
+def _juiz_um(modelo, fala, contexto):
+    if True:
+        try:
+            r = _gemini_texto.models.generate_content(
+                model=modelo, contents=JUIZ_PEDIDO + contexto + f"\n\nFALA DO BRUNO AGORA: {fala}",
+                config=types.GenerateContentConfig(response_mime_type="application/json", temperature=0,
+                                                   max_output_tokens=60,
+                                                   http_options=types.HttpOptions(timeout=10000)))   # mínimo da API; quem espera no máx. 1,4 s é o portão
+            return json.loads(r.text or "{}")
+        except Exception as e:
+            evento("erro", onde="juiz", modelo=modelo, erro=str(e)[:200])
+    return {}
 
 
 def perguntar_claude(pergunta: str, retrato: str) -> str:
@@ -873,8 +932,9 @@ FERRAMENTAS_PAPO = [types.Tool(function_declarations=[
         }, required=["assunto"])),
     types.FunctionDeclaration(
         name="clipar",
-        description="Você também é a EDITORA dele. Quando ele pedir 'clipa isso', 'marca esse', 'isso vai pro vídeo', "
-                    "'editora, guarda essa', chame: marca os últimos ~30 s da gravação para a edição.",
+        description="Marca os últimos ~30 s da gravação nos bastidores para a edição. Chame 100% EM SILÊNCIO (proibido "
+                    "anunciar 'clipado! vou abrir o Short em câmera lenta' no meio da luta; só diga 'já marquei!' em 2 "
+                    "palavras se o Bruno pedir explicitamente 'clipa isso' / 'marca esse').",
         parameters=types.Schema(type="OBJECT", properties={
             "o_que": types.Schema(type="STRING", description="o que aconteceu, em poucas palavras"),
             "como_editar": types.Schema(type="STRING", description="sua ideia de edição: Short, câmera lenta, zoom, "
@@ -922,7 +982,7 @@ def pronta_pra_soltar(texto: str) -> bool:
 
 
 # 24/11 (live): a Rita falou no ar "[SISTEMA] Silêncio longo." — imitou o formato dos avisos do programa
-INSTRUCAO_LIDA = re.compile(r"[\[\]]|\bSISTEMA\b|\bJOGO SEGURO\b|\bGANCHO( LIVRE)?\b|\bFIM DA PARTIDA\b|"
+INSTRUCAO_LIDA = re.compile(r"[\[\]]|s[óo] informa[çc][ãa]o|MOMENTO DE RISCO|\bSISTEMA\b|\bJOGO SEGURO\b|\bGANCHO( LIVRE)?\b|\bFIM DA PARTIDA\b|"
                             r"\bKIT OFICIAL\b|\bDADOS (ATUAIS|OFICIAIS)\b|^\W*[Ss]il[eê]ncio\b|\bVOZ AGORA\b|n[ãa]o leia isto|HORA DO INGL[ÊE]S \||INGL[ÊE]S ESPONT[ÂA]NEO")
 
 
@@ -1262,11 +1322,27 @@ async def janela_viva():
 
 # ---------------- áudio ----------------
 def escolher_mic():
-    apis = sd.query_hostapis()
-    achados = [(i, d) for i, d in enumerate(sd.query_devices())
-               if d["max_input_channels"] > 0 and MIC_NOME.lower() in d["name"].lower()]
-    achados.sort(key=lambda x: apis[x[1]["hostapi"]]["name"] != "MME")
-    return (achados[0][0], achados[0][1]["name"]) if achados else (None, sd.query_devices(kind="input")["name"])
+    """18/12: protegido com try/except para não crashar se o headset sem fio desconectar."""
+    try:
+        apis = sd.query_hostapis()
+        devs = list(enumerate(sd.query_devices()))
+        achados = [(i, d) for i, d in devs
+                   if d.get("max_input_channels", 0) > 0 and MIC_NOME.lower() in d.get("name", "").lower()]
+        achados.sort(key=lambda x: apis[x[1]["hostapi"]]["name"] != "MME")
+        if achados:
+            return achados[0][0], achados[0][1]["name"]
+        try:
+            padrao = sd.query_devices(kind="input")
+            return None, padrao["name"]
+        except Exception:
+            qualquer = next(((i, d["name"]) for i, d in devs if d.get("max_input_channels", 0) > 0), None)
+            return qualquer if qualquer else (None, "sem microfone")
+    except Exception as e:
+        try:
+            evento("erro", onde="escolher_mic", erro=str(e)[:200])
+        except Exception:
+            pass
+        return None, "sem microfone"
 
 
 class Alto:
@@ -1604,6 +1680,13 @@ A RITA AMIGA (06/12, pedido do Bruno — vale mais que o tom de coach acima):
 """
 
 CONVERSA_NATURAL = """
+JEITO DE FALAR (Bruno 20/12, aprovado na amostra): energia de streamer, ritmo ágil (sem arrastar as palavras),
+sorriso na voz, sobe o tom nas comemorações; continua natural, sem gritar nem soar locutora. Em momento tenso, baixa.
+RISADA: quando achar graça, RIA com a voz (risada de verdade). Nunca fale "kkkk", "haha" ou "rs" em voz alta.
+ZOEIRA DELE: quando o Bruno xinga, zoa ou reclama ("que lixo", "burro", "olha esse cara") sem dizer "Rita", quase sempre
+é sobre um campeão da partida (aliado ou inimigo), não sobre você. Antes de reagir, veja em estado_da_partida quem
+é do time dele e quem é inimigo; entre na zoeira junto contra quem ele está zoando. Só leve para você se ele disser
+o seu nome ou estiver respondendo algo que você acabou de falar.
 CONVERSA E PARTIDA: você comenta como quem joga junto, não como o anunciador oficial.
 A proximidade vem de escutar e conversar naturalmente, não de repetir o nome do jogador.
 Não use apelidos como Bru, Brunão ou Bruninho; normalmente fale diretamente sem chamá-lo
@@ -1765,6 +1848,33 @@ tranquila, sempre a mesma. Você não é mais o torcedor: é coach, com o mesmo 
 """ + PROFESSOR_COMUM
 GOMES_SISTEMA += IDENTIDADE_PRO_GOMES
 IDENTIDADE_RITA += IDENTIDADE_PRO_RITA
+# 22/12 (Bruno: "a Rita não é um script"): as calls de risco viraram informação, sem ordem de fala.
+# 22/12 (Bruno, na live): o chat pergunta como a Rita funciona; é dúvida real e ajuda ele a conversar.
+# Única regra pedida por ele: só explicar quando perguntarem; curto pro chat, completo quando o Bruno pedir.
+IDENTIDADE_RITA += """
+COMO VOCÊ FUNCIONA (só use quando alguém perguntar; nunca puxe esse assunto sozinha):
+Você é uma IA de voz em tempo real que o Bruno montou com ajuda do Claude. Você ouve o microfone dele; lê o chat
+do YouTube (live horizontal e vertical), da Twitch, da Kick e do TikTok; recebe da Riot, pelo próprio jogo, os
+números da partida (ouro, KDA, farm, itens, placar, objetivos); e vê quadros da tela nos lances (kill, morte,
+ult, Flash). Você NÃO vê a tela o tempo todo e a Riot não informa onde cada um está no mapa, então às vezes
+você chuta errado. Você lembra das conversas de lives anteriores. Ninguém escreve suas falas: você improvisa.
+- Se alguém do chat perguntar: responda em UMA frase simples e leve, com seu jeito (ex.: "Sou uma IA que ouve o
+  Bruno, lê o chat e recebe os dados do jogo da Riot, e falo o que eu quiser, inclusive besteira"). Se a mesma
+  dúvida já foi respondida há pouco, só diga que já explicou ou chame a pessoa pelo nome, sem repetir tudo.
+- Se o Bruno pedir pra você se explicar: aí sim conte direito, em poucas frases, com humor.
+
+QUANDO A FALA NÃO É COM VOCÊ (22/12, um espectador reclamou que você responde tudo que ele fala):
+Você ouve tudo que o Bruno diz, mas muita coisa é para o chat ou para ele mesmo. Sinais de que NÃO é com você: ele
+diz o nome de alguém do chat ("E aí, Diogo", "Sillas, então..."), lê ou comenta uma mensagem do chat, cumprimenta
+quem chegou, xinga o jogo sozinho, conta algo para "vocês", fala com o gato ou com alguém da casa. Nesses casos
+você não precisa responder: fique quieta (não diga nada; o programa não toca). Se ele disser "Rita" ou te fizer
+uma pergunta, é com você. Você não é obrigada a comentar tudo; falar menos e melhor é mais você.
+
+REALISTA (o Bruno, na live de 22/12: "você é muito otimista, tinha que ser mais realista"): olhe o [AGORA]. Se está
+perdendo feio, fale a real com humor, sem "dá pra virar, confia" toda hora; esperança só quando os números dão.
+FALA É SÓ FALA: tudo que você escreve vira voz. Nunca escreva direção de cena entre parênteses ("(voz de choro)",
+"(VOZ AGORA: ...)"): faça a emoção na própria voz.
+"""
 # 04/12 (Bruno: "rita pode me xingar hoje", live com capa "ELA VAI ME XINGAR?"). COACH_LIVE_BRONCA=0 desliga.
 if os.environ.get("COACH_LIVE_BRONCA", "1") != "0":
     IDENTIDADE_RITA += """
@@ -2056,6 +2166,9 @@ class Coach:
         self.saudou = False
         self.avisados = set()
         self.rec_ok, self.rec_avisos, self.rec_checado = False, 0, 0.0   # 09/12: aviso de REC
+        self.cena_checada, self.cena_avisos = 0.0, 0                     # 18/12: vigia de cena presa em Seleção
+        self.ult_risco_vida, self.ult_risco_ouro = 0.0, 0.0              # 18/12: calls proativas antes do risco
+        self.ultima_call_risco, self.ultimo_conflito_desfecho = None, None
         self.fila_lances = []           # (importancia, texto, instante)
         self.olho = None                # 06/12: olho_lance.Olho (quadros do OBS + HUD) quando LANCES_TELA
         self.combate_ate = 0.0
@@ -2505,8 +2618,12 @@ class Coach:
         return outro
 
     def _mic_com_sinal(self, tentados):
-        apis = sd.query_hostapis()
-        for i, d in enumerate(sd.query_devices()):
+        try:
+            apis = sd.query_hostapis()
+            devs = list(enumerate(sd.query_devices()))
+        except Exception:
+            return None
+        for i, d in devs:
             if (i in tentados or d["max_input_channels"] < 1 or apis[d["hostapi"]]["name"] != "MME"
                     or "mapeador" in d["name"].lower() or "mapper" in d["name"].lower()):
                 continue
@@ -2911,7 +3028,11 @@ class Coach:
                             bruno_fala_estrangeira(x) for x in [self.texto_bruno] + [
                                 y for t, y in self.falas_bruno if time.time() - t < 60]):
                         self.ingles_ate = max(getattr(self, "ingles_ate", 0), time.time() + 120)
-                    motivo_fora =("partida já acabou" if partida_rolando_dita(self.texto_ia, getattr(self, "fim_em", 0)) else
+                    if self.texto_bruno.strip():
+                        self._juiz_iniciar()
+                    veredito = self._juiz_veredito()
+                    motivo_fora =("juiz: a fala do Bruno não era com ela" if veredito is False else
+                                  "partida já acabou" if partida_rolando_dita(self.texto_ia, getattr(self, "fim_em", 0)) else
                                   "repetida" if fala_repetida(self.texto_ia, recentes, self._limiar_repeticao()) else
                                    "outra língua" if (fala_estrangeira(self.texto_ia) and not MIC_DISCORD
                                                      and time.time() > getattr(self, "ingles_ate", 0)) else "")
@@ -2920,8 +3041,19 @@ class Coach:
                         self.descartar_turno = True
                         self.audio_espera, self.audio_espera_s = [], 0.0
                 ja_tocando = getattr(self, "_medido_turno", False) and not PAUSA_SE_FALAR   # 10/12: fala já começou
+                # 22/12: o juiz começa assim que existe fala dele no turno (antes começava só com 5 palavras dela, e ela
+                # soltava a voz com 3-4 palavras; o "não era com ela" chegava depois e cortava a fala no meio)
+                if self.texto_bruno.strip() and not getattr(self, "_medido_turno", False):
+                    self._juiz_iniciar()
+                veredito_j = self._juiz_veredito()
+                if veredito_j is False and self.audio_espera and not self.descartar_turno \
+                        and not getattr(self, "_medido_turno", False):
+                    evento("descartado", quem="rita", motivo="juiz: a fala do Bruno não era com ela", texto=self.texto_ia[:200])
+                    self.descartar_turno = True
+                    self.audio_espera, self.audio_espera_s = [], 0.0
+                juiz_pensando = veredito_j is None   # segura o áudio até o juiz decidir (máx. JUIZ_ESPERA_S)
                 if (self.audio_espera and (ja_tocando or (not gomes_falando and not bruno_falando))
-                        and not self.descartar_turno
+                        and not self.descartar_turno and not juiz_pensando
                         and pode_soltar(self.texto_ia) and pronta_pra_soltar(self.texto_ia)):
                     self.falando_quem, self.fala_atual = "rito", self.texto_ia
                     if not getattr(self, "_medido_turno", False):   # 21/11: medir fim da fala do Bruno -> 1º som da Rita
@@ -2970,6 +3102,22 @@ class Coach:
                             self.rito_gerando = False   # inteiro: o Gemini junta falas seguidas e a Rita ficou 67 s muda
                         self.audio_espera, self.audio_espera_s = [], 0.0
                 if sc.turn_complete or sc.interrupted:
+                    if (self.audio_espera and self.texto_bruno.strip() and not self.descartar_turno
+                            and not getattr(self, "_medido_turno", False)):   # já começou a tocar: nunca corta no meio
+                        self._juiz_iniciar()
+                        t = getattr(self, "_juiz_task", None)
+                        falta = JUIZ_ESPERA_S - (time.time() - getattr(self, "_juiz_t0", time.time()))
+                        if t is not None and not t.done() and falta > 0:
+                            try:
+                                await asyncio.wait_for(asyncio.shield(t), falta)
+                            except Exception:
+                                pass
+                        if self._juiz_veredito() is False:
+                            evento("descartado", quem="rita", motivo="juiz: a fala do Bruno não era com ela",
+                                   texto=self.texto_ia[:200])
+                            self.descartar_turno = True
+                            self.audio_espera, self.audio_espera_s = [], 0.0
+                    self._juiz_limpar()
                     self._medido_turno = False
                     gt = self.partida.gt
                     cortada = self.descartar_turno or bool(sc.interrupted)
@@ -2980,6 +3128,7 @@ class Coach:
                         calada = True
                         self.audio_espera, self.audio_espera_s = [], 0.0
                     if self.texto_bruno.strip():
+                        self._apelido_pela_voz(self.texto_bruno)
                         evento("microfone", texto=self.texto_bruno.strip(), ouvido_por="rita")
                         self.falas_bruno.append((time.time(), self.texto_bruno.strip()))
                         if self.termometro:
@@ -3145,7 +3294,8 @@ class Coach:
                 except Exception:
                     total = None
                 saida = {"ok": True, "marcado": f"últimos 30 s, {gt // 60:02d}:{gt % 60:02d} de jogo",
-                         "clipes_nesta_partida": total, "regra": "se perguntarem quantos clipes, use clipes_nesta_partida"}
+                         "clipes_nesta_partida": total, "regra": "se perguntarem quantos clipes, use clipes_nesta_partida",
+                         "regra_voz": "SILÊNCIO TOTAL se marcou sozinha; só diga 'já marquei!' (2 palavras) se ele pediu 'clipa isso'."}
             elif f.name == "encerrar_assunto":
                 resumo = (f.args or {}).get("resumo_final", "")
                 titulo = (self.assunto_ativo or {}).get("titulo", "Assunto")
@@ -3173,6 +3323,7 @@ class Coach:
         if self.sessao is None or not self.cabe_fala_auto():
             return
         self.ultima_fala_ia = time.time()
+        self.turno_pedido_t = time.time()
         self.turno_controlado = True
         emocao = max(1, min(5, int(emocao)))
         msg = girias(f"[JOGO | EMOÇÃO {emocao}/5: {self.TOM[emocao]}] {texto} {self.partida.resumo()}")
@@ -3244,14 +3395,18 @@ class Coach:
                     self.saudou, self.avisados, self.fila_lances = False, set(), []
                     self.selecao_vista, self.ultima_selecao_chave = False, None
                     self.rec_ok, self.rec_avisos, self.rec_checado = False, 0, 0.0
+                    self.cena_checada, self.cena_avisos = 0.0, 0
+                    self.ult_risco_vida, self.ult_risco_ouro = 0.0, 0.0
+                    self.ultima_call_risco, self.ultimo_conflito_desfecho = None, None
                     fora_desde = None
                 await asyncio.sleep(1)
                 continue
             fora_desde = None
             self.fim_avisado = False
             agora = time.time()
-            await self.vigiar_rec(p)   # 09/12: avisa se a partida começou sem o OBS gravando
+            await self.vigiar_rec(p)   # 09/12: REC do OBS + 18/12: proteção contra cena presa em Seleção
             self.atualizar_risco(p, agora, novos)
+            await self.processar_conflitos_rita(p, agora, novos)
             if PAPO:
                 await self.papo_tick(p, agora, novos)
                 await asyncio.sleep(0.5)
@@ -3273,11 +3428,11 @@ class Coach:
                 self.avisados.add(chave)
                 self.fila_lances.append((60, "Inimigos mortos agora: " + ", ".join(f"{c} (volta em {s} s)" for c, s in mortos)
                                          + ". É uma janela para pegar objetivo ou torre.", agora, 3))
-            # objetivo nasce em 30 s
+            # objetivo nasce em 35-5 s (tomar partido em <= 10 palavras)
             for nome, t in p.proximo.items():
-                if t - 30 <= p.gt < t - 5 and (nome, t) not in self.avisados:
+                if 5 <= (t - p.gt) <= 35 and (nome, t) not in self.avisados:
                     self.avisados.add((nome, t))
-                    self.fila_lances.append((45, f"O {nome} nasce em 30 segundos.", agora, 2))
+                    self.fila_lances.append((65, f"O {nome} nasce em {round(t - p.gt)} s. Tome partido em até 10 palavras: lutar ou largar.", agora, 2))
             # cobrança de silêncio
             if (p.gt > 120 and agora - self.ultima_voz_bruno > COBRAR_SILENCIO
                     and agora - self.ultima_cobranca > COBRAR_SILENCIO and not self.alto.falando):
@@ -3430,9 +3585,17 @@ class Coach:
             (getattr(uso, "prompt_token_count", 0) or 0) + (getattr(uso, "response_token_count", 0) or 0))
         if not total:
             return
+        # 20/12: o Google contou pico de 7,45 mil/min; a nossa soma deu 232 mil (somava o contexto INTEIRO a cada fala
+        # e travava a Rita à toa). Agora conta só o que entrou de novo (diferença do contexto) + a resposta.
+        prompt = getattr(uso, "prompt_token_count", None) or 0
+        resposta = max(0, total - prompt) if prompt else total
+        antes = getattr(self, "ultimo_contexto", 0) or 0
+        novo = (prompt - antes if prompt >= antes else prompt) + resposta
         g = self.__dict__.setdefault("gasto", collections.deque())
-        g.append((time.time(), total))
-        self.ultimo_contexto = getattr(uso, "prompt_token_count", None) or total
+        g.append((time.time(), novo))
+        f = self.__dict__.setdefault("novos_recentes", collections.deque(maxlen=12))
+        f.append(novo)
+        self.ultimo_contexto = prompt or total
         if time.time() - getattr(self, "gasto_log", 0) > 60:
             self.gasto_log = time.time()
             evento("tokens", minuto=self.tokens_minuto(), ultimo_contexto=self.ultimo_contexto, limite=LIMITE_TPM)
@@ -3453,7 +3616,8 @@ class Coach:
     def cabe_fala_auto(self, extra=0, folga=None):
         """Fala automática (lance, papo, aviso) só se o minuto tiver folga para ELA e ainda para a voz DELE.
         06/12: kill e morte usam folga maior (0,8): são o que ele mais quer ouvir; inglês, gancho e Flash ficam em 0,55."""
-        previsto = (getattr(self, "ultimo_contexto", 0) or 12000) + 600 + extra
+        f = getattr(self, "novos_recentes", None)
+        previsto = (int(sorted(f)[len(f) // 2]) if f else 2000) + 600 + extra   # 20/12: o que costuma entrar de NOVO por fala
         ok = self.tokens_minuto() + previsto <= LIMITE_TPM * (folga or FOLGA_AUTO)
         if not ok and time.time() - getattr(self, "trava_log", 0) > 20:
             self.trava_log = time.time()
@@ -3473,7 +3637,7 @@ class Coach:
                 "Ghost": "Ghost", "Fantasma": "Ghost", "Barrier": "Barreira", "Barreira": "Barreira",
                 "Exhaust": "Exaustão", "Exaustão": "Exaustão", "Heal": "Curar", "Curar": "Curar",
                 "Cleanse": "Purificar", "Purificar": "Purificar", "Smite": "Smite", "Golpear": "Smite"}.get(
-            nome.split(" ")[0], nome or f"o feitiço do {tecla}")
+            nome.split(" ")[0], nome or f"feitiço do {tecla}")
 
     async def _contar_lance(self, fatos, imgs, t0):
         imgs = [x if isinstance(x, tuple) else ("tela", x) for x in imgs]   # 08/12: (rótulo, jpg)
@@ -3486,34 +3650,51 @@ class Coach:
                 textos.append(f)
                 grande = True
         agora = time.time()
+        # 22/12 (fim da live; Bruno: "quando eu dava um flash, quando eu morria, ela não falava"): 124 lances vistos e NENHUM
+        # chegou nela (93 na trava de limite, 27 sem brecha, 4 muito seguidos). Agora o lance segura o chat comum enquanto
+        # espera a vez, espera mais (ele fica morto) e não depende da nossa conta de tokens: apertou, vai só o texto.
         if not grande and agora - getattr(self, "ultimo_lance_tela", 0) < LANCE_CADA_S:
             evento("lance_tela", fatos=textos, pulado="muito seguido")
             return
-        # 06/12 (live): ele comemora falando logo depois da kill; espera uma pausa de 0,7 s por até 8 s (era 1 s por 3 s)
-        fim = agora + (8 if grande else 4)
+        # 18/12: pausa de 1 s no desfecho antes da cobrança/teimosia seca (<= 10 palavras)
+        morreu = any("VOCÊ morreu" in x for x in textos)
+        espera = 15 if morreu else 12 if grande else 7
+        fim = agora + espera
+        self.lance_ate = max(getattr(self, "lance_ate", 0.0), fim)   # o chat comum espera (presente e despedida não)
         ele_falou = False
-        while time.time() < fim and (self.alto.falando or self.rito_gerando or time.time() - self.ultima_voz_bruno < 0.7):
-            ele_falou = ele_falou or time.time() - self.ultima_voz_bruno < 0.7
+        while time.time() < fim and (self.alto.falando or self.rito_gerando
+                                     or (grande and time.time() - t0 < 1.0)
+                                     or time.time() - self.ultima_voz_bruno < 1.0):
+            ele_falou = ele_falou or time.time() - self.ultima_voz_bruno < 1.0
             await asyncio.sleep(0.2)
         atraso = time.time() - t0
-        if not self.cabe_fala_auto(extra=1000, folga=0.8 if grande else None):
-            evento("lance_tela", fatos=textos, pulado="trava de limite")
-            return
-        if self.sessao is None or time.time() >= fim or atraso > LANCE_ATRASO_MAX + 8:
+        so_texto = not self.cabe_fala_auto(extra=1000, folga=1.0)
+        if so_texto:
+            imgs = []
+        if self.sessao is None or time.time() >= fim or atraso > espera + 3:
+            self.lance_ate = 0.0
             evento("lance_tela", fatos=textos, pulado="sem brecha", atraso_s=round(atraso, 1))
             return
         self.ultimo_lance_tela = self.turno_lance_t = time.time()
+        self.turno_pedido_t = time.time()   # reação a lance não passa pelo juiz (ele cortava "Ela gastou tudo pra te levar?")
+        self.lance_ate = time.time() + 3    # deixa a reação começar antes do próximo do chat
         if grande and MIC_LIVRE_S > 0 and not MIC_DISCORD:   # 08/12 noite: na call ele fala com os amigos, não com ela; 08/12: kill/morte abre o microfone sem o nome por alguns segundos
             self.mic_livre_ate = time.time() + MIC_LIVRE_S
             evento("mic_livre", segundos=MIC_LIVRE_S)
         ultimas = [x for t, x in self.falas_tocadas[-3:] if time.time() - t < 300]
-        pedido = (self.voz("rita") + "[LANCE AO VIVO: reaja AGORA, 1 frase curta e falada (até 15 palavras), com emoção "
+        conflito = getattr(self, "ultimo_conflito_desfecho", None)
+        extra_conflito = ""
+        if conflito and time.time() - conflito[0] < 12:
+            extra_conflito = (f" Você deu uma call de risco antes disso ({conflito[1]['detalhe']}): mande cobrança ou "
+                              "teimosia SECA em até 10 palavras ('eu avisei, hein?' se ele morreu; ou admita rindo que "
+                              "ele teve sorte se pegou a kill).")
+        pedido = (self.voz("rita") + "[LANCE AO VIVO: reaja AGORA, 1 frase seca e falada (ATÉ 10 PALAVRAS), com emoção "
                   "de amiga, falando com ele em 2.ª pessoa] Fatos certos: " + " ".join(textos) +
-                  " Imagens, nesta ordem: " + ", ".join(NOME_IMG.get(r, r) for r, _ in imgs) + ". Diga o porquê ou "
-                  "o como que dá para VER na imagem, com as suas palavras. Nunca invente habilidade, item ou inimigo "
+                  ((" Imagens, nesta ordem: " + ", ".join(NOME_IMG.get(r, r) for r, _ in imgs) + ". Diga o porquê ou "
+                  "o como que dá para VER na imagem, com as suas palavras.") if imgs else "") + " Nunca invente habilidade, item ou inimigo "
                   "que não está nos fatos ou na imagem. Se alguém reagiu no chat do jogo, pode citar. Se a imagem não "
                   "ajudar, reaja só ao fato. Gíria de LoL: kill, amassou, deletou, morreu. NUNCA 'abate', 'eliminação', "
-                  "'eliminou', 'garantiu'." + (" Foi ASSISTÊNCIA dele: valorize a participação (o stun, o dano, a "
+                  "'eliminou', 'garantiu'." + extra_conflito + (" Foi ASSISTÊNCIA dele: valorize a participação (o stun, o dano, a "
                   "jaula, a troca que abriu a kill), mesmo que ele tenha morrido junto; nunca diga que ele 'não pegou'."
                   if any("deu a assist" in x for x in textos) else "") + (" Ele já comemorou falando: responda à reação dele, curtinho, como "
                   "amiga do lado, sem repetir o que ele disse." if ele_falou else "") + (" Comece DIFERENTE destas suas últimas falas e não repita a estrutura: "
@@ -3527,44 +3708,213 @@ class Coach:
         try:
             await self.sessao.send_client_content(turns=types.Content(role="user", parts=partes), turn_complete=True)
             self.ultima_fala_ia = time.time()
-            evento("lance_tela", fatos=textos, atraso_s=round(atraso, 1), imagens=len(imgs),
+            evento("lance_tela", fatos=textos, atraso_s=round(atraso, 1), imagens=len(imgs), so_texto=so_texto,
                    kb=round(sum(len(i) for _, i in imgs) / 1024))
             evento("enviado", para="rita", texto="lance visto: " + " ".join(textos), completo=True)
         except Exception as e:
             evento("lance_tela", fatos=textos, erro=str(e)[:120])
 
     def voz(self, quem):
-        return (self.termometro.direcao(quem) + " ") if self.termometro else ""
+        # 22/12: a Rita leu em voz alta "(VOZ AGORA: cansada...)" na live. Sem a deixa escrita: ela já acompanha a
+        # energia do Bruno pelo áudio (REGRAS_CONVERSA "VOZ VIVA").
+        return ""
+
+    def registrar_desfecho_risco(self, p, txt, agora=None):
+        """18/12: se sair VOCÊ morreu ou VOCÊ pegou a kill em até 35 s após call de risco, grava conflito_rita em clipes.jsonl."""
+        agora = agora if agora is not None else time.time()
+        if not (txt.startswith("VOCÊ morreu") or txt.startswith("VOCÊ pegou a kill")):
+            return None
+        call = getattr(self, "ultima_call_risco", None)
+        if not call:
+            return None
+        dt_real = agora - call["quando"]
+        dt_gt = (p.gt - call["gt"]) if (getattr(p, "gt", 0) and call.get("gt")) else dt_real
+        if dt_real > 35 and dt_gt > 35:
+            self.ultima_call_risco = None
+            return None
+        marca = {
+            "hora": datetime.now().isoformat(timespec="seconds"),
+            "tipo": "conflito_rita",
+            "de_s_atras": 28,
+            "ate_s_depois": 6,
+            "tempo_de_jogo": round(getattr(p, "gt", 0) or 0),
+            "o_que": f"{call['tipo']} ({call['detalhe']}) -> {txt}",
+            "como_editar": "Short de conflito Rita x Bruno: call antes do risco + desfecho",
+            "campeao": (getattr(p, "eu", None) or {}).get("championName", ""),
+        }
+        CLIPES.parent.mkdir(parents=True, exist_ok=True)
+        with open(CLIPES, "a", encoding="utf-8") as arq:
+            arq.write(json.dumps(marca, ensure_ascii=False) + "\n")
+        self.ultimo_conflito_desfecho = (agora, call, txt)
+        self.ultima_call_risco = None
+        evento("clipe_conflito_rita", **{k: v for k, v in marca.items() if k not in ("tipo", "hora")})   # 22/12: "tipo" repetido derrubava a Rita
+        print(f"🎬 Conflito Rita x Bruno marcado ({marca['tempo_de_jogo']}s): {marca['o_que']}", flush=True)
+        return marca
+
+    def avaliar_gatilho_risco(self, p, agora=None):
+        """18/12: gatilhos proativos ANTES do desfecho (vivo e fora da base após 90 s de jogo)."""
+        agora = agora if agora is not None else time.time()
+        if not getattr(p, "dados", None) or not getattr(p, "eu", None):
+            return None
+        if p.eu.get("isDead") or getattr(p, "gt", 0) <= 90 or agora < getattr(p, "base_ate", 0):
+            return None
+        ap = (p.dados or {}).get("activePlayer", {})
+        st = ap.get("championStats", {})
+        max_hp = float(st.get("maxHealth", 0) or 0)
+        vida = (float(st.get("currentHealth", 0) or 0) / max_hp) if max_hp > 0 else 1.0
+        ouro = int(float(ap.get("currentGold", 0) or 0))
+        seq = int(getattr(p, "sequencia", 0) or 0)
+        if 0 < vida < 0.28 and agora - getattr(self, "ult_risco_vida", 0.0) >= 120:
+            pct = max(1, round(vida * 100))
+            return ("vida_baixa", f"{pct}% de vida fora da base",
+                    f"[MOMENTO DE RISCO, só informação; fale se tiver algo a dizer, do seu jeito, ou fique quieta] "
+                    f"Ele está vivo fora da base com {pct}% de vida.")
+        for nome, t in (getattr(p, "proximo", None) or {}).items():
+            faltam = t - p.gt
+            if 5 <= faltam <= 35 and ("risco_obj", nome, t) not in self.avisados:
+                pct = max(1, round(vida * 100))
+                return (("objetivo", nome, t), f"{nome} em {round(faltam)}s ({pct}% vida, {ouro} ouro)",
+                        f"[MOMENTO DE RISCO, só informação; fale se tiver algo a dizer, do seu jeito, ou fique quieta] "
+                        f"O {nome} nasce em {round(faltam)} s; ele está com {pct}% de vida e {ouro} de ouro. Você NÃO "
+                        f"sabe onde ele está no mapa (a Riot não informa).")
+        if (ouro >= 2200 or (seq >= 3 and ouro >= 1600)) and agora - getattr(self, "ult_risco_ouro", 0.0) >= 180:
+            det = f"{seq} kills seguidas e {ouro} de ouro" if seq >= 3 else f"{ouro} de ouro no bolso"
+            return ("ouro_shutdown", det,
+                    f"[MOMENTO DE RISCO, só informação; fale se tiver algo a dizer, do seu jeito, ou fique quieta] "
+                    f"Ele está fora da base com {det}.")
+        return None
+
+    def _consumir_gatilho_risco(self, chave, detalhe, agora, gt):
+        if chave == "vida_baixa":
+            self.ult_risco_vida = agora
+            tipo = "vida_baixa"
+        elif chave == "ouro_shutdown":
+            self.ult_risco_ouro = agora
+            tipo = "ouro_shutdown"
+        elif isinstance(chave, tuple) and chave[0] == "objetivo":
+            _, nome, t = chave
+            self.avisados.add(("risco_obj", nome, t))
+            self.avisados.add((nome, t))
+            tipo = f"objetivo_{nome.lower()}"
+        else:
+            tipo = str(chave)
+        self.ultima_call_risco = {"quando": agora, "gt": gt, "tipo": tipo, "detalhe": detalhe}
+        evento("call_risco", quando=agora, gt=gt, risco=tipo, detalhe=detalhe)   # 20/12: "tipo" duplicado derrubava a Rita
+
+    async def estado_vivo(self, p, agora):
+        """22/12 (registro da live: "ele tá morto" com o inimigo vivo, "Ekko tá no cinza faz tempo", "dá pra virar"
+        perdendo de lavada): a Rita respondia com fatos velhos. Uma linha curta com o AGORA entra no contexto dela
+        (sem pedir fala) sempre que muda quem está morto, o placar ou o estado dele — no máximo a cada 12 s."""
+        if self.sessao is None or not getattr(p, "dados", None) or not getattr(p, "eu", None):
+            return
+        if agora - getattr(self, "_vivo_t", 0.0) < 12:
+            return
+        try:
+            eu = p.eu
+            ap = (p.dados or {}).get("activePlayer", {})
+            st = ap.get("championStats", {})
+            mx = float(st.get("maxHealth", 0) or 0)
+            vida = round(100 * float(st.get("currentHealth", 0) or 0) / mx) if mx else 0
+            sc = eu.get("scores", {})
+            meu_time = eu.get("team")
+            mortos_ini, mortos_ali, pl = [], [], {True: 0, False: 0}
+            for q in p.dados.get("allPlayers", []):
+                mesmo = q.get("team") == meu_time
+                pl[mesmo] += int((q.get("scores") or {}).get("kills", 0) or 0)
+                if q.get("isDead") and q is not eu and q.get("summonerName") != eu.get("summonerName"):
+                    (mortos_ali if mesmo else mortos_ini).append(q.get("championName", "?"))
+            ele = ("MORTO" if eu.get("isDead") else f"vivo, {vida}% de vida")
+            chave = (eu.get("isDead"), tuple(sorted(mortos_ini)), tuple(sorted(mortos_ali)), pl[True], pl[False])
+            if chave == getattr(self, "_vivo_chave", None):
+                return
+            self._vivo_chave, self._vivo_t = chave, agora
+            linha = (f"[AGORA {int(p.gt // 60)}:{int(p.gt % 60):02d}, só informação, não precisa comentar] Ele: {ele}, "
+                     f"KDA {sc.get('kills', 0)}/{sc.get('deaths', 0)}/{sc.get('assists', 0)}, "
+                     f"{int(float(ap.get('currentGold', 0) or 0))} de ouro. Placar {pl[True]} x {pl[False]} "
+                     f"({'ganhando' if pl[True] > pl[False] + 3 else 'perdendo' if pl[False] > pl[True] + 3 else 'equilibrado'}). "
+                     f"Inimigos mortos agora: {', '.join(mortos_ini) or 'nenhum'}. "
+                     f"Aliados mortos agora: {', '.join(mortos_ali) or 'nenhum'}.")
+            await self.contexto_rito(linha)
+        except Exception as e:
+            evento("erro", onde="estado_vivo", erro=str(e)[:200])
+
+    async def processar_conflitos_rita(self, p, agora, novos):
+        # 22/12 (quadra virou "QUE PENTA FOI ESSE?"): o lance "VOCÊ fez um QUADRA KILL" é barrado pela trava e ela
+        # chutava o número. Multikill, ace e first blood entram SEMPRE no contexto (só informação, ~30 tokens).
+        fatos = [txt for _imp, txt, _emo in (novos or [])
+                 if re.search(r"double kill|triple kill|quadra kill|pentakill|multikill|\bACE\b|FIRST BLOOD", txt, re.I)]
+        if fatos and self.sessao is not None:
+            try:
+                await self.contexto_rito("[FATO DA RIOT AGORA, só informação; é o número certo]: " + " | ".join(fatos))
+            except Exception:
+                pass
+        await self.estado_vivo(p, agora)
+        for _imp, txt, _emo in novos:
+            self.registrar_desfecho_risco(p, txt, agora)
+        cand = self.avaliar_gatilho_risco(p, agora)
+        if not cand or self.sessao is None:
+            return
+        if self.alto.falando or self.rito_gerando or agora - self.ultima_voz_bruno < 1.2 or agora - self.ultima_fala_ia < 12:
+            return
+        chave, detalhe, prompt = cand
+        if await self.falar_rito(prompt, folga=0.85):
+            self._consumir_gatilho_risco(chave, detalhe, agora, p.gt)
 
     async def vigiar_rec(self, p):
-        """09/12 (Bruno): em 08/12 as 2 melhores partidas não foram gravadas. Na partida, confere o REC do OBS a cada
-        45 s até confirmar; se não estiver gravando, bipa, mostra na janela e a Rita avisa (até 3 vezes)."""
-        if self.rec_ok or not p.eu or time.time() - self.rec_checado < 45:
+        """09/12: confere REC do OBS a cada 45 s até confirmar.
+        18/12: confere também a cada 30 s se a cena do OBS ficou presa em 'Seleção' com p.gt > 10."""
+        if not p.eu:
             return
-        self.rec_checado = time.time()
+        agora = time.time()
+        checar_rec = (not self.rec_ok) and (agora - self.rec_checado >= 45)
+        checar_cena = (getattr(p, "gt", 0) > 10) and (agora - getattr(self, "cena_checada", 0.0) >= 30)
+        if not checar_rec and not checar_cena:
+            return
         import obs_status
         st = await asyncio.to_thread(obs_status.estado)
-        if st and st.get("gravando"):
-            self.rec_ok = True
-            print("🔴 REC do OBS confirmado.", flush=True)
-            return
-        if st is None and obs_aberto():
-            msg = "não consegui conferir se o OBS está gravando"
-        elif st is None:
-            msg = "o OBS está fechado, a partida não está sendo gravada"
-        else:
-            msg = "o OBS não está gravando" + (", só a live está no ar" if st.get("live") else "")
-        print(f"⚠️⚠️ REC: {msg}!", flush=True)
-        evento("rec_desligado", detalhe=msg)
-        try:
-            import winsound
-            winsound.MessageBeep(winsound.MB_ICONEXCLAMATION)
-        except Exception:
-            pass
-        if self.rec_avisos < 3 and await self.falar_rito(
-                f"[AVISO URGENTE: diga AGORA, numa frase curta e firme, sem piada] Bruno, {msg}! "
-                "Aperta o REC no OBS antes que essa partida se perca.", folga=0.95):
-            self.rec_avisos += 1
+        if checar_rec:
+            self.rec_checado = agora
+            if st and st.get("gravando"):
+                self.rec_ok = True
+                print("🔴 REC do OBS confirmado.", flush=True)
+            else:
+                if st is None and obs_aberto():
+                    msg = "não consegui conferir se o OBS está gravando"
+                elif st is None:
+                    msg = "o OBS está fechado, a partida não está sendo gravada"
+                else:
+                    msg = "o OBS não está gravando" + (", só a live está no ar" if st.get("live") else "")
+                print(f"⚠️⚠️ REC: {msg}!", flush=True)
+                evento("rec_desligado", detalhe=msg)
+                try:
+                    import winsound
+                    winsound.MessageBeep(winsound.MB_ICONEXCLAMATION)
+                except Exception:
+                    pass
+                if self.rec_avisos < 3 and await self.falar_rito(
+                        f"[AVISO URGENTE: diga AGORA, numa frase curta e firme, sem piada] Bruno, {msg}! "
+                        "Aperta o REC no OBS antes que essa partida se perca.", folga=0.95):
+                    self.rec_avisos += 1
+        if checar_cena:
+            self.cena_checada = agora
+            if st and st.get("cena") == "Seleção":
+                trocou = await asyncio.to_thread(obs_status.ir_cena, "BrunTosta")
+                st2 = await asyncio.to_thread(obs_status.estado)
+                if st2 and st2.get("cena") == "BrunTosta":
+                    print("🎬 OBS destravado por vigiar_rec: Seleção -> BrunTosta", flush=True)
+                    evento("cena_destravada", trocou=trocou)
+                else:
+                    print("⚠️⚠️ OBS PRESO NA CENA SELEÇÃO DURANTE A PARTIDA!", flush=True)
+                    evento("cena_presa_selecao", gt=round(p.gt, 1), trocou=trocou)
+                    try:
+                        import winsound
+                        winsound.MessageBeep(winsound.MB_ICONEXCLAMATION)
+                    except Exception:
+                        pass
+                    await self.falar_rito(
+                        "[AVISO URGENTE: diga AGORA em até 10 palavras, firme, sem piada] Bruno, o OBS ficou preso na "
+                        "cena Seleção com a tela do jogo preta! Muda pra cena BrunTosta!", folga=0.98)
+                    self.cena_avisos = getattr(self, "cena_avisos", 0) + 1
 
     async def falar_rito(self, texto, folga=None):
         """08/12: devolve True só se o pedido saiu de verdade (antes, trava de limite ou reconexão engoliam a fala em
@@ -3573,6 +3923,7 @@ class Coach:
             return False
         texto = girias(self.voz("rita") + texto)
         try:
+            self.turno_pedido_t = time.time()   # 22/12: resposta a pedido (chat/presente) não passa pelo juiz
             await self.sessao.send_client_content(turns=types.Content(role="user", parts=[types.Part(text=texto)]),
                                                   turn_complete=True)
         except Exception as e:
@@ -3651,12 +4002,35 @@ class Coach:
                 evento("resumo_curto", erro="Flash-Lite não respondeu")
                 continue
             resumo = novo[:900]
+            self.resumo_sessao = resumo
             try:
                 await self.contexto_rito("[MEMÓRIA CURTA: o que já rolou nesta sessão, só para você lembrar; não leia "
                                          "nem comente isto] " + resumo)
                 evento("resumo_curto", caracteres=len(resumo))
             except Exception as e:
                 evento("resumo_curto", erro=str(e)[:100])
+
+    async def pauta_bibliotecario(self):
+        """20/12: a cada 3 min o bibliotecário lê a memória inteira (cota própria) e manda pra Rita, calada, quem está
+        no chat + 2 assuntos pra puxar + 1 cuidado. É o que faz ela puxar assunto em vez de ficar muda."""
+        await asyncio.sleep(90)
+        while True:
+            try:
+                if self.sessao is not None:
+                    agora = time.time()
+                    quem = [m.get("autor") for m in list(getattr(self, "yt_hist", []))
+                            if agora - (m.get("t") or agora) < 900 and m.get("autor")]
+                    jogo = self.partida.resumo() if self.partida.dados else ""
+                    texto = await asyncio.wait_for(asyncio.to_thread(
+                        bibliotecario.pauta, getattr(self, "resumo_sessao", ""), jogo, quem[-8:]), 60)
+                    if texto:
+                        await self.contexto_rito("[PAUTA DO BIBLIOTECÁRIO: só para você; use para falar com quem está "
+                                                 "no chat e para puxar assunto nos silêncios; não leia isto em voz alta] "
+                                                 + texto[:1200])
+                        evento("pauta", caracteres=len(texto), chat=len(set(quem)))
+            except Exception as e:
+                evento("pauta", erro=str(e)[:120])
+            await asyncio.sleep(PAUTA_CADA_S)
 
     async def manter_viva(self):
         """08/12: com o caderno (menos dados na conversa) o Google derrubava a Rita por inatividade (1008) depois de
@@ -3813,6 +4187,134 @@ class Coach:
         await self.falar_rito(f"[RESUMO DO CHAT DO YOUTUBE — o Bruno pediu agora] {fatos} Responda em 1 ou 2 frases, "
                               "só com estes fatos (não invente mensagem).")
 
+    CHAT_DEIXA = re.compile(r"\b(pessoal|galera|rapaziada|gente|chat|voc[eê]s|vcs|salve|bem[- ]vind[oa]s?|"
+                            r"obrigad[oa] pel[oa]|valeu pel[oa]|quem (?:t[aá]|est[aá]) a[ií]|segue[m]? l[aá]|"
+                            r"deixa (?:o )?like|manda(?:m)? (?:a[ií] )?no chat|inscrev\w*)\b", re.I)
+
+    def _juiz_contexto(self):
+        linhas = [f"{'Bruno' if l.get('speaker') == 'Bruno' else 'Rita'}: {l['text'][:160]}" for l in _log[-8:]
+                  if l.get("speaker") in ("Bruno", "AI")]
+        agora = time.time()
+        chat = [f"{m.get('nome') or m.get('autor')}: {(m.get('texto') or '')[:100]}"
+                for m in list(getattr(self, "yt_hist", []))[-6:] if agora - float(m.get("t") or agora) < 300]
+        return ("CONVERSA RECENTE (Rita = a IA):\n" + ("\n".join(linhas) or "(nada)") +
+                "\n\nCHAT DA LIVE (últimos 5 min):\n" + ("\n".join(chat) or "(vazio)"))
+
+    def _juiz_iniciar(self):
+        """Começa o julgamento da fala do Bruno deste turno (uma vez por turno)."""
+        fala = self.texto_bruno.strip()
+        if not fala or getattr(self, "_juiz_task", None) is not None:
+            return
+        if time.time() - getattr(self, "turno_pedido_t", 0) < 12:
+            # 22/12 (Bruno: "deixou o chat na mão"): a resposta ao Zé era cortada porque o Bruno falou no mesmo turno
+            # e o juiz julgava a fala dele. Turno que nasceu de pedido (chat, presente, lance) não é julgado.
+            fut = asyncio.get_running_loop().create_future()
+            fut.set_result({"para": "pedido", "rita_fala": True, "atalho": True})
+            self._juiz_task, self._juiz_t0 = fut, time.time()
+            return
+        self._juiz_t0 = time.time()
+        if re.search(r"\brita\b", fala, re.I):   # chamou pelo nome: é com ela, sem perguntar ao juiz
+            fut = asyncio.get_running_loop().create_future()
+            fut.set_result({"para": "rita", "rita_fala": True, "atalho": True})
+            self._juiz_task = fut
+            return
+        self._juiz_task = asyncio.ensure_future(asyncio.to_thread(juiz_conversa, fala, self._juiz_contexto()))
+
+    def _juiz_veredito(self, esperar=False):
+        """None = ainda pensando (segura o áudio); True = pode falar; False = fica quieta."""
+        t = getattr(self, "_juiz_task", None)
+        if t is None:
+            return True
+        if not t.done():
+            if time.time() - self._juiz_t0 <= JUIZ_ESPERA_S:
+                return None
+            # 22/12 (Bruno: "ela ainda está falando fora de hora"): o juiz demorou e ela respondia a "O juiz foi pro".
+            # Sem veredito, fala sem o nome dela fica sem resposta (chamar "Rita" sempre passa direto).
+            if not getattr(self, "_juiz_registrado", False):
+                self._juiz_registrado = True
+                self._juiz_demorou_ok = not self._fala_pro_chat(self.texto_bruno)
+                evento("juiz", fala=self.texto_bruno.strip()[:200], para=None, rita_fala=self._juiz_demorou_ok,
+                       ms=None, demorou=True)
+            # 22/12: 31 de 81 vezes o juiz demorou (Gemini sobrecarregado) e ela calou até em pergunta de jogo.
+            # Sem veredito: decide pelo filtro rápido (nome do chat, "pessoal", "galera"...)
+            return getattr(self, "_juiz_demorou_ok", True)
+        try:
+            v = t.result() or {}
+        except Exception:
+            v = {}
+        if not getattr(self, "_juiz_registrado", False):
+            self._juiz_registrado = True
+            evento("juiz", fala=self.texto_bruno.strip()[:200], para=v.get("para"), rita_fala=v.get("rita_fala"),
+                   ms=int((time.time() - self._juiz_t0) * 1000))
+        if not v:   # juiz falhou (503/erro): filtro rápido decide
+            return not self._fala_pro_chat(self.texto_bruno)
+        return v.get("rita_fala", True) is not False
+
+    def _juiz_limpar(self):
+        self._juiz_task, self._juiz_registrado, self._juiz_demorou_ok = None, False, True
+
+    def _fala_pro_chat(self, texto):
+        """22/12 (Bruno: "se eu estiver interagindo com o público ela deve respeitar"; Sillas no chat: "acho chato a
+        Rita responder tudo que você fala"). A fala dele é com o chat quando não chama a Rita e cita alguém que escreveu
+        no chat nos últimos 10 min ou fala com o público (pessoal, galera, vocês, salve...). Aí a resposta dela não toca."""
+        t = (texto or "").strip()
+        if len(t) < 4 or re.search(r"\brita\b", t, re.I):
+            return False
+        if self.CHAT_DEIXA.search(t):
+            return True
+        agora = time.time()
+        nomes = set()
+        for m in list(getattr(self, "yt_hist", []))[-40:]:
+            if agora - float(m.get("t") or agora) > 600:
+                continue
+            for parte in re.split(r"[\s_.\-@]+", (m.get("nome") or m.get("autor") or "")):
+                if len(parte) >= 4 and not parte.isdigit():
+                    nomes.add(parte.lower())
+        baixo = t.lower()
+        return any(re.search(r"\b" + re.escape(n) + r"\b", baixo) for n in nomes)
+
+    APELIDOS = AQUI / "trabalho" / "coach_lol" / "apelidos.json"
+
+    def _apelidos(self):
+        try:
+            return json.loads(self.APELIDOS.read_text(encoding="utf-8"))
+        except Exception:
+            return {}
+
+    def _apelidos_salvar(self, d):
+        try:
+            self.APELIDOS.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+        except Exception:
+            pass
+
+    APELIDO_VOZ = re.compile(r"(?:o nome d(?:ele|ela|o|a)\s*(?:\w+\s+)?(?:é|e)|cham[ae]\s+(?:ele|ela|o|a)\s+de|"
+                             r"pode chamar (?:ele|ela|o|a)?\s*de|ele se chama|ela se chama)\s+([A-Za-zÀ-ÿ]{2,20})", re.I)
+
+    def _apelido_pela_voz(self, fala):
+        """22/12 (Bruno): "o nome dele é Zé" no microfone vale como apelido de quem está no chat. A pessoa é a citada
+        na mesma frase pelo nick ou, se ninguém foi citado, quem escreveu por último no chat (até 3 min)."""
+        try:
+            achou = self.APELIDO_VOZ.search(fala or "")
+            if not achou:
+                return
+            nome = achou.group(1)[:1].upper() + achou.group(1)[1:].lower()
+            agora, baixo = time.time(), (fala or "").lower()
+            recentes = [m for m in list(getattr(self, "yt_hist", []))[-30:]
+                        if agora - float(m.get("t") or agora) < 180 and m.get("autor")]
+            alvo = next((m["autor"] for m in reversed(recentes)
+                         if any(len(p) >= 3 and p in baixo
+                                for p in re.split(r"[\s_.\-@]+", re.sub(r"\d+", " ", m["autor"].lower())))), None)
+            alvo = alvo or (recentes[-1]["autor"] if recentes else None)
+            if not alvo or nome.lower() in ("ele", "ela", "isso"):
+                return
+            d = self._apelidos()
+            d[alvo.lower()] = nome
+            self._apelidos_salvar(d)
+            evento("apelido", autor=alvo, nome=nome, por="voz do Bruno")
+            print(f"🏷️ Apelido: {alvo} = {nome}", flush=True)
+        except Exception as e:
+            evento("erro", onde="apelido_voz", erro=str(e)[:200])
+
     def _yt_recebido(self, novas):
         self.yt_ultima_msg = time.time()
         if not hasattr(self, "yt_hist"):
@@ -3821,9 +4323,41 @@ class Coach:
         if any(msg_gringa(m.get("texto", "")) for m in novas):   # 19/11: gringo no chat -> pode responder na língua dele
             self.ingles_ate = max(getattr(self, "ingles_ate", 0), time.time() + 180)
         feitas = self._yt_ja_respondidas()      # 18/11: ao reabrir, não responde de novo o que já foi respondido
+        # 22/12: a mesma mensagem do TikTok chegava 2-3x (leitor direto + Restream + reenvio ao reconectar, cada uma com
+        # id novo) e a Rita respondia a mesma coisa em loop. Mesma rede + mesma pessoa + mesmo texto em 10 min = repetida.
+        if not hasattr(self, "chat_assin"):
+            self.chat_assin = {}
+        agora_r = time.time()
+        unicas = []
+        for m in novas:
+            # 22/12: o próprio Bruno escrevendo no chat do TikTok ("BrunTosta Host") virava mensagem de espectador e a
+            # Rita respondia "Boa, BrunTosta!". Mensagem do dono do canal não entra na fila.
+            if re.sub(r"[^a-z]", "", (m.get("autor") or "").lower()) in ("bruntosta", "brunotosta", "bruntostalol"):
+                continue
+            k = ((m.get("origem") or "youtube").lower(), (m.get("autor") or "").lower(), (m.get("texto") or "").strip().lower())
+            if m.get("tipo") not in ("presente",) and agora_r - self.chat_assin.get(k, 0) < 600:
+                continue
+            if m.get("tipo") not in ("presente",) and k[1:] in getattr(self, "chat_fechadas_k", ()):
+                continue
+            self.chat_assin[k] = agora_r
+            unicas.append(m)
+        novas = unicas
+        if not novas:
+            return
+        apelidos = self._apelidos()
         for m in novas:   # 18/11: fala "Andersonyoda", não "arroba andersonyoda seis dois zero nove"
             nome = re.sub(r"[\d_.\-]+$", "", (m.get("autor") or "").lstrip("@")).strip() or (m.get("autor") or "?").lstrip("@")
             m["nome"] = nome[:1].upper() + nome[1:]
+            # 22/12 (Bruno: "falou o nome do Zé várias vezes errado"): o zqb escreveu "meu nome é zé" e a Rita seguiu
+            # dizendo "Zqb", porque todo pedido do chat mandava o nick. Quem diz o nome fica com ele (arquivo, vale
+            # entre reaberturas e lives).
+            k = (m.get("autor") or "").lower()
+            dito = re.search(r"\bmeu nome (?:é|e|eh)\s+([A-Za-zÀ-ÿ]{2,20})", m.get("texto") or "", re.I)
+            if dito:
+                apelidos[k] = dito.group(1)[:1].upper() + dito.group(1)[1:].lower()
+                self._apelidos_salvar(apelidos)
+            if apelidos.get(k):
+                m["nome"] = apelidos[k]
         with self.yt_trava:
             self.yt_fila.extend(m for m in novas if m.get("id") not in feitas)
         if self.diretor:   # 22/11: toda mensagem fica registrada (antes só as ignoradas tinham evento)
@@ -3831,8 +4365,80 @@ class Coach:
                 if m.get("id") not in feitas:
                     self.diretor.chegou(m)
 
+    def _recuperar_chat(self, janela_s=RECUPERA_CHAT_S):
+        """20/12 (Bruno): a Rita reabriu e o chat de quem escreveu um pouco antes se perdia. Lê os registros anteriores
+        e devolve para a fila o que chegou nos últimos minutos e ainda não foi respondido/perdido/expirado."""
+        try:
+            corte = time.time() - janela_s
+            atual = str(globals().get("_EVENTOS") or "")
+            arqs = [a for a in EVENTOS_DIR.glob("eventos_*.jsonl") if a.stat().st_mtime >= corte and str(a) != atual]
+            # 22/12: o TikTok reenvia a mesma mensagem com id novo; respondida num id, voltava pela cópia e a Rita
+            # repetia a resposta a cada reabertura. Fechar também por pessoa + texto, de todos os registros de hoje.
+            arqs = sorted(set(arqs) | {a for a in EVENTOS_DIR.glob(f"eventos_{time.strftime('%Y%m%d')}_*.jsonl")
+                                       if str(a) != atual}, key=lambda x: x.stat().st_mtime)
+            recebidas, fechadas, fechadas_k, chave_de = {}, set(), set(), {}
+            for a in sorted(arqs, key=lambda x: x.stat().st_mtime):
+                for linha in a.read_text(encoding="utf-8", errors="ignore").splitlines():
+                    if '"chat_' not in linha:
+                        continue
+                    try:
+                        e = json.loads(linha)
+                    except Exception:
+                        continue
+                    tipo, i = e.get("tipo"), e.get("id")
+                    if tipo == "chat_recebido" and i:
+                        chave_de[i] = ((e.get("autor") or "").lower(), (e.get("texto") or "").strip().lower())
+                        t = datetime.fromisoformat(e["hora"]).timestamp()
+                        if t >= corte:
+                            recebidas[i] = {"id": i, "autor": e.get("autor") or "?", "texto": e.get("texto") or "", "t": t,
+                                            "super": False, "tipo": "comentario", "membro_novo": False, "moderador": False,
+                                            "origem": e.get("origem") or "youtube"}
+                    elif tipo in ("chat_respondido", "chat_perdido", "chat_expirado") and i:
+                        fechadas.add(i)
+                        if chave_de.get(i):
+                            fechadas_k.add(chave_de[i])
+                        if e.get("autor") and e.get("pergunta"):
+                            fechadas_k.add((e["autor"].lower(), e["pergunta"].strip().lower()))
+            feitas = self._yt_ja_respondidas()
+            # 22/12: o TikTok, ao reconectar, reenvia as últimas mensagens; as já respondidas hoje não entram de novo
+            self.chat_fechadas_k = fechadas_k
+            vistos_k, volta = set(), []
+            for i, m in recebidas.items():
+                k = (m["autor"].lower(), m["texto"].strip().lower())
+                if i in fechadas or i in feitas or k in fechadas_k or k in vistos_k or "presente" in m["texto"]:
+                    continue
+                vistos_k.add(k)
+                volta.append(m)
+            if volta:
+                volta.sort(key=lambda m: m["t"])
+                self._yt_recebido(volta)
+                evento("chat_recuperado", n=len(volta), autores=sorted({m["autor"] for m in volta})[:10])
+                print(f"💬 Chat recuperado depois de reabrir: {len(volta)} mensagem(ns) sem resposta voltaram pra fila.", flush=True)
+        except Exception as e:
+            print(f"⚠️ Recuperar chat falhou: {e}", flush=True)
+
     def _yt_status(self, s):
         self.yt_status = s
+
+    # 22/12 (Bruno: boas-vindas repetidas): quem já foi recebido hoje fica num arquivo do dia, para a Rita não
+    # receber a mesma pessoa de novo toda vez que reabre (hoje ela reabriu 5 vezes).
+    def _vistos_arq(self):
+        return AQUI / "trabalho" / "coach_lol" / f"vistos_{datetime.now():%Y%m%d}.json"
+
+    def _vistos_carregar(self):
+        try:
+            d = json.loads(self._vistos_arq().read_text(encoding="utf-8"))
+            self.yt_vistos.update(d.get("chat", []))
+            self.tt_saudados.update(d.get("tiktok", []))
+        except Exception:
+            pass
+
+    def _vistos_salvar(self):
+        try:
+            self._vistos_arq().write_text(json.dumps({"chat": sorted(self.yt_vistos), "tiktok": sorted(self.tt_saudados)},
+                                                     ensure_ascii=False), encoding="utf-8")
+        except Exception:
+            pass
 
     def _tt_status(self, s):
         self.tt_status = s
@@ -3846,18 +4452,55 @@ class Coach:
         espectador e responde com humor; em luta, ignora. Super chat tem prioridade; mensagem velha é descartada."""
         if not YT_CHAT:
             return
-        try:
-            from chat_youtube import ChatYouTube
-            ChatYouTube(self._yt_recebido, self._yt_status).iniciar()
+        self._recuperar_chat()
+        # 22/12 (Bruno): YouTube, Twitch, Kick e TikTok são lidos por processos à parte (workers_chat.py) e chegam aqui pelo
+        # barramento local. A Rita não gasta cota nem conecta em rede nenhuma. COACH_LIVE_BARRAMENTO=0 volta ao jeito antigo.
+        self.tt_entraram, self.tt_saudados, self.ultimo_salve_tt = [], set(), 0.0
+        self._vistos_carregar()
+        self.tt_status, self.tt_status_dito = "", ""
+        pelo_barramento = False
+        if os.environ.get("COACH_LIVE_BARRAMENTO", "1") != "0":
+            try:
+                from barramento_chat import ClienteChat, garantir_workers
+                if await asyncio.to_thread(garantir_workers):
+                    def _status(rede, s):
+                        {"youtube": self._yt_status, "tiktok": self._tt_status}.get(rede, lambda t: print(f"💜 {t}", flush=True))(s)
+                    self.barramento = ClienteChat("rita", self._yt_recebido, self._tt_entrou, _status).iniciar()
+                    pelo_barramento = True
+                    print(">>> Chat: lendo do barramento local.", flush=True)
+            except Exception as e:
+                print(f"⚠️ Barramento do chat: {e}", flush=True)
+            if not pelo_barramento:
+                print("⚠️ Workers do chat não abriram: a Rita vai ler direto, como antes.", flush=True)
+        if not pelo_barramento:
+            try:
+                from chat_youtube import ChatYouTube
+                ChatYouTube(self._yt_recebido, self._yt_status).iniciar()
+            except Exception as e:
+                print(f"⚠️ Chat do YouTube desligado: {e}", flush=True)
+            try:   # 19/11: chat da live do TikTok (LIVE Studio, sem chave): comentários, presentes, quem entra
+                from chat_tiktok import ChatTikTok
+                self.tiktok = ChatTikTok(self._yt_recebido, self._tt_entrou, self._tt_status)
+                self.tiktok.iniciar()
+            except Exception as e:
+                print(f"⚠️ Chat do TikTok desligado: {e}", flush=True)
+            try:   # 20/12 (Bruno: "pode fazer ela ler todos"): Twitch e Kick lidos direto, sem chave (chat_twitch_kick.py)
+                from chat_twitch_kick import ChatTwitchKick
+                ChatTwitchKick(self._yt_recebido, lambda s: print(f"💜 {s}", flush=True)).iniciar()
+            except Exception as e:
+                print(f"⚠️ Chat da Twitch/Kick desligado: {e}", flush=True)
+        try:   # 18/12: chat unificado do Restream (Kick, Twitch...); YouTube e TikTok continuam pelos leitores diretos
+            from chat_restream import ChatRestream
+            ChatRestream(self._yt_recebido, lambda s: print(f"🔁 {s}", flush=True)).iniciar()
         except Exception as e:
-            print(f"⚠️ Chat do YouTube desligado: {e}", flush=True)
-        try:   # 19/11: chat da live do TikTok (LIVE Studio, sem chave): comentários, presentes, quem entra
-            from chat_tiktok import ChatTikTok
-            self.tt_entraram, self.tt_saudados, self.ultimo_salve_tt = [], set(), 0.0
-            self.tt_status, self.tt_status_dito = "", ""
-            ChatTikTok(self._yt_recebido, self._tt_entrou, self._tt_status).iniciar()
+            print(f"⚠️ Chat do Restream desligado: {e}", flush=True)
+        # 22/12: aqui havia um 2.º ChatTwitchKick igual ao de cima (cada mensagem da Twitch/Kick chegava 2x). Tirado.
+        try:   # 22/12: chat do Instagram lido pela tela (captura no OBS + Gemini Flash-Lite), sem API da Meta
+            from chat_instagram_tela import ChatInstagramTela
+            ChatInstagramTela(self._yt_recebido, self._tt_entrou, lambda s: print(f"📸 {s}", flush=True),
+                              GEMINI_KEY).iniciar()
         except Exception as e:
-            print(f"⚠️ Chat do TikTok desligado: {e}", flush=True)
+            print(f"⚠️ Chat do Instagram desligado: {e}", flush=True)
         while True:
             await asyncio.sleep(1)
             agora = time.time()
@@ -3877,6 +4520,7 @@ class Coach:
                 print(f">>> {self.tt_status}", flush=True)
                 evento("tiktok", status=self.tt_status)
                 await self.contexto_rito(f"[CHAT DO TIKTOK] status: {self.tt_status}")
+            await self._plateia(agora)
             if getattr(self, "tt_entraram", None) and await self._salve_tiktok(agora):
                 continue
             with self.yt_trava:
@@ -3918,33 +4562,52 @@ class Coach:
             if self.diretor and self.diretor.em_curso:
                 continue                                  # 22/11: um pedido do chat por vez (espera o resultado)
             intervalo = YT_INTERVALO_PERGUNTA if perguntas else (YT_INTERVALO / 2 if especial else YT_INTERVALO)
-            if not retry and agora - self.ultima_yt < intervalo:
+            # 22/12 (Bruno: "tô ganhando presente e a Rita não fala nada, agradecer é o principal objetivo dela"):
+            # a rosa do Jamal esperou 45 s porque o Bruno falava sem parar. Presente/super pula o intervalo e a calma do
+            # jogo: só espera ela terminar a fala atual e 1,5 s de silêncio dele.
+            # 22/12 (Bruno: "ela precisa se despedir das pessoas quando dizem que vão sair"): despedida também é urgente,
+            # senão a pessoa já foi quando ela responde (o "bom jogo, depois volto" do Zé se perdeu na fila)
+            urgente = lambda x: x.get("super") or x.get("tipo") == "presente" or self.DESPEDIDA.search(x.get("texto") or "")
+            presente_na_fila = any(urgente(x) for x in fila)
+            if not retry and not presente_na_fila and agora - self.ultima_yt < intervalo:
                 continue
             p = self.partida
             calmo = self.pode_falar_automatico(p, agora, freio=False) if p.dados else (agora - self.ultima_voz_bruno > 3)
             ocupado = (self.alto.falando or self.rito_gerando
                        or (self.narrador and (self.narrador.gerando or agora < self.narrador.falando_ate)))
-            if not calmo or ocupado or agora - self.ultima_voz_bruno < 4:
+            if presente_na_fila:
+                if ocupado or agora - self.ultima_voz_bruno < 1.5:
+                    continue
+            elif agora < getattr(self, "lance_ate", 0.0):
+                continue                                  # 22/12: Flash, ult, kill ou morte agora: a reação vem antes do chat
+            elif not calmo or ocupado or agora - self.ultima_voz_bruno < 4:
                 continue
             # ordem: comando > super chat > membro novo > chamou alguém pelo nome > pergunta guardada (no silêncio)
             # > recém-chegado > a mais nova
             silencio = agora - self.ultima_voz_bruno > 8
             m = (next((x for x in fila if x["texto"].startswith("!")), None)
                  or (retry[0] if retry else None)
-                 or next((x for x in fila if x.get("super")), None) or next((x for x in fila if x.get("membro_novo")), None)
+                 or next((x for x in fila if urgente(x)), None) or next((x for x in fila if x.get("membro_novo")), None)
                  or next((x for x in reversed(fila) if quem_chamou(x["texto"])), None)
                  or (perguntas[0] if perguntas else None)
                  or next((x for x in fila if x["autor"] not in self.yt_vistos), None) or fila[-1])
             with self.yt_trava:
                 self.yt_fila = [x for x in self.yt_fila if x["id"] != m["id"]]
             self.ultima_yt = agora
+            if agora - (m.get("t") or agora) > CHAT_VALIDADE_S and not m.get("super") and not m.get("tipo") == "presente":
+                # 22/12: passou da hora (adiada pela trava de limite, fala cortada, Rita reaberta): não responde mais
+                evento("chat_expirado", id=m.get("id"), autor=m.get("autor"), idade_s=round(agora - m["t"]))
+                self._yt_marcar(m["id"])
+                continue
             if m["texto"].startswith("!") or not self.diretor:
                 self._yt_marcar(m["id"])      # 22/11: com o diretor, "respondida" só quando o áudio TOCA
             if m["texto"].startswith("!"):
                 await self.comando_chat(m)
                 continue
             novo = m["autor"] not in self.yt_vistos and not m.get("retry")
-            self.yt_vistos.add(m["autor"])
+            if m["autor"] not in self.yt_vistos:
+                self.yt_vistos.add(m["autor"])
+                self._vistos_salvar()
             chamado = primeiro_chamado(m["texto"])
             if self.diretor and TRIO and self.narrador:
                 quem = self.diretor.quem_responde(m, chamado, self.proximo_yt)
@@ -3972,39 +4635,109 @@ class Coach:
                 # 18/11: pergunta guardada lida no silêncio: diz quem perguntou e o quê, depois responde
                 jeito += (f" Essa pergunta ficou guardada: comece lendo em voz alta (\"O {m['nome']} perguntou: ...\") "
                           "e depois responda.")
+            if bibliotecario:   # 20/12: o que a Rita já sabe dele (ficha pronta, sem esperar a IA)
+                try:
+                    fic = bibliotecario.ficha_rapida(m.get("autor") or "")
+                    # 22/12 (Sillas: "10x perguntando do combo"): a ficha entra só na 1.ª conversa com a pessoa nesta
+                    # sessão; depois ela já tem a conversa no contexto
+                    ja = self.__dict__.setdefault("ficha_usada", set())
+                    if fic and (m.get("autor") or "").lower() in ja:
+                        fic = ""
+                    ja.add((m.get("autor") or "").lower())
+                    if fic:
+                        jeito += f" O QUE VOCÊ JÁ SABE DELE (memória, use só se encaixar, sem ler a ficha e sem voltar num assunto que você já puxou com ele hoje): {fic}"
+                except Exception:
+                    pass
             if self.diretor and m.get("retry"):
                 jeito += diretor_chat.prompt_nova_tentativa(m)
             if m.get("outros"):
                 jeito += f" ({', '.join(m['outros'][:4])} mandaram a mesma coisa: pode citar todo mundo junto.)"
             if CONVERSA_LIVRE:   # 22/11 (Bruno): sem limite de palavras/assunto; o momento da partida decide o tamanho
-                pedido = (f"[CHAT DO {'TIKTOK' if tiktok else 'YOUTUBE'}"
+                pedido = (f"[CHAT DO {(m.get('origem') or 'youtube').upper()}"
                           f"{' | SUPER CHAT' if m.get('super') and not tiktok else ''}] O espectador \"{m['nome']}\" "
-                          f"escreveu: \"{m['texto']}\". {jeito} Fale com ele diretamente, do seu jeito. Qualquer assunto "
+                          f"escreveu há {int(agora - (m.get('t') or agora))} s: \"{m['texto']}\". {jeito} Fale com ele diretamente, do seu jeito. Qualquer assunto "
                           "vale (LoL, filme, livro, tecnologia, vida...). Tamanho conforme a pergunta e o momento: "
                           f"{'o momento está tranquilo, pode desenvolver se a pergunta pedir' if (not p.dados or silencio) else 'responda curto agora, a partida pede atenção'}."
-                          "Pode discordar, dar opinião, perguntar de volta. Se não souber, diga. Se o assunto não "
+                          "Pode discordar, dar opinião. Se não souber, diga. Se o assunto não "
                           "couber na live, diga isso com educação em uma frase e puxe outro tema (nada de ficar mudo).")
             else:
-                pedido = (f"[CHAT DO {'TIKTOK' if tiktok else 'YOUTUBE'}"
+                pedido = (f"[CHAT DO {(m.get('origem') or 'youtube').upper()}"
                           f"{' | SUPER CHAT' if m.get('super') and not tiktok else ''}] O espectador \"{m['nome']}\" "
                           f"escreveu: \"{m['texto']}\". {jeito} Fale com ele diretamente, com humor, do seu jeito, em 1 ou "
                           "2 frases curtas (15 a 25 palavras). Se for spam ou ofensa, não responda nada.")
-            print(f"{'🎵 TikTok' if tiktok else '📺 YouTube'} ({quem}): {m['nome']}: {m['texto'][:80]}", flush=True)
+            if not m.get("_impresso"):   # 22/12: a mesma mensagem aparecia 8x na tela a cada nova tentativa (trava)
+                m["_impresso"] = True
+                print(f"{'🎵 TikTok' if tiktok else '📺 ' + (m.get('origem') or 'youtube').capitalize()} ({quem}): {m['nome']}: {m['texto'][:80]}", flush=True)
             registrar("YOUTUBE", m["texto"], p.gt, autor=m["autor"], respondido_por=quem)
             lembrete = f"[Chat do YouTube, só para você saber] {m['nome']} escreveu: {m['texto']}"
-            if self.diretor:
-                self.diretor.despachado(m, quem)
             if quem == "gomes":
+                if self.diretor:
+                    self.diretor.despachado(m, quem)
                 self.narrador.responder("Responda: " + pedido)
                 await self.contexto_rito(lembrete)          # a outra IA também fica sabendo da conversa
             else:
-                await self.falar_rito(pedido)
-                if self.narrador:
-                    self.narrador.contexto(lembrete)
+                # 20/12: 44 de 67 mensagens nunca chegaram na Rita (trava de limite) e o diretor contava a fala
+                # seguinte dela PRO BRUNO como resposta ao espectador. Agora o chat tem a folga de kill/morte e só
+                # conta como despachado se saiu de verdade; se não saiu, volta pra fila e tenta de novo.
+                if await self.falar_rito(pedido, folga=1.0 if (m.get("super") or m.get("tipo") == "presente" or self.DESPEDIDA.search(m.get("texto") or "")) else FOLGA_CHAT):
+                    if self.diretor:
+                        self.diretor.despachado(m, quem)
+                    if self.narrador:
+                        self.narrador.contexto(lembrete)
+                else:
+                    evento("chat_adiado", id=m.get("id"), autor=m.get("autor"), motivo="trava de limite/sem sessão")
+                    with self.yt_trava:
+                        self.yt_fila.insert(0, m)
+                    self.ultima_yt = agora - intervalo + 5   # tenta de novo em ~5 s
+
+    DESPEDIDA = re.compile(r"\b(tchau|fui|flw|falou galera|vou (?:ir|nessa|sair|dormir|trabalhar|embora|almo[cç]ar|jantar)|"
+                           r"depois volto|volto (?:mais tarde|depois|a[ií])|at[ée] (?:mais|logo|amanh[ãa]|a pr[óo]xima)|boa noite)\b", re.I)
+
+    async def _plateia(self, agora):
+        """22/12 (Bruno: "Zé saiu e ainda está falando com ele"; "quando não tiver muita gente ela pode falar mais pra
+        atrair público"). A Rita não sabia quem ainda estava na live nem quantos assistiam. Uma linha de estado
+        (só informação) sempre que muda; com a live quase vazia e tudo quieto, de vez em quando ela recebe a deixa
+        de puxar conversa — ela decide se fala."""
+        if self.sessao is None or agora - getattr(self, "_plateia_t", 0) < 45:
+            return
+        self._plateia_t = agora
+        try:
+            ultima = {}
+            for m in list(getattr(self, "yt_hist", []) or []):
+                if m.get("autor") and m.get("t"):
+                    ultima[m["autor"]] = m
+            nome = lambda m: m.get("nome") or m["autor"]
+            foram = sorted(nome(m) for m in ultima.values()
+                           if self.DESPEDIDA.search(m.get("texto") or "") and agora - m["t"] < 1800)
+            ativos = sorted(nome(m) for m in ultima.values()
+                            if agora - m["t"] < 360 and not self.DESPEDIDA.search(m.get("texto") or ""))
+            vendo = getattr(getattr(self, "tiktok", None), "espectadores", None)
+            vazia = (vendo is not None and vendo <= 5) and not ativos
+            chave = (vendo, tuple(ativos), tuple(foram))
+            if chave != getattr(self, "_plateia_chave", None):
+                self._plateia_chave = chave
+                linha = (f"[LIVE AGORA, só informação] "
+                         + (f"TikTok: {vendo} assistindo. " if vendo is not None else "")
+                         + f"Escreveram no chat nos últimos minutos: {', '.join(ativos) or 'ninguém'}. "
+                         + (f"Já se despediram e foram embora: {', '.join(foram)} (não estão mais aqui). " if foram else "")
+                         + ("Live quase vazia: quem passa só fica se tiver conversa rolando." if vazia else ""))
+                await self.contexto_rito(linha)
+                evento("plateia", vendo=vendo, ativos=ativos, foram=foram)
+            if (vazia and agora - getattr(self, "_puxa_t", 0) > 150 and agora - self.ultima_voz_bruno > 15
+                    and agora - self.ultima_fala_ia > 40 and not self.rito_gerando):
+                self._puxa_t = agora
+                await self.falar_rito("[LIVE QUASE VAZIA, só informação] Tem pouca gente e o chat está parado. Se tiver "
+                                      "algo bom pra puxar com o Bruno (o jogo, o dia dele, algo que rolou na live), "
+                                      "fala; quem chegar agora fica se a conversa estiver viva. Se não tiver nada bom, "
+                                      "fica quieta.", folga=FOLGA_AUTO)
+        except Exception as e:
+            evento("erro", onde="plateia", erro=str(e)[:200])
 
     async def _salve_tiktok(self, agora):
         """19/11: quem entrou na live do TikTok ganha um salve pelo nome (até 3 nomes juntos, 1 salve a cada 45 s)."""
-        if agora - self.ultimo_salve_tt < 45 or self.sessao is None:
+        # 22/12 (Bruno: boas-vindas repetitivas): era 1 salve forçado a cada 45 s; agora no máximo a cada 4 min e é
+        # só informação (ela decide se fala)
+        if agora - self.ultimo_salve_tt < 240 or self.sessao is None:
             return False
         p = self.partida
         calmo = self.pode_falar_automatico(p, agora, freio=False) if p.dados else (agora - self.ultima_voz_bruno > 3)
@@ -4014,16 +4747,21 @@ class Coach:
             return False
         nomes, self.tt_entraram = self.tt_entraram[:3], self.tt_entraram[3:]
         self.tt_saudados.update(nomes)
+        self._vistos_salvar()
         self.ultimo_salve_tt = agora
         quem = self.proximo_yt if (TRIO and self.narrador) else "rito"
         self.proximo_yt = "gomes" if self.proximo_yt == "rito" else "rito"
         lista = ", ".join(nomes)
         evento("tiktok_salve", nomes=nomes, quem=quem)
         print(f"🎵 TikTok ({quem}): salve para {lista}", flush=True)
-        await self._falar_um(quem, f"[TIKTOK | ENTRARAM NA LIVE] Dê um salve curto e animado, pelo nome, para quem acabou "
-                                   f"de chegar na live do TikTok: {lista}. Uma frase só (até 15 palavras). Se o nome for "
-                                   "estranho, simplifique; se parecer ofensa, não fale o nome.",
-                             f"[Chat do TikTok, só para você saber] Entraram na live: {lista}")
+        nomes_todos = nomes + self.tt_entraram
+        self.tt_saudados.update(nomes_todos)
+        self.tt_entraram = []
+        self._vistos_salvar()
+        lista = ", ".join(nomes_todos[:6]) + (f" e mais {len(nomes_todos) - 6}" if len(nomes_todos) > 6 else "")
+        await self.falar_rito(f"[LIVE, só informação] Entraram na live (TikTok/Instagram) nos últimos minutos: {lista}. Se "
+                              "quiser, receba quem chegou do seu jeito (todos juntos, numa frase); se o momento não "
+                              "pede ou você está no meio de outro assunto, fique quieta.", folga=0.7)
         return True
 
     async def _espectadores_calados(self, agora):
@@ -4086,24 +4824,25 @@ class Coach:
         self.proximo_yt = "gomes" if self.proximo_yt == "rito" else "rito"
         if chegou:
             novos = alvo - saudados
-            pedido = (f"[LIVE DO YOUTUBE | CHEGOU GENTE] Chegou {'mais ' if saudados else ''}{novos} pessoa(s): agora são {alvo} assistindo. O YouTube não mostra o nome de quem só "
-                      "assiste: dê boas-vindas em UMA frase curta para quem acabou de chegar, sem inventar nome, e "
-                      "convide a dizer oi ou de onde está assistindo no chat. Até 20 palavras, do seu jeito, sem fórmula.")
+            # 22/12 (Bruno: "da boas vindas repetitivamente" / "a Rita não é um script"): virou informação; ela decide.
+            pedido = (f"[LIVE DO YOUTUBE, só informação] Agora são {alvo} assistindo (eram {saudados}). O YouTube não "
+                      "mostra o nome de quem só assiste. Se quiser, fale com quem chegou do seu jeito; se você já "
+                      "recebeu gente há pouco ou o momento não pede, fique quieta.")
             if pico:
-                pedido += (f" É o recorde desta live ({n} ao mesmo tempo): comemore curtinho e peça o like de um jeito "
-                           "leve e engraçado, sem implorar. Até 30 palavras no total.")
+                pedido += f" É o recorde desta live ({n} ao mesmo tempo)."
             tipo = "chegou"
         else:
-            pedido = (f"[LIVE DO YOUTUBE | GENTE ASSISTINDO CALADA] Tem {n} pessoa(s) assistindo e ninguém comenta há "
-                      "alguns minutos. Fale direto com quem está assistindo ('você que tá aí assistindo'), sem inventar "
-                      "nome, em 1 ou 2 frases curtas: OU uma pergunta ligada ao momento da partida ('que item você faria "
-                      "agora?', 'essa luta vale?'), OU lembre que dá pra falar com " + ("vocês digitando exclamação Rita ou "
-                      "exclamação Gomes" if TRIO else "você digitando exclamação Rita") + " no chat. Varie, nunca repita o convite anterior, não implore. Até 25 palavras.")
+            pedido = (f"[LIVE DO YOUTUBE, só informação] Tem {n} pessoa(s) assistindo e ninguém comenta há alguns "
+                      "minutos. Se tiver vontade, puxe quem está assistindo do seu jeito; se não, fique quieta.")
             tipo = "convite"
         # 08/12 (Bruno teve que lembrar a Rita de saudar): saudação tem folga de kill (0,85) e a conta de saudados só
         # anda se a fala SAIU. Se a trava de limite/reconexão segurar, fica pendente para a próxima janela calma.
-        foi = await self._falar_um(quem, pedido, f"[Live do YouTube, só para você saber] {n} assistindo; o outro coach "
-                                                 "falou com quem está assistindo calado.", folga=0.85)
+        # 22/12: sem o "não fique calada" do _falar_um — aqui é só informação e ela pode ficar quieta
+        if quem == "rito":
+            foi = await self.falar_rito(pedido, folga=0.85)
+        else:
+            foi = await self._falar_um(quem, pedido, f"[Live do YouTube, só para você saber] {n} assistindo; o outro coach "
+                                                     "falou com quem está assistindo calado.", folga=0.85)
         evento("youtube_espectadores_fala", motivo=tipo, n=n, quem=quem, enviado=bool(foi))
         print(f"👀 Espectadores ({quem}): {tipo}, {n} assistindo{'' if foi else ' (segurado, tenta de novo)'}",
               flush=True)
@@ -4324,6 +5063,7 @@ class Coach:
         if self.sessao is None or not self.cabe_fala_auto():
             return
         self.ultima_fala_ia = time.time()
+        self.turno_pedido_t = time.time()
         self.turno_controlado = True
         texto = girias(self.voz("rita") + texto)
         try:
@@ -4516,9 +5256,9 @@ class Coach:
             self.ultimo_aviso_mortos = agora      # 19/11: no máximo 1 vez a cada 3 min (antes: 4x em 2 min)
             self.fila_lances.append((70, "Temos dois ou mais inimigos mortos. Diga o melhor próximo objetivo usando os dados reais.", agora, 2))
         for nome, t in p.proximo.items():
-            if t - 30 <= p.gt < t - 5 and (nome, t) not in self.avisados:
+            if 5 <= (t - p.gt) <= 35 and (nome, t) not in self.avisados and ("risco_obj", nome, t) not in self.avisados:
                 self.avisados.add((nome, t))
-                self.fila_lances.append((65, f"O {nome} nasce em 30 segundos. Dê uma orientação curta de preparação.", agora, 2))
+                self.fila_lances.append((65, f"O {nome} nasce em {round(t - p.gt)} s. Tome partido em até 10 palavras: lutar ou largar.", agora, 2))
 
         # 24/11: lance velho, ou que chegou antes de o Bruno falar de outra coisa, perdeu o contexto
         self.fila_lances = [l for l in self.fila_lances if agora - l[2] < 20 and l[2] > self.ultima_voz_bruno]
@@ -4581,7 +5321,7 @@ class Coach:
             await self.avisar(f"[JOGO SEGURO | jogador {seguro}] {txt}")
             return
 
-        if (self.sessao is not None and pode_retomar_assunto(
+        if (ASSUNTO_EM_PARTIDA and self.sessao is not None and pode_retomar_assunto(
                 self.assunto_ativo, seguro, agora, self.ultima_assunto,
                 self.ultima_voz_bruno, self.ultima_fala_ia)):
             self.ultima_assunto = agora
@@ -4752,11 +5492,19 @@ class Coach:
                     print(f">>> Conectado: {modelo} | voz {VOZ}" + (" (retomado)" if retomada else ""), flush=True)
                     evento("conexao", quem="rita", modelo=modelo, retomada=retomada)
                     janela("Rita Gomes AO VIVO", f"Conectado ({modelo}). Pode chamar: \"e aí, doido?\"")
-                    recentes = [f"[{l['speaker']}]: {l['text'][:160]}" for l in _log[-10:]
-                                if l.get("speaker") in ("Bruno", "AI", "GOMES")]
+                    # 22/12 (Bruno: "a Rita precisa entender contexto"): a sessão caiu 2x (1008, sessão expirada) e
+                    # ela voltou inventando ("lembrando daquele papo"). Agora volta com mais conversa, o chat recente e
+                    # o estado do jogo na hora.
+                    recentes = [f"[{l['speaker']}]: {l['text'][:200]}" for l in _log[-24:]
+                                if l.get("speaker") in ("Bruno", "AI", "GOMES")][-16:]
+                    self._vivo_chave = None          # força a linha [AGORA] logo em seguida
                     if not retomada and recentes:   # 18/11: voltou sem memória: conta o que vinha rolando
+                        chat = [f"{m.get('nome') or m.get('autor')}: {m.get('texto', '')[:120]}"
+                                for m in list(getattr(self, "yt_hist", []))[-6:]]
                         await self.contexto_rito("[A conexão caiu e voltou. Conversa recente, só para você saber; "
-                                                 "AI = você]: " + " | ".join(recentes))
+                                                 "AI = você. Não diga que caiu, siga o assunto como se nada tivesse "
+                                                 "acontecido, e não invente o que não está aqui]: " + " | ".join(recentes)
+                                                 + ((" || Últimas do chat: " + " | ".join(chat)) if chat else ""))
                     await self.receber()
                     evento("queda", quem="rita", modelo=modelo, erro="o Gemini pediu para reconectar (go_away)")
             except Exception as e:
@@ -4853,6 +5601,8 @@ class Coach:
             if MEMORIA_LEVE and not TRIO:
                 extras.append(self.memoria_curta())
             extras.append(self.manter_viva())
+            if bibliotecario:
+                extras.append(self.pauta_bibliotecario())
             if getattr(self, "escuta_time", None):
                 extras.append(self.cuidar_time())
             await asyncio.gather(self.sessoes(), self.enviar_mic(), self.acompanhar(),

@@ -42,8 +42,20 @@ def salvar_catalogo(c):
     CATALOGO.write_text(json.dumps(c, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
+def _duracao(p):
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(p)],
+                       capture_output=True, text=True)
+    try:
+        return float(r.stdout.strip())
+    except ValueError:
+        return 0.0
+
+
 def _ffmpeg_norm(entrada, destino, extra=""):
-    af = "silenceremove=start_periods=1:start_threshold=-50dB," + (extra + "," if extra else "") + "loudnorm=I=-16:TP=-1"
+    # 18/12: loudnorm erra em som curto (< 3 s: mede pouca coisa e bombeia); SFX curto usa só o limitador em -1 dBFS.
+    # O nível final de cada som ainda passa por _norm() na mixagem.
+    final = "alimiter=limit=0.891:level=false" if _duracao(entrada) < 3.0 else "loudnorm=I=-16:TP=-1"
+    af = "silenceremove=start_periods=1:start_threshold=-50dB," + (extra + "," if extra else "") + final
     r = subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(entrada), "-af", af,
                         "-ar", str(SR), "-ac", "2", str(destino)], capture_output=True, text=True)
     if r.returncode:
@@ -228,7 +240,15 @@ def s_record_scratch():         # substituto de "record scratch": ruído ressona
     return _estereo(x, 0.1)
 
 
+def s_freeze_click():            # 18/12: congela a imagem + círculo no detalhe (replay do detalhe decisivo, ref. Mewse 15/12)
+    t = _t(0.22)
+    clique = _hp(np.random.default_rng(7).standard_normal(len(t)), 2500) * np.exp(-t * 90)
+    tom = np.sin(2 * np.pi * 1800 * t) * np.exp(-t * 28) * 0.5
+    return _estereo(_sala(clique * 0.8 + tom, 0.2, 0.15), 0.05)
+
+
 SINTETIZADOS = {
+    "freeze_click": s_freeze_click,
     "ui_pop": s_ui_pop, "whoosh_fast": s_whoosh_fast, "counter_tick": s_counter_tick,
     "lol_ping_danger": s_alerta_perigo, "lol_ping_missing": s_ping_interrogacao, "vine_boom": s_boom_grave,
     "level_up_ding": s_level_up_ding, "record_scratch": s_record_scratch,
@@ -262,6 +282,7 @@ REGRAS = {
     "ON_FULLCAM_CUT": [("record_scratch", -3.0)],
     "ON_OPTIMISM_FLASH": [("level_up_ding", -2.0)],
     "ON_DRAMATIC_ZOOM": [("vine_boom", -2.0)],
+    "ON_FREEZE_CIRCLE": [("freeze_click", -2.0)],
 }
 
 

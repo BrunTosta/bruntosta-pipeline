@@ -218,6 +218,19 @@ def tratamento_esqueleto(pasta):
     return arq
 
 
+def recortar_rosto(foto, pasta):
+    """18/12: recorta o Bruno do quadro da webcam (fundo transparente) com rembg birefnet-portrait; None se falhar."""
+    try:
+        from PIL import Image
+        from rembg import new_session, remove
+        out = Path(pasta) / "rosto_recortado.png"
+        remove(Image.open(foto).convert("RGB"), session=new_session("birefnet-portrait")).save(out)
+        return str(out)
+    except Exception as e:
+        print(f"  recorte do rosto falhou ({str(e)[:80]}); usando a foto inteira")
+        return None
+
+
 # ------------------------------------------------------------------ embalagem (títulos, textos, miniaturas)
 def embalar(video, fatos, tipo="short", rosto=None, n_mini=2):
     pasta = pasta_de(video)
@@ -247,6 +260,15 @@ Escreva APENAS um JSON válido (sem markdown) com:
         emb["titulos_rejeitados_riot"] = [t for t in emb["titulos"] if fatos_riot.checar_texto(t, fatos["_riot_arquivo"])]
         emb["titulos"] = [t for t in emb["titulos"] if t not in emb["titulos_rejeitados_riot"]]
 
+    # 18/12 (B10 blindado): títulos que quebram a embalagem saem antes da conferência do Gemini
+    import textos as _tx
+    emb["titulos_rejeitados_b10"] = {t: _tx.validar_embalagem_b10(t, "", "", tipo) for t in emb["titulos"]
+                                     if _tx.validar_embalagem_b10(t, "", "", tipo)}
+    emb["titulos"] = [t for t in emb["titulos"] if t not in emb["titulos_rejeitados_b10"]]
+    for m in emb.get("miniaturas", []):
+        m["b10"] = [x for x in _tx.validar_embalagem_b10(emb["titulos"][0] if emb["titulos"] else "", m.get("texto", ""), "", "short")
+                    if x.startswith("capa")]
+
     # Gemini (que pode ver o vídeo) confere fidelidade e escolhe os 2 melhores títulos
     leve = copia_leve(video, pasta)
     try:
@@ -256,14 +278,19 @@ Responda JSON: {{"avaliacao": [{{"titulo": "...", "fiel": true/false, "motivo": 
 o melhor primeiro]}}""", arquivos=[leve], json_saida=True, timeout=600 if tipo == "longo" else 300,
                              tarefa=f"titulos:{pasta.name}", media_baixa=(tipo == "longo"))
         emb["avaliacao_titulos"] = json.loads(txt_g)
+        if isinstance(emb["avaliacao_titulos"], list):  # 14/12: às vezes o Gemini devolve só a lista de avaliações
+            av = emb["avaliacao_titulos"]
+            emb["avaliacao_titulos"] = {"avaliacao": av, "melhores": [a["titulo"] for a in av if a.get("fiel")][:2]}
         if tipo == "longo":  # 21/11: o Gemini às vezes cola #Shorts em título de longo
             emb["avaliacao_titulos"]["melhores"] = [t.replace("#Shorts", "").strip()
                                                     for t in emb["avaliacao_titulos"].get("melhores", [])]
     except (ag.AgenteIndisponivel, json.JSONDecodeError) as e:
         emb["avaliacao_titulos"] = {"indisponivel": str(e)[:200]}  # segue sem a conferência; a prévia avisa
 
-    # Miniaturas pelo Codex
+    # Miniaturas pelo Codex; 18/12: com --rosto, o rosto real da webcam recortado (rembg birefnet-portrait) vai de referência
     minis = []
+    if rosto:
+        rosto = recortar_rosto(rosto, pasta) or rosto
     for i, m in enumerate(emb.get("miniaturas", [])[:min(n_mini, 3)], 1):
         try:
             p = ag.codex_imagem(m["prompt"] + f'\nExact text on image: "{m["texto"]}".', pasta / f"miniatura_{i}.png",
@@ -279,6 +306,8 @@ o melhor primeiro]}}""", arquivos=[leve], json_saida=True, timeout=600 if tipo =
         txt_m, _ = ag.gemini(f"""Estas são {len(minis)} miniaturas candidatas para um vídeo de LoL ({tipo}).
 Fatos: {fj}
 Avalie como apareceriam pequenas no celular: legibilidade do texto, foco, contraste, fidelidade, clique sem enganar.
+REPROVE (nota 1) a miniatura que não mostrar um ROSTO HUMANO REAL do streamer, SEM óculos escuros (só personagem ilustrado,
+robô ou campeão não serve: regra B10 do canal).
 Responda JSON: {{"notas": [{{"miniatura": 1, "nota": 1-10, "motivo": "..."}}], "escolhida": número}}""",
                              arquivos=minis, json_saida=True, timeout=300, tarefa=f"miniaturas:{pasta.name}")
         emb["avaliacao_miniaturas"] = json.loads(txt_m)

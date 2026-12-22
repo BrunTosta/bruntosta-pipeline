@@ -90,6 +90,58 @@ def validar(lote):
     return problemas
 
 
+DATA_B10 = "2026-12-18"
+
+
+def faltas_b10(lote):
+    """18/12: fecha a brecha do faltas_equipe(). Lote novo só sobe com produção completa, tecnica.json aprovado
+    (1080p60, eco, capa não-preta), tratamento.json sem item pendente/bloqueia e embalagem B10 sem problema."""
+    if str(lote.get("data", "")) < DATA_B10:
+        return []
+    import producao
+    import textos
+    faltas = []
+    try:
+        producao.exigir_para_lote(lote)
+    except RuntimeError as e:
+        faltas.append(str(e))
+    est = PASTA / "trabalho" / "estudio"
+    enviados = ja_enviados()
+    for it in lote.get("itens", []):
+        if it.get("ficheiro") in enviados:
+            continue
+        nome = Path(it.get("ficheiro", "")).stem
+        tec = est / nome / "tecnica.json"
+        if not tec.exists():
+            faltas.append(f"{nome}: falta tecnica.json (scripts/checagem_tecnica.py medir + visual)")
+        else:
+            t = json.loads(tec.read_text(encoding="utf-8"))
+            crit = t.get("criterios", {})
+            if not t.get("aprovado_tecnico"):
+                faltas.append(f"{nome}: técnica não aprovada")
+            for chave in ("fps >= 59", "resolução >= 1920x1080 / 1080x1920"):
+                if not crit.get(chave):
+                    faltas.append(f"{nome}: técnica reprovou '{chave}'")
+            for prefixo in ("eco <=", "primeiro quadro visível"):
+                ok = [v for k, v in crit.items() if k.startswith(prefixo)]
+                if not ok:
+                    faltas.append(f"{nome}: tecnica.json antigo, sem '{prefixo}' (medir de novo)")
+                elif not all(ok):
+                    faltas.append(f"{nome}: técnica reprovou '{prefixo}'")
+        trat = est / nome / "tratamento.json"
+        if trat.exists():
+            ruins = [i for i in json.loads(trat.read_text(encoding="utf-8")).get("itens", [])
+                     if i.get("decisao") in ("pendente", "bloqueia")]
+            if ruins:
+                faltas.append(f"{nome}: {len(ruins)} item(ns) pendente/bloqueia no tratamento.json")
+        else:
+            faltas.append(f"{nome}: falta tratamento.json")
+        for p in textos.validar_embalagem_b10(it.get("titulo", ""), it.get("capa_texto", ""), it.get("descricao", ""),
+                                              it.get("tipo", "longo")):
+            faltas.append(f"{nome}: B10 — {p}")
+    return faltas
+
+
 # ---------------------------------------------------------------- envio
 
 def corpo(it, descricao):
@@ -182,6 +234,7 @@ def publicar(caminho_lote, simular=False):
     problemas += probs_int
     from producao import faltas_equipe   # 08/12: sem Gemini + Codex registrados, lote novo não sobe
     problemas += faltas_equipe(lote)
+    problemas += faltas_b10(lote)        # 18/12: produção, técnica, tratamento e embalagem B10
     for p in problemas:
         print("  PROBLEMA:", p)
     if not lote.get("aprovado"):

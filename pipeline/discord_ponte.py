@@ -63,6 +63,14 @@ def para_discord(pcm24_mono: bytes) -> bytes:
     return np.repeat(x, 2).astype("<i2").tobytes()   # mono -> estéreo (L,R intercalados)
 
 
+# 18/12 (Bruno: "a Rita fala bem na hora que o colega está falando"): o ouvido marca quando alguém da call
+# (que não é o Bruno nem bot) fala; a Rita não começa por cima e, se o colega falar mais de 0,5 s, ela segura a frase
+# e continua quando ele parar. Frase segurada mais de 8 s perdeu o momento: é descartada. DISCORD_ESPERA_COLEGA=0 desliga.
+ESPERA_COLEGA = os.environ.get("DISCORD_ESPERA_COLEGA", "1") != "0"
+VEZ = {"colega": 0.0, "desde": None}
+SILENCIO_COLEGA_S, INTERROMPE_APOS_S, DESCARTA_APOS_S = 0.7, 0.5, 8.0
+
+
 class Fila(discord.AudioSource):
     """Toca o que chega do coach; sem áudio na fila, manda silêncio (a fonte nunca termina)."""
     PRE = int(24000 * 2 * 0.3)    # 05/12 (Bruno: "Gomes tá engasgando"): junta 0,3 s antes de começar a falar
@@ -72,13 +80,35 @@ class Fila(discord.AudioSource):
         self.trava = threading.Lock()
         self.tocando = False
         self.chegou = 0.0
+        self.espera_desde = None
+
+    def _segurando(self, agora) -> bool:
+        """Chamar com a trava. True = colega falando: não tocar agora (a frase fica guardada)."""
+        if not ESPERA_COLEGA or not self.buf:
+            self.espera_desde = None
+            return False
+        colega = agora - VEZ["colega"] < SILENCIO_COLEGA_S
+        longo = VEZ["desde"] is not None and agora - VEZ["desde"] > INTERROMPE_APOS_S
+        if colega and (not self.tocando or longo):
+            if self.espera_desde is None:
+                self.espera_desde = agora
+                log("colega falando: Rita segura a frase")
+            elif agora - self.espera_desde > DESCARTA_APOS_S:
+                self.buf.clear()
+                self.tocando, self.espera_desde = False, None
+                log("frase da Rita descartada (colega falou mais de 8 s)")
+                return False
+            return True
+        self.espera_desde = None
+        return False
 
     def por(self, dados: bytes):
         with self.trava:
             self.chegou = time.time()
             self.buf.extend(dados)
-            if len(self.buf) > 24000 * 2 * 3:      # nunca acumula mais de 3 s (atraso)
-                del self.buf[:len(self.buf) - 24000 * 2 * 3]
+            limite = 24000 * 2 * (12 if self.espera_desde is not None else 3)   # segurando: guarda a frase inteira
+            if len(self.buf) > limite:                                          # senão nunca mais de 3 s de atraso
+                del self.buf[:len(self.buf) - limite]
 
     def calar(self):
         with self.trava:
@@ -86,10 +116,12 @@ class Fila(discord.AudioSource):
 
     def vazia(self):
         with self.trava:
-            return not self.buf
+            return not self.buf or self._segurando(time.time())   # segurando = player pausado (sem anel verde)
 
     def read(self) -> bytes:
         with self.trava:
+            if self._segurando(time.time()):
+                return para_discord(b"\x00" * QUADRO)
             if not self.tocando:
                 # só começa com folga (ou se a fala curta acabou de chegar inteira)
                 if self.buf and (len(self.buf) >= self.PRE or time.time() - self.chegou > 0.3):
@@ -126,6 +158,11 @@ class Ouvido(voice_recv.AudioSink):
             return      # 05/12: a voz do Gomes (outro bot) chegava ao coach como se fosse o Bruno e cortava a fala dele
         self.nomes[user.id] = "Bruno" if user.id == self.dono_id else getattr(user, "display_name", None) or user.name
         x = np.frombuffer(data.pcm, dtype="<i2").reshape(-1, 2).mean(axis=1)     # estéreo -> mono
+        if user.id != self.dono_id and float(np.abs(x).mean()) > 300:            # 18/12: colega falando
+            agora = time.time()
+            if agora - VEZ["colega"] > 0.3:
+                VEZ["desde"] = agora
+            VEZ["colega"] = agora
         x = x[: len(x) // 3 * 3].reshape(-1, 3).mean(axis=1)                     # 48k -> 16k
         with self.trava:
             f = self.filas.setdefault(user.id, [])

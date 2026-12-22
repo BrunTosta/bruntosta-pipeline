@@ -8,7 +8,10 @@ set COACH_LIVE_VOZ=Kore
 set COACH_LIVE_SELECAO=1
 set COACH_LIVE_SEMPRE=1
 set COACH_LIVE_ABERTO=1
-set COACH_LIVE_TRIO=1
+rem 18/12: Gomes desligado por padrao (Rita unica IA); para forcar trio antigo: set COACH_LIVE_TRIO=1
+set COACH_LIVE_TRIO=0
+set COACH_LIVE_LANCES_TELA=1
+set COACH_LIVE_GANCHO=120
 set COACH_LIVE_JANELA=obs
 set COACH_LIVE_VOZ_NARRADOR=Orus
 rem 21/11: mede CPU, RAM e GPU durante a live (pasta trabalho/coach_lol, recursos_*.csv). Apagar a linha abaixo desliga

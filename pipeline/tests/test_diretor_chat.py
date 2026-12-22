@@ -152,8 +152,9 @@ def _coach_falso():
     co._diretor_metricas_t = time.time()
     co.rita_pedidos = []
 
-    async def falar_rito(t):
+    async def falar_rito(t, folga=None):
         co.rita_pedidos.append(t)
+        return True   # 20/12: falar_rito devolve se saiu de verdade
 
     async def contexto_rito(t):
         pass

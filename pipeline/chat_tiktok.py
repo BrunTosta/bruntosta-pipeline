@@ -38,8 +38,10 @@ class ChatTikTok:
             return
         threading.Thread(target=lambda: asyncio.run(self._laco()), daemon=True).start()
 
-    def _msg(self, autor, texto, tipo, presente=False, seguiu=False):
-        return {"id": f"tt:{uuid.uuid4().hex[:12]}", "autor": autor, "texto": texto[:300], "t": time.time(),
+    def _msg(self, autor, texto, tipo, presente=False, seguiu=False, ev=None):
+        # 22/12: id do próprio TikTok; ao reconectar, a mensagem reenviada tem o mesmo id e o barramento descarta
+        mid = getattr(getattr(ev, "common", None), "msg_id", None)
+        return {"id": f"tt:{mid or uuid.uuid4().hex[:12]}", "autor": autor, "texto": texto[:300], "t": time.time(),
                 "super": presente, "tipo": tipo, "membro_novo": seguiu, "moderador": False, "origem": "tiktok"}
 
     async def _laco(self):
@@ -63,7 +65,7 @@ class ChatTikTok:
             async def _comentario(ev):
                 texto = (ev.comment or "").strip()
                 if texto:
-                    self.ao_receber([self._msg(_nome(ev.user), texto, "comentario")])
+                    self.ao_receber([self._msg(_nome(ev.user), texto, "comentario", ev=ev)])
 
             @cliente.on(GiftEvent)
             async def _presente(ev):
@@ -72,11 +74,11 @@ class ChatTikTok:
                 nome_presente = getattr(ev.gift, "name", "") or "um presente"
                 qtd = ev.repeat_count or 1
                 self.ao_receber([self._msg(_nome(ev.user), f"mandou {qtd}x {nome_presente} de presente",
-                                           "presente", presente=True)])
+                                           "presente", presente=True, ev=ev)])
 
             @cliente.on(FollowEvent)
             async def _seguiu(ev):
-                self.ao_receber([self._msg(_nome(ev.user), "começou a seguir o canal", "seguiu", seguiu=True)])
+                self.ao_receber([self._msg(_nome(ev.user), "começou a seguir o canal", "seguiu", seguiu=True, ev=ev)])
 
             @cliente.on(JoinEvent)
             async def _entrou(ev):

@@ -9,6 +9,7 @@ Não é IA: são medições do ffmpeg/ffprobe sobre o arquivo final + quadros em
 aprovado_tecnico = medições automáticas OK + inspeção visual registrada como OK, para o MESMO sha256.
 """
 import json
+import math
 import re
 import subprocess
 import sys
@@ -20,6 +21,83 @@ import integridade  # noqa: E402
 
 PASTA = integridade.PASTA
 EST = PASTA / "trabalho" / "estudio"
+SR_ECO = 48000
+ECO_MAX = 2.0          # 18/12: mesma medida e limite da trava dos Shorts (1 = sem eco; 12/12 16:12 com eco deu 5–6)
+LUMA_1O_QUADRO = 26    # 18/12: primeiro quadro (t = 0,08 s) não pode ser preto: vira a capa no TikTok/Shorts
+LUMA_JOGO_VERTICAL = 16
+
+
+def _som(p, ini, dur):
+    import numpy as np
+    r = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{ini:.2f}", "-t", f"{dur:.2f}", "-i", str(p), "-map", "0:a:0",
+                        "-ac", "1", "-ar", str(SR_ECO), "-f", "f32le", "-"], capture_output=True)
+    return np.frombuffer(r.stdout, np.float32).astype(float)
+
+
+def _eco(x, lo=200, hi=9000):
+    """Eco de ~54 ms (Rita duplicada na gravação): pico do cepstro em 51–57 ms / vizinhança 62–98 ms. 1 = sem eco."""
+    import numpy as np
+    x = x / (x.std() + 1e-12)
+    M = 24000
+    w = np.hanning(M)
+    P = [abs(np.fft.rfft(x[i:i + M] * w, 2 * M)) ** 2 for i in range(0, len(x) - M, M // 6)]
+    if not P:
+        return None
+    q = np.log(np.array(P) + 1e-9).mean(0)
+    fr = np.fft.rfftfreq(2 * M, 1 / SR_ECO)
+    q = q[(fr >= lo) & (fr < hi)]
+    q = q - np.convolve(np.pad(q, 150, mode="edge"), np.ones(301) / 301, "valid")
+    c = abs(np.fft.ifft(q * np.hanning(len(q))))
+    k = lambda a: int(round(a * (hi - lo) / 1000))
+    return math.sqrt((c[k(51):k(57)] ** 2).mean() / (c[k(62):k(98)] ** 2).mean())
+
+
+def eco_forca(p, duracao, janela=20.0):
+    """Pior eco entre janelas de 20 s do arquivo inteiro (trecho com a Rita duplicada sobe para 5–6)."""
+    valores = []
+    t = 0.0
+    while t < duracao - 5:
+        x = _som(p, t, min(janela, duracao - t))
+        if len(x) > SR_ECO * 5 and x.std() > 1e-4:
+            v = _eco(x)
+            if v is not None:
+                valores.append((round(v, 2), round(t, 1)))
+        t += janela
+    return max(valores) if valores else (None, None)
+
+
+def _luma(p, t, crop=None):
+    """Brilho médio (Y 0–255) de um quadro; crop = 'w:h:x:y'."""
+    import numpy as np
+    vf = ("crop=" + crop + "," if crop else "") + "scale=160:-2,format=gray"
+    r = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{t:.3f}", "-i", str(p), "-frames:v", "1", "-vf", vf,
+                        "-f", "rawvideo", "-"], capture_output=True)
+    a = np.frombuffer(r.stdout, np.uint8)
+    return float(a.mean()) if a.size else 0.0
+
+
+def capa_vertical(p, pasta, ate=3.5):
+    """Quadro mais claro e nítido dos primeiros 3,5 s, salvo como capa_vertical.png (resolução original)."""
+    import cv2
+    import numpy as np
+    pasta.mkdir(parents=True, exist_ok=True)
+    melhor = None
+    for t in np.arange(0.1, ate, 0.4):
+        r = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{t:.2f}", "-i", str(p), "-frames:v", "1",
+                            "-f", "image2pipe", "-vcodec", "png", "-"], capture_output=True)
+        img = cv2.imdecode(np.frombuffer(r.stdout, np.uint8), cv2.IMREAD_COLOR) if r.stdout else None
+        if img is None:
+            continue
+        cinza = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+        nota = float(cinza.mean()) * float(cv2.Laplacian(cinza, cv2.CV_64F).var()) ** 0.5
+        if melhor is None or nota > melhor[0]:
+            melhor = (nota, float(t), img, float(cinza.mean()))
+    if melhor is None:
+        return None
+    out = pasta / "capa_vertical.png"
+    cv2.imwrite(str(out), melhor[2])
+    return {"arquivo": str(out.relative_to(PASTA)).replace("\\", "/"), "t_s": round(melhor[1], 2),
+            "luma": round(melhor[3], 1)}
 
 
 def _streams(p):
@@ -66,6 +144,13 @@ def medir(video, extra=()):
     d = f["duracao_s"]
     pretos_meio = [x for x in pretos if x[0] > 0.5 and x[1] < d - 0.5]
     vertical = f["classe"] == "VERTICAL"
+    eco, eco_t = eco_forca(video, d)
+    luma0 = _luma(video, 0.08)
+    W, H = f["largura"], f["altura"]
+    jogo = None
+    if vertical:   # topo e meio do 9:16 (onde fica o jogo) não podem estar pretos
+        jogo = {f"{t:.1f}s": [round(_luma(video, t, f"{W}:{H // 3}:0:0"), 1), round(_luma(video, t, f"{W}:{H // 3}:0:{H // 3}"), 1)]
+                for t in (1.0, d / 2, max(1.0, d - 2))}
     criterios = {
         "classe final (MASTER/VERTICAL)": f["classe"] in ("MASTER", "VERTICAL"),
         "resolução >= 1920x1080 / 1080x1920": min(f["largura"], f["altura"]) >= 1080 and max(f["largura"], f["altura"]) >= 1920,
@@ -76,16 +161,23 @@ def medir(video, extra=()):
         "início áudio/vídeo alinhado (< 50 ms)": va < 0.05,
         "duração áudio x vídeo (< 100 ms)": dur_dif < 0.1,
         "sem tela preta no meio (> 0,5 s)": not pretos_meio,
+        f"eco <= {ECO_MAX:g} (1 = sem eco)": eco is None or eco <= ECO_MAX,
+        f"primeiro quadro visível (luma >= {LUMA_1O_QUADRO})": luma0 >= LUMA_1O_QUADRO,
     }
+    if vertical:
+        criterios[f"área do jogo visível no vertical (topo e meio >= {LUMA_JOGO_VERTICAL})"] = all(
+            min(v) >= LUMA_JOGO_VERTICAL for v in jogo.values())
     passo = 60 if d > 180 else 6
     tempos = sorted({round(t, 2) for t in [*range(1, int(d), passo), *extra] if 0 <= t < d})
     pasta = EST / video.stem
     res = {"quando": datetime.now().isoformat(timespec="seconds"), "feito_por": "checagem técnica local (ffmpeg/ffprobe), não IA",
            "master": f, "medidas": {"lufs_integrado": lufs, "true_peak_dbtp": tp, "inicio_av_s": round(va, 4),
                                     "dif_duracao_av_s": round(dur_dif, 4), "telas_pretas": pretos,
-                                    "imagem_congelada_2s": cong},
+                                    "imagem_congelada_2s": cong, "eco_forca": eco, "eco_pior_em_s": eco_t,
+                                    "luma_primeiro_quadro": round(luma0, 1), "luma_jogo_vertical_topo_meio": jogo},
            "criterios": criterios, "automatico_ok": all(criterios.values()),
            "quadros_resolucao_original": quadros(video, tempos, pasta / "quadros_master"),
+           "capa_vertical": capa_vertical(video, pasta) if vertical else None,
            "inspecao_visual": None, "aprovado_tecnico": False,
            "limites": "Sincronia labial não é medida automaticamente; congelamento pode ser legítimo (tela de loading/morte)."}
     (pasta / "tecnica.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")

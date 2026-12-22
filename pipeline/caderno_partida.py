@@ -113,4 +113,5 @@ class Caderno:
             desde = ""
         self.ultima, self.ultima_em = f, agora
         return (f"[CADERNO DA PARTIDA, dados oficiais; use se combinar com a fala, não leia] {desde}{base}. "
-                f"Momento: {momento(f)}.")
+                f"Momento: {momento(f)}. "
+                "Se citar KDA ou placar, use SÓ estes números: valem mais que qualquer número dito antes na conversa.")

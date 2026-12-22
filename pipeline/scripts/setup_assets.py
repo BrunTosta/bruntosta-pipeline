@@ -9,6 +9,8 @@ RAIZ = Path(__file__).resolve().parent.parent
 ASSETS = RAIZ / "assets"
 TWEMOJI = "https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/{code}.png"
 DDRAGON = "https://ddragon.leagueoflegends.com"
+CDRAGON = "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default"
+VEIGAR_ID = 45
 EMOJIS = {"skull": "1f480", "clown": "1f921", "fire": "1f525", "joy": "1f602", "sunglasses": "1f60e"}
 ESPECIAIS_VEIGAR = ["Q", "W", "E", "R"]  # ordem das skills no JSON do campeão
 
@@ -21,7 +23,8 @@ def baixar(url, destino):
 
 
 def json_de(url):
-    with urllib.request.urlopen(url, timeout=30) as r:
+    req = urllib.request.Request(url, headers={"User-Agent": "bruntosta-pipeline/1.0"})   # 18/12: CommunityDragon recusa sem
+    with urllib.request.urlopen(req, timeout=30) as r:
         return json.loads(r.read().decode("utf-8"))
 
 
@@ -57,7 +60,40 @@ def lol(relatorio):
             relatorio["ok"].append(f"lol/veigar_{letra.lower()}.png")
         except Exception as e:
             relatorio["falhou"].append(f"lol/veigar_{letra.lower()}.png ({e})")
+    # 18/12: passiva (ícone dos stacks do Veigar)
+    try:
+        baixar(f"{DDRAGON}/cdn/{versao}/img/passive/{dados['passive']['image']['full']}", pasta / "veigar_passive.png")
+        relatorio["ok"].append("lol/veigar_passive.png")
+    except Exception as e:
+        relatorio["falhou"].append(f"lol/veigar_passive.png ({e})")
+    lol_hd(relatorio)
     relatorio["nota"] = "missing_ping.png NÃO baixado: é arte da Riot. Usar assets/overlays/marca_interrogacao.png."
+
+
+def _cdragon(caminho):
+    """'/lol-game-data/assets/ASSETS/Characters/...png' → URL do CommunityDragon (caminhos em minúsculas)."""
+    return CDRAGON + "/" + caminho.replace("/lol-game-data/assets/", "").lower()
+
+
+def lol_hd(relatorio):
+    """18/12: ícones em resolução maior do CommunityDragon (campeão, passiva e Q/W/E/R) em assets/lol/hd/."""
+    pasta = ASSETS / "lol" / "hd"
+    pasta.mkdir(parents=True, exist_ok=True)
+    try:
+        ch = json_de(f"{CDRAGON}/v1/champions/{VEIGAR_ID}.json")
+    except Exception as e:
+        relatorio["falhou"].append(f"lol/hd/* (dados do CommunityDragon: {e})")
+        return
+    alvos = {"veigar.png": f"{CDRAGON}/v1/champion-icons/{VEIGAR_ID}.png",
+             "veigar_passive.png": _cdragon(ch["passive"]["abilityIconPath"])}
+    for s in ch.get("spells", []):
+        alvos[f"veigar_{s['spellKey'].lower()}.png"] = _cdragon(s["abilityIconPath"])
+    for nome, url in alvos.items():
+        try:
+            baixar(url, pasta / nome)
+            relatorio["ok"].append(f"lol/hd/{nome}")
+        except Exception as e:
+            relatorio["falhou"].append(f"lol/hd/{nome} ({e})")
 
 
 def sfx(relatorio):

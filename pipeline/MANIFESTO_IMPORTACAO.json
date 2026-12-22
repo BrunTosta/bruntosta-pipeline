@@ -1,12 +1,18 @@
 {
- "importado_em": "2026-11-30T14:07:43Z",
+ "importado_em": "2026-12-22T18:00:00Z",
  "origem": "projeto local bruntosta-pipeline (C:), restaurado em 29/11 e conferido com o HD antigo (D:) em 30/11",
  "arquivos": [
   {
    "origem": "AGENTS.md",
    "destino": "pipeline/AGENTS.md",
-   "bytes": 3398,
-   "sha256": "1df9caa2e11ed467b7c3cf143fbfe45e1158422d833bbf27b202303d24265012"
+   "bytes": 5635,
+   "sha256": "34abe308d4aecae1c3885af93acf5f608b1dcefee56758ce7f50c71bcd6b4ecd"
+  },
+  {
+   "origem": "analista_selecao.py",
+   "destino": "pipeline/analista_selecao.py",
+   "bytes": 8287,
+   "sha256": "233803b3a05d656c4d232faab46b61d8f3776e04ee8e0ebfb09646e7b67a2adb"
   },
   {
    "origem": "Backup para HD externo.bat",
@@ -15,22 +21,76 @@
    "sha256": "b58e981954de88100ab0454b6a7ee8c14a9db9d89a53e562f18e919b332fe4f1"
   },
   {
+   "origem": "barramento_chat.py",
+   "destino": "pipeline/barramento_chat.py",
+   "bytes": 9550,
+   "sha256": "27a10cf184cc2b9fc9648bd1dc6969f90eafe216b733d651e45e2a9bc6dcaa4f"
+  },
+  {
+   "origem": "bibliotecario.py",
+   "destino": "pipeline/bibliotecario.py",
+   "bytes": 11591,
+   "sha256": "5d64c717de23d63238e09cfe81df5b0b100708b38a30bfe665cb20a46fa3029f"
+  },
+  {
+   "origem": "caderno_partida.py",
+   "destino": "pipeline/caderno_partida.py",
+   "bytes": 5345,
+   "sha256": "56f3ffce0f32cd60caecde80b875e3ddbd658f1ee22ed76cfe796185779d5eff"
+  },
+  {
+   "origem": "cenas_auto.py",
+   "destino": "pipeline/cenas_auto.py",
+   "bytes": 8814,
+   "sha256": "4e9d2710b3530e6f67039db114484949714c7748af9c3fc20307e0792056d58f"
+  },
+  {
+   "origem": "chat_instagram_tela.py",
+   "destino": "pipeline/chat_instagram_tela.py",
+   "bytes": 6437,
+   "sha256": "12871fc0d8d5db69d0ab6dea4170c1761e363b4d8fcc660e46326bdc33fadf08"
+  },
+  {
    "origem": "chat_lol.py",
    "destino": "pipeline/chat_lol.py",
-   "bytes": 14998,
-   "sha256": "20f67be1668ee7f068ce0f6db1a3673d510ee2c08cce124716bcc35f71e63872"
+   "bytes": 15381,
+   "sha256": "adc7eea2555170eb4674c6ce2d4f932a9baf446c18582d81b4065302c2b50e86"
+  },
+  {
+   "origem": "chat_obs.py",
+   "destino": "pipeline/chat_obs.py",
+   "bytes": 9189,
+   "sha256": "20c03e20b31b9da8a14f7e494138d62237958bba640362b10593619daf81bb1b"
+  },
+  {
+   "origem": "chat_restream.py",
+   "destino": "pipeline/chat_restream.py",
+   "bytes": 4550,
+   "sha256": "0fbd5618e8bff6f8cda35463dcab1929f6f53b9788d9d62bcef3668082c556c6"
   },
   {
    "origem": "chat_tiktok.py",
    "destino": "pipeline/chat_tiktok.py",
-   "bytes": 4959,
-   "sha256": "daec94fc8483c6c39fc5b4ebe0a8cd01ce1ebba83ff4cde6c0b977f725acec06"
+   "bytes": 5299,
+   "sha256": "e6446ec89291bf668dede4e8c85e82f360d42eb662b9999bbf97a6f4c0d6401f"
+  },
+  {
+   "origem": "chat_twitch_kick.py",
+   "destino": "pipeline/chat_twitch_kick.py",
+   "bytes": 4590,
+   "sha256": "48f0ed70054504996bec8bd5e5df1d83e18b7a1e983e51c56a7accac08795d12"
   },
   {
    "origem": "chat_youtube.py",
    "destino": "pipeline/chat_youtube.py",
-   "bytes": 9581,
-   "sha256": "4316329afbdd2cfe0266af7a4e93f021226ce276342f86c24240cfe6a59bea68"
+   "bytes": 18509,
+   "sha256": "718e40dae4ab9fef099dd1d1fcf1eabb5077c9bffed5d01c84c1d6b07cdd789e"
+  },
+  {
+   "origem": "chat_youtube_web.py",
+   "destino": "pipeline/chat_youtube_web.py",
+   "bytes": 8059,
+   "sha256": "9fbc771d426cb38b47e831d693f65417d1eb3326275ffc5b5577d0cbf748c722"
   },
   {
    "origem": "coach_cs.py",
@@ -41,14 +101,14 @@
   {
    "origem": "coach_live.py",
    "destino": "pipeline/coach_live.py",
-   "bytes": 221804,
-   "sha256": "2f1dc92ae0c4a5baedc3bca254720d6940e45ba6e8a1f6c9e2d0af70813c76e6"
+   "bytes": 374060,
+   "sha256": "bbeeebdfddc01231b4cfd3521f6159184fa9a082d0766f2978c1a8cbf06aec97"
   },
   {
    "origem": "coach_vigia.py",
    "destino": "pipeline/coach_vigia.py",
-   "bytes": 6356,
-   "sha256": "65bcdee8290c08a3e3209c9ba352102557ee1c0a176ffe0a7e63d40494790d26"
+   "bytes": 6482,
+   "sha256": "1670f27362b80d17a97e41c3f66468cc8c5b92640da510743a2002be83ff855d"
   },
   {
    "origem": "conhecimento_lol.py",
@@ -65,50 +125,80 @@
   {
    "origem": "diretor_chat.py",
    "destino": "pipeline/diretor_chat.py",
-   "bytes": 10722,
-   "sha256": "2cb3bce9d802728b732326dfbc73fb860bb28fba8bb80758ca70e2cc2bad943f"
+   "bytes": 10995,
+   "sha256": "3378e30e57fc9c3044cad70ac1ac6bbbd1756cd6ec037ce3ecef4849fab4d4ec"
   },
   {
    "origem": "DIRETRIZES.md",
    "destino": "pipeline/DIRETRIZES.md",
-   "bytes": 20481,
-   "sha256": "d866187bf8c95a468bd375b12a3fe0c07b31ab62b40166abdc1ffeca7fd6b238"
+   "bytes": 48297,
+   "sha256": "5dd18e0417cb4b2fbbdf1b1d5f309befba5fd16d65592ed66e4a3b97fb929730"
+  },
+  {
+   "origem": "discord_ponte.py",
+   "destino": "pipeline/discord_ponte.py",
+   "bytes": 24126,
+   "sha256": "410059175f60d69522c650d083c96832e526df3866448a1b88f3097c443c59fc"
   },
   {
    "origem": "emocao.py",
    "destino": "pipeline/emocao.py",
-   "bytes": 7464,
-   "sha256": "2ede75051ed7f22826476aa91a8614bf653b764d3120a93a9b33527bc0ad179b"
+   "bytes": 7683,
+   "sha256": "636daa631c8f9314cdbb11e41d9b89f9deceab6ea0d416e38e7000dfeeff2c09"
+  },
+  {
+   "origem": "enviar_lote_2026-12-21.bat",
+   "destino": "pipeline/enviar_lote_2026-12-21.bat",
+   "bytes": 210,
+   "sha256": "d763f7bdcbfa0a589afc010c411430ce887dc347f3c91d1d539f7bda71478b0c"
+  },
+  {
+   "origem": "escuta_time.py",
+   "destino": "pipeline/escuta_time.py",
+   "bytes": 10549,
+   "sha256": "e86986c3ae59f895801bc98913ce1b3dbf6b413b6f3a491fc610000c0384060c"
   },
   {
    "origem": "ESTUDIO.md",
    "destino": "pipeline/ESTUDIO.md",
-   "bytes": 11129,
-   "sha256": "94a195a9084e6d0b9317c9477c82c97f78dd59950080a03f072beed4871b4861"
+   "bytes": 12001,
+   "sha256": "e6a9e443494f8e8f6c5485383b2d0292cfc33f838d4f63a4cd4c9595a2543c40"
+  },
+  {
+   "origem": "guia_lol.py",
+   "destino": "pipeline/guia_lol.py",
+   "bytes": 8352,
+   "sha256": "17cb7ba30cce891cabd1d0f1f294dcc315c4b633d08e7a504c4b3bcb3c02a127"
   },
   {
    "origem": "Iniciar Rita + Gomes CS.bat",
    "destino": "pipeline/Iniciar Rita + Gomes CS.bat",
-   "bytes": 820,
-   "sha256": "b7356ec94682669707c65cbb89ef159aec2662b0c65f5b52f2778e11b31e592a"
+   "bytes": 927,
+   "sha256": "be1e572b5fd9f6979cdef924f6c9790b9d566f3a2eb751ecfd63cfcedfdd3f61"
   },
   {
    "origem": "Iniciar Rita + Gomes.bat",
    "destino": "pipeline/Iniciar Rita + Gomes.bat",
-   "bytes": 745,
-   "sha256": "9799c4c5a1ebad03d9890215906eb32287221b5b11a710c504c36e10cdd8aaf6"
+   "bytes": 900,
+   "sha256": "7aa110c8f66209e2d6e50fb411515617b224b92614ecfeded83ebbc6789ab0a4"
   },
   {
    "origem": "Iniciar Rita sozinha.bat",
    "destino": "pipeline/Iniciar Rita sozinha.bat",
-   "bytes": 224,
-   "sha256": "2045c368ad3e780abecb78a038248b6b977f920bee0e69d01c92fef64343ee40"
+   "bytes": 954,
+   "sha256": "d549496ca887005a04eac4271373159481576a6b4d9df8e09bd805e98bfdb61e"
   },
   {
    "origem": "Iniciar Rito intérprete (simulação).bat",
    "destino": "pipeline/Iniciar Rito intérprete (simulação).bat",
    "bytes": 105,
    "sha256": "e457a6d7c37f850e446f2f7d2017d5f85cba716e97eb01b12d0602b33318013b"
+  },
+  {
+   "origem": "Iniciar teleprompter (documentario).bat",
+   "destino": "pipeline/Iniciar teleprompter (documentario).bat",
+   "bytes": 137,
+   "sha256": "2fcfdcdc7ccc8578efb383010440a3fb09f519b5898131924f2104d8c6fb1549"
   },
   {
    "origem": "Iniciar teleprompter (historia).bat",
@@ -147,16 +237,58 @@
    "sha256": "54f5b6ca9297954fd67cd5e1c81409227f84ca32aef066b84b3a781bf73c6813"
   },
   {
+   "origem": "molduras_obs.py",
+   "destino": "pipeline/molduras_obs.py",
+   "bytes": 11098,
+   "sha256": "fe12d7e7bc0071097aafecad82a96fde00b4929aa219fbac934e644c1d55534b"
+  },
+  {
    "origem": "monitor_recursos.py",
    "destino": "pipeline/monitor_recursos.py",
    "bytes": 4058,
    "sha256": "54a686e2f27c00aa75a12974849b9c4256c81f819a64d4bbd633939663a771bb"
   },
   {
+   "origem": "nome_rita.py",
+   "destino": "pipeline/nome_rita.py",
+   "bytes": 3709,
+   "sha256": "0768fc9ba400ef7aeaf8405b748b4365bd3e98212a6d2121f6ecc2a07398650f"
+  },
+  {
+   "origem": "obs_cmd.py",
+   "destino": "pipeline/obs_cmd.py",
+   "bytes": 1128,
+   "sha256": "87e723d0113db05f209d9cd4dd3484940ea81f08387fc78c3e9dcbef9d35ecef"
+  },
+  {
+   "origem": "obs_status.py",
+   "destino": "pipeline/obs_status.py",
+   "bytes": 1975,
+   "sha256": "6469728a14367de43b0ebedc05ab9946c931e3e22cc46df8aa711d39f4fd7313"
+  },
+  {
+   "origem": "olho_lance.py",
+   "destino": "pipeline/olho_lance.py",
+   "bytes": 9919,
+   "sha256": "87836ec3be299b32b2039914b86d3d702e74d3a312116e6c5c79c7e276a9597a"
+  },
+  {
+   "origem": "Painel da live.bat",
+   "destino": "pipeline/Painel da live.bat",
+   "bytes": 96,
+   "sha256": "57a04edc82f4556e3ffc725b20499685022b35e832d29aa8c12612e83797ee79"
+  },
+  {
+   "origem": "painel_live.py",
+   "destino": "pipeline/painel_live.py",
+   "bytes": 22551,
+   "sha256": "3b88acb789bcc3a4b0d4fe2f765865785091f9d21bd8226ec49a8af9f2321654"
+  },
+  {
    "origem": "partida.py",
    "destino": "pipeline/partida.py",
-   "bytes": 27541,
-   "sha256": "0be2838f52824866bbfc9999529348466d370e09b6700fbaf145b831ed53c4e7"
+   "bytes": 28635,
+   "sha256": "424e14e6e17e9e4d924f605ff0d2a77bbd80831b8976566202b163cf5525ca1f"
   },
   {
    "origem": "partida_cs.py",
@@ -165,10 +297,28 @@
    "sha256": "d31220afc5aee9617720feaa886ee9d86412942697b5b731d068b1854f8bfda8"
   },
   {
+   "origem": "provocador.py",
+   "destino": "pipeline/provocador.py",
+   "bytes": 8527,
+   "sha256": "7d43b829f56dbe2725326bdbcaf22a3a8c6530dcadc5da007de1132dc23ae460"
+  },
+  {
    "origem": "respawn_conteudo.py",
    "destino": "pipeline/respawn_conteudo.py",
    "bytes": 7493,
    "sha256": "b74e86d159a1a6bdf0b181b0e6bf052aaaef794ba825127816e610c486388055"
+  },
+  {
+   "origem": "rita_amizade.py",
+   "destino": "pipeline/rita_amizade.py",
+   "bytes": 10683,
+   "sha256": "77e3f2ea0f6dbc1922ea1ca1e442a7fe9805e10ca0296a7d4b9714dbeda17c8e"
+  },
+  {
+   "origem": "rita_prompt.py",
+   "destino": "pipeline/rita_prompt.py",
+   "bytes": 11695,
+   "sha256": "eae5a825acd4afaf9afaecf54feef8f7add2414c0ff150a52fe35519d86ae1b5"
   },
   {
    "origem": "rito_inteligente.py",
@@ -185,8 +335,8 @@
   {
    "origem": "teleprompter.py",
    "destino": "pipeline/teleprompter.py",
-   "bytes": 46290,
-   "sha256": "5f0c243fd1a492f6c95ef122c561cc11c36f9d3db1c42db024826e4b80d700e6"
+   "bytes": 48581,
+   "sha256": "d5e1d405b6c07950a7e047b636ea21210de3f8473e492d28851e9195f681a383"
   },
   {
    "origem": "teste_consultor_local.py",
@@ -213,6 +363,18 @@
    "sha256": "dfb7ad4a5a340fd53c95be3840e8cb563cc6aa3ba5b408c5a1efb59ad71cc11a"
   },
   {
+   "origem": "workers_chat.py",
+   "destino": "pipeline/workers_chat.py",
+   "bytes": 5153,
+   "sha256": "b0e1a7a7e556c9bf4dddc4d51619e4189b23369519036917b25d40c85f2e85ff"
+  },
+  {
+   "origem": "▶ Iniciar LIVE.bat",
+   "destino": "pipeline/▶ Iniciar LIVE.bat",
+   "bytes": 211,
+   "sha256": "8a23629196f38da8aec79c5f648dc3d7e6807ecfd0984b98eba6cfba2a0310bd"
+  },
+  {
    "origem": "scripts/agentes.py",
    "destino": "pipeline/scripts/agentes.py",
    "bytes": 13614,
@@ -235,6 +397,12 @@
    "destino": "pipeline/scripts/animacoes.py",
    "bytes": 10459,
    "sha256": "d800d2b1bae6a62517a155973c190027ba028b1a9a913082635c1fcd7898b8ee"
+  },
+  {
+   "origem": "scripts/aplicar_revisao_0812.py",
+   "destino": "pipeline/scripts/aplicar_revisao_0812.py",
+   "bytes": 2984,
+   "sha256": "936e4f13f261e458bdf2aa76565ec3afdb3a8ff04b607f781305c09e3918e6b7"
   },
   {
    "origem": "scripts/arte_build.py",
@@ -285,6 +453,18 @@
    "sha256": "4553a5169384e02fa06e5e95fa47da9819787819ef1d95af1471341a75ed810a"
   },
   {
+   "origem": "scripts/capa_banco.py",
+   "destino": "pipeline/scripts/capa_banco.py",
+   "bytes": 9328,
+   "sha256": "684082240c103ff65f500ea109b01bb04c53e4ab24ea7d6c5ac61498eccdb28e"
+  },
+  {
+   "origem": "scripts/capa_darius.py",
+   "destino": "pipeline/scripts/capa_darius.py",
+   "bytes": 7417,
+   "sha256": "078ff0c6d9d2823ed7e7e9a52369a9dd71871772cc44258bc8d9d6fa35f0d086"
+  },
+  {
    "origem": "scripts/capa_kit.py",
    "destino": "pipeline/scripts/capa_kit.py",
    "bytes": 5351,
@@ -317,14 +497,20 @@
   {
    "origem": "scripts/checagem_tecnica.py",
    "destino": "pipeline/scripts/checagem_tecnica.py",
-   "bytes": 6273,
-   "sha256": "15b5ffbca297902742a9d7bd39ce668392cea1eee8d897b169b97b066ac5f5be"
+   "bytes": 10937,
+   "sha256": "f8fa63353c940c21c11c90108836eebfe7cfb7cac6e741724918e065812de6a5"
   },
   {
    "origem": "scripts/comparar_riot_lcu.py",
    "destino": "pipeline/scripts/comparar_riot_lcu.py",
    "bytes": 2295,
    "sha256": "1e21bb449083e08b5053a0aab4bb13fb4a6622af77cc1ae95b1391f60ecd789e"
+  },
+  {
+   "origem": "scripts/conferir_master.py",
+   "destino": "pipeline/scripts/conferir_master.py",
+   "bytes": 1754,
+   "sha256": "e5ed48af309242540f24317dc7cc28dfb364ef77dafb41e61bebeb95ed7d9ed0"
   },
   {
    "origem": "scripts/configurar_segredos.ps1",
@@ -339,10 +525,16 @@
    "sha256": "806fa7b50492172f39b525ed65ebf7fdd7e086bd0db07c3a67dcf809ec736daf"
   },
   {
+   "origem": "scripts/descartar_ultima_partida.py",
+   "destino": "pipeline/scripts/descartar_ultima_partida.py",
+   "bytes": 5435,
+   "sha256": "84608a8db8743d04a66c69e9b221dd2d8d76bdde5d6ba3c9e087012143d667ab"
+  },
+  {
    "origem": "scripts/detetar_jogadas.py",
    "destino": "pipeline/scripts/detetar_jogadas.py",
-   "bytes": 16558,
-   "sha256": "8da34f80a4c72ad078ec0ec6bfe9812d311782a94cbd6e6f07be47233ddcffac"
+   "bytes": 22283,
+   "sha256": "829043c432a45155b1052d886a81bf5d9b806762f4c4e4eff41a5fffcfb13871"
   },
   {
    "origem": "scripts/download_default_assets.py",
@@ -371,8 +563,8 @@
   {
    "origem": "scripts/estudio.py",
    "destino": "pipeline/scripts/estudio.py",
-   "bytes": 24860,
-   "sha256": "95cf8dba7001e65cacfc966a1310f81cdb3e5eb07f182778f0e1b8129fc96a7f"
+   "bytes": 26682,
+   "sha256": "3cb50a6c88f10b5c141f05da044c11e68b87c07020dbdaa241761afb9282f9b8"
   },
   {
    "origem": "scripts/etiquetas_itens.py",
@@ -539,8 +731,8 @@
   {
    "origem": "scripts/ler_kda.py",
    "destino": "pipeline/scripts/ler_kda.py",
-   "bytes": 10594,
-   "sha256": "17f0373a52a4826223a975d1efd89bbf6fe21d03d82fd01363eff65795ba0c25"
+   "bytes": 10780,
+   "sha256": "b97523e56dbfb76296afe587208a2d60dbbb8c6d6cbfdffbd45ef2ea310a3fee"
   },
   {
    "origem": "scripts/listar_videos.py",
@@ -571,6 +763,18 @@
    "destino": "pipeline/scripts/longo_partida.py",
    "bytes": 21062,
    "sha256": "890a21769df152b8ee26ceeaaf18ee2aa60d25db255979f6d302d2c16197f55d"
+  },
+  {
+   "origem": "scripts/medir_fala.py",
+   "destino": "pipeline/scripts/medir_fala.py",
+   "bytes": 3941,
+   "sha256": "acab9e9beca9781228205ad3327b1b1c159530255fa531f0e18f88fcc74753b7"
+  },
+  {
+   "origem": "scripts/medir_picote.py",
+   "destino": "pipeline/scripts/medir_picote.py",
+   "bytes": 7896,
+   "sha256": "910fde5f48e52f5b64f621bf5a475a38e2c70f759f3847683d92832ea20d353f"
   },
   {
    "origem": "scripts/metricas.py",
@@ -639,6 +843,48 @@
    "sha256": "56fdb664f81f37c35761bf8af6f45fe1bfc69b5a68384c13b88097af8ef00ea4"
   },
   {
+   "origem": "scripts/obs_cenas_pro.py",
+   "destino": "pipeline/scripts/obs_cenas_pro.py",
+   "bytes": 4567,
+   "sha256": "38d5bd3b1058a84986c76f71efd25745817ee34889465b7709d3f77105ed5a8b"
+  },
+  {
+   "origem": "scripts/obs_fotos_teste.py",
+   "destino": "pipeline/scripts/obs_fotos_teste.py",
+   "bytes": 682,
+   "sha256": "6e27aefe095d25142a06e84436d0b6e3a68b485583f6e8b0d64a5366071989c7"
+  },
+  {
+   "origem": "scripts/obs_montar_pro.ps1",
+   "destino": "pipeline/scripts/obs_montar_pro.ps1",
+   "bytes": 615,
+   "sha256": "1fd9e65e57aa6cb1e6d8897fac69069fedc10608bbccb07760968c218aaec1b1"
+  },
+  {
+   "origem": "scripts/obs_saidas_pro.py",
+   "destino": "pipeline/scripts/obs_saidas_pro.py",
+   "bytes": 4112,
+   "sha256": "bb5116a0acda71b4eea8b1c75af39472e5fbb085d3bc67d385c9eaca606e5d74"
+  },
+  {
+   "origem": "scripts/obs_ver_log.ps1",
+   "destino": "pipeline/scripts/obs_ver_log.ps1",
+   "bytes": 688,
+   "sha256": "2947af33d34708d290ba8a25addb31e60b790eb5dbbffae3b25fae0bdf42fd4c"
+  },
+  {
+   "origem": "scripts/obs_ver_real.ps1",
+   "destino": "pipeline/scripts/obs_ver_real.ps1",
+   "bytes": 947,
+   "sha256": "3309afbd6af0b8dde007cbc963c429e20c944e49b14c1b1e90a4a9e78d86ebbd"
+  },
+  {
+   "origem": "scripts/obs_youtube_12mbps.py",
+   "destino": "pipeline/scripts/obs_youtube_12mbps.py",
+   "bytes": 3521,
+   "sha256": "011a91c011cc3055a64699339d2fd8438686ee6ade1a94c901edf36f8cb94ed5"
+  },
+  {
    "origem": "scripts/organizar_canal.py",
    "destino": "pipeline/scripts/organizar_canal.py",
    "bytes": 6336,
@@ -695,8 +941,8 @@
   {
    "origem": "scripts/producao.py",
    "destino": "pipeline/scripts/producao.py",
-   "bytes": 15076,
-   "sha256": "10d94718987ed698dcb3c8e5fec045a171059daf4a0f3a8437c0b87a9db588ff"
+   "bytes": 16273,
+   "sha256": "dfc684251ca7c971f3c2de6272e30d3c8cf272ddd35dca8c1ca595d5fb934785"
   },
   {
    "origem": "scripts/producao_longo_14-11.py",
@@ -725,8 +971,8 @@
   {
    "origem": "scripts/publicar_youtube.py",
    "destino": "pipeline/scripts/publicar_youtube.py",
-   "bytes": 13707,
-   "sha256": "93017b91946b44f605cd7caaac3ebc5eab10fb9097941f5d125f0600f9a38788"
+   "bytes": 16913,
+   "sha256": "2ed71ae19e673fba4561d642a3dfd3e8b08109283ebeee44546a6431b62556a7"
   },
   {
    "origem": "scripts/reciclar.py",
@@ -747,6 +993,24 @@
    "sha256": "5ca4761ca5e2c21a02c8d337249b04f52899a6dd7f37323a6358363bec57b87a"
   },
   {
+   "origem": "scripts/relatorio_saidas_live.py",
+   "destino": "pipeline/scripts/relatorio_saidas_live.py",
+   "bytes": 3943,
+   "sha256": "ef05ae0b703ae1425cc5ae468504b5ee800fa11f81e0e9bef6f88fa49fd8ead5"
+  },
+  {
+   "origem": "scripts/restream_auth.py",
+   "destino": "pipeline/scripts/restream_auth.py",
+   "bytes": 2961,
+   "sha256": "0250b5fe0f8b5c51924303e443281cba6cfd7b1adacf146e179012ebf37c977d"
+  },
+  {
+   "origem": "scripts/revisao_lance.py",
+   "destino": "pipeline/scripts/revisao_lance.py",
+   "bytes": 10739,
+   "sha256": "63ea033017f0c02a49bb629233bbb37a97ed5e5f7fda3798380dc247151626d1"
+  },
+  {
    "origem": "scripts/riot.py",
    "destino": "pipeline/scripts/riot.py",
    "bytes": 9562,
@@ -765,10 +1029,22 @@
    "sha256": "1d93143e261cb6459bc7ffc081ca710aa54f1838596d99941f18004500a92932"
   },
   {
+   "origem": "scripts/rita_discord.py",
+   "destino": "pipeline/scripts/rita_discord.py",
+   "bytes": 2379,
+   "sha256": "a21d94cc70243663c69c9e8ef51ea235ec29c34eeefa29ac7f97ca100fe1cd86"
+  },
+  {
    "origem": "scripts/rita_gomes.py",
    "destino": "pipeline/scripts/rita_gomes.py",
-   "bytes": 1649,
-   "sha256": "817fbda511877ca9b0f6e2d57253d4f23d0e8783840086be66f790e9a4bccaf6"
+   "bytes": 2404,
+   "sha256": "8478a9b296ffa16b6cd7d13f695a1429dbf41e9983493c68dad11d540226c3e4"
+  },
+  {
+   "origem": "scripts/rita_gomes_discord.py",
+   "destino": "pipeline/scripts/rita_gomes_discord.py",
+   "bytes": 4011,
+   "sha256": "38b5521118fcca809f6876efb7f26f544b9dbc93c199cc1bcfb6bc411b278442"
   },
   {
    "origem": "scripts/ritmo_dia.py",
@@ -791,8 +1067,8 @@
   {
    "origem": "scripts/setup_assets.py",
    "destino": "pipeline/scripts/setup_assets.py",
-   "bytes": 3916,
-   "sha256": "022918cb40e0f17c318fb59e79c79715596dffe207ef1c86d46dfb2fe49960d7"
+   "bytes": 5684,
+   "sha256": "f9c12652ec0f72311fd7068e01e78686ea3242692b98f0fa52c0233828ac3d32"
   },
   {
    "origem": "scripts/sfx_din.py",
@@ -809,8 +1085,8 @@
   {
    "origem": "scripts/sfx_manager.py",
    "destino": "pipeline/scripts/sfx_manager.py",
-   "bytes": 12459,
-   "sha256": "311acb8ea848a1e6b51789afc2ef518e7b5800f2d3c6d93dce972c026ba637b5"
+   "bytes": 13783,
+   "sha256": "18881a04f788d4e4367c9c44444c899ea18c94eafe20b00a7f4a6850ec8b8b23"
   },
   {
    "origem": "scripts/short_3tempos.py",
@@ -867,6 +1143,12 @@
    "sha256": "6f09284a39662ebc39dd2b99475ec367b509c0bfddc8345c7063390910555424"
   },
   {
+   "origem": "scripts/sincronizar_canal.py",
+   "destino": "pipeline/scripts/sincronizar_canal.py",
+   "bytes": 7625,
+   "sha256": "ff74abc29b059ca7800eba017a12b369a076c8a791b0c3f34846e45e05b8856f"
+  },
+  {
    "origem": "scripts/sting_mago.py",
    "destino": "pipeline/scripts/sting_mago.py",
    "bytes": 3057,
@@ -883,6 +1165,12 @@
    "destino": "pipeline/scripts/stories.py",
    "bytes": 3498,
    "sha256": "5beea0a5ed9fb88a74945aaa2e440e5aae0e934cc0a1d8b81e30b9e35dc56db1"
+  },
+  {
+   "origem": "scripts/tempo_morto.py",
+   "destino": "pipeline/scripts/tempo_morto.py",
+   "bytes": 4541,
+   "sha256": "84261baa3d04eb41360aa1a5774f2ffeb48fd8d7bded109a3d4532c11d4ff1b0"
   },
   {
    "origem": "scripts/test_motor_editorial.py",
@@ -917,8 +1205,8 @@
   {
    "origem": "scripts/textos.py",
    "destino": "pipeline/scripts/textos.py",
-   "bytes": 14829,
-   "sha256": "ebe51385f473db546ba8a1a30f4063b4c56857b72688602f5b6c0d19393a0c9c"
+   "bytes": 17604,
+   "sha256": "903f407692b0d9f65ce68405b9a1d1a571d2bbe4e182c493f9d7d0f77079555e"
   },
   {
    "origem": "scripts/thumbnail_gen.py",
@@ -939,6 +1227,18 @@
    "sha256": "99ab97bf7038e0c9dd9ba3ac25fc9f4d3853825df5aa5539842d7d169ed7cf7b"
   },
   {
+   "origem": "scripts/trava_elementos.py",
+   "destino": "pipeline/scripts/trava_elementos.py",
+   "bytes": 1895,
+   "sha256": "dae99216c7b6587b7014e2eaeb8f2a06439f3507a6352c75983686ce9a9b12ae"
+  },
+  {
+   "origem": "scripts/ver_conversa.py",
+   "destino": "pipeline/scripts/ver_conversa.py",
+   "bytes": 3525,
+   "sha256": "2f699f188bd5e0e1774f4078e23a9f0317cb93f2a06eb0306f9a7075d42c67c7"
+  },
+  {
    "origem": "scripts/verificar_ambiente.py",
    "destino": "pipeline/scripts/verificar_ambiente.py",
    "bytes": 919,
@@ -947,14 +1247,32 @@
   {
    "origem": "scripts/vozes_rita_gomes.py",
    "destino": "pipeline/scripts/vozes_rita_gomes.py",
-   "bytes": 3359,
-   "sha256": "b1afc44491627f555e960ac48a8b5cd804c8c7e5c512c271772cdc39f2d48edf"
+   "bytes": 3296,
+   "sha256": "c9762a6e25dc51c7dd3ded911764cceb643180e5cb756591f6dcb0f9c10ccb81"
   },
   {
    "origem": "scripts/whisper_gpu.py",
    "destino": "pipeline/scripts/whisper_gpu.py",
    "bytes": 1005,
    "sha256": "6686c18e989421f3736fc5ac7528571b381d0b646c8fee39427d5c525ea92054"
+  },
+  {
+   "origem": "tests/test_barramento_chat_2026_12_22.py",
+   "destino": "pipeline/tests/test_barramento_chat_2026_12_22.py",
+   "bytes": 9299,
+   "sha256": "de1f2eb798f27909693e04b6817f73fb1b43dab6ae921d844d64e3b11ec2fb5a"
+  },
+  {
+   "origem": "tests/test_blocos_2026_12_18.py",
+   "destino": "pipeline/tests/test_blocos_2026_12_18.py",
+   "bytes": 6286,
+   "sha256": "713e340ceb39936939734f94ae84dd63f04d875e2451d67dc0001c1ab1e7dcfa"
+  },
+  {
+   "origem": "tests/test_cenas_pausa_2026_12_22.py",
+   "destino": "pipeline/tests/test_cenas_pausa_2026_12_22.py",
+   "bytes": 1750,
+   "sha256": "adc8268341ddbfe1a9e92434edc62340631226e1bad4b6aafc62c4e2ef3db375"
   },
   {
    "origem": "tests/test_coach_live_timing.py",
@@ -983,8 +1301,14 @@
   {
    "origem": "tests/test_diretor_chat.py",
    "destino": "pipeline/tests/test_diretor_chat.py",
-   "bytes": 7483,
-   "sha256": "4944840a9c1bdbcadae170c15b2870e41a4e11b7a18dbf8eab722507148745a5"
+   "bytes": 7564,
+   "sha256": "2b47d083b4a9120d53ab654e85949f8c42cf90a815839ef6e48fa347baaaa7af"
+  },
+  {
+   "origem": "tests/test_escuta_time.py",
+   "destino": "pipeline/tests/test_escuta_time.py",
+   "bytes": 3125,
+   "sha256": "f06f9ca4a395cece0ce8f58590b402f3d59625ad75644601a2d35cf26c8773a3"
   },
   {
    "origem": "tests/test_fluxo_compra_oficial.py",
@@ -1005,6 +1329,12 @@
    "sha256": "96c16aeb98fb0dd01953b0d88a1c3c757bc209506019a4cb8774ad582c7077d3"
   },
   {
+   "origem": "tests/test_lances_2026_12_22.py",
+   "destino": "pipeline/tests/test_lances_2026_12_22.py",
+   "bytes": 2291,
+   "sha256": "b9bed18f19b2b72ccf0515471c1cf97687cb97077b0e67ba9c99e2af86b4ae35"
+  },
+  {
    "origem": "tests/test_loja.py",
    "destino": "pipeline/tests/test_loja.py",
    "bytes": 1115,
@@ -1021,6 +1351,12 @@
    "destino": "pipeline/tests/test_partida_fatos.py",
    "bytes": 4256,
    "sha256": "ed57957f159e48d973b672ad32092b9701d69bb19c9cf0627b25572897db2695"
+  },
+  {
+   "origem": "tests/test_rita_barramento_2026_12_22.py",
+   "destino": "pipeline/tests/test_rita_barramento_2026_12_22.py",
+   "bytes": 2827,
+   "sha256": "c0bf3eb6790d392aff019c1a2057c4a9625d5ed5d73434ea708e5532b7affddc"
   },
   {
    "origem": "tests/test_rito_inteligente.py",
@@ -1085,8 +1421,8 @@
   {
    "origem": "config/layouts.json",
    "destino": "pipeline/config/layouts.json",
-   "bytes": 840,
-   "sha256": "f05f53c3f221953fc08456d1a6220fda8220e592952274614a2f34e62ff746ff"
+   "bytes": 1710,
+   "sha256": "625f36f4c02c42dbf18c3cecbda376654e951ff26b3772de69d09f9aab15f57d"
   },
   {
    "origem": "config/motor_editorial.json",
@@ -1287,10 +1623,22 @@
    "sha256": "eebd40c5f49cef8ddb74b7275fa9645c238fc07cf11c38ff10e94b21d9dff99a"
   },
   {
+   "origem": "recursos/ddragon/16.23.1/champion/Malzahar.json",
+   "destino": "pipeline/recursos/ddragon/16.23.1/champion/Malzahar.json",
+   "bytes": 13762,
+   "sha256": "6eb739253ad0cb4a27563d0ef06a24704f364f2772044ccfa546360131ad47bc"
+  },
+  {
    "origem": "recursos/ddragon/16.23.1/champion/MissFortune.json",
    "destino": "pipeline/recursos/ddragon/16.23.1/champion/MissFortune.json",
    "bytes": 15709,
    "sha256": "1c6b495a793bb123a2aca4bf89327e7fd77651e1ceb326504d28b20b2b8eb228"
+  },
+  {
+   "origem": "recursos/ddragon/16.23.1/champion/Veigar.json",
+   "destino": "pipeline/recursos/ddragon/16.23.1/champion/Veigar.json",
+   "bytes": 14768,
+   "sha256": "60c1c03980c850d52fb8fbed98e2d18215f2471be6cad94c0bbe45fe73292e7f"
   },
   {
    "origem": "trabalho/producao_2026-11-30/capa.py",
@@ -1358,6 +1706,5 @@
    "bytes": 4560,
    "sha256": "708e318202c53d2db6bbb398f9014471729cc79e07df2748aa40ec36fb8dcd1f"
   }
- ],
- "observacao": "teleprompter.py e 'Iniciar teleprompter (documentario).bat' mudaram no projeto local às 13:23 de 30/11 por outra tarefa (documentário, PR #2); ficam fora deste PR."
+ ]
 }
